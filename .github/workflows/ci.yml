@@ -1,0 +1,66 @@
+name: SpendRight AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install ML dependencies
+        working-directory: ml
+        run: uv sync --frozen
+
+      - name: Python syntax & Pyrefly type check
+        working-directory: ml
+        run: |
+          uv run python -m compileall -q . ../tests/ml
+          uv run pyrefly check
+
+      - name: Run ML evaluation & validate JSON contracts
+        working-directory: ml
+        run: |
+          uv run python seed_raw.py
+          uv run python evaluate.py
+          uv run python -c "
+          import json, re, pathlib
+          creators_doc = json.loads(pathlib.Path('../web/data/creators.json').read_text(encoding='utf-8'))
+          eval_doc = json.loads(pathlib.Path('../web/data/eval_report.json').read_text(encoding='utf-8'))
+          assert creators_doc['currency'] == 'INR'
+          assert creators_doc['anonymization_policy']['pii_removed'] is True
+          assert creators_doc['creator_count'] == len(creators_doc['creators']) == 24
+          for c in creators_doc['creators']:
+              assert re.match(r'^Creator_\d{2,}$', c['creator_id'])
+              assert c['fee_card']['is_simulated'] is True
+              for k in ('expected_views', 'engagement_lift', 'expected_conversions', 'expected_revenue_inr', 'expected_roi_multiple'):
+                  t = c['influencer_intel'][k]
+                  assert t['p10'] <= t['p50'] <= t['p90']
+          assert eval_doc['overall_status'] == 'PASS'
+          assert eval_doc['passed_count'] == eval_doc['total_checks'] == 4
+          print('JSON contract verification passed: 24 creators, 4/4 checks PASS')
+          "
+
+      - name: Run Python unit & integration tests
+        working-directory: ml
+        run: uv run python -m pytest ../tests/ml -v
+
+      - name: Run JS syntax checks and web test suite
+        run: |
+          node --check web/app.js
+          for f in web/js/*.js; do node --check "$f"; done
+          node --test tests/web/app.test.js
