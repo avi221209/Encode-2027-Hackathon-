@@ -1,0 +1,314 @@
+{
+  "Creator_01": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Integrated Videos",
+    "fee_band_inr": [
+      122000,
+      151000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 135000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 45000
+  },
+  "Creator_02": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Tutorial Reels",
+    "fee_band_inr": [
+      65000,
+      81000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 72000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 24000
+  },
+  "Creator_03": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Tasting Reels + Shorts",
+    "fee_band_inr": [
+      162000,
+      202000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 180000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 60000
+  },
+  "Creator_04": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Kitchen Feature Videos",
+    "fee_band_inr": [
+      284000,
+      353000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 315000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 105000
+  },
+  "Creator_05": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Tech Reviews",
+    "fee_band_inr": [
+      189000,
+      235000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 210000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 70000
+  },
+  "Creator_06": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Carousel + Reels",
+    "fee_band_inr": [
+      57000,
+      71000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 63000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 21000
+  },
+  "Creator_07": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Explainer Shorts + Video",
+    "fee_band_inr": [
+      135000,
+      168000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 150000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 50000
+  },
+  "Creator_08": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Campus Reels",
+    "fee_band_inr": [
+      62000,
+      77000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 69000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 23000
+  },
+  "Creator_09": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Setup Shorts",
+    "fee_band_inr": [
+      59000,
+      74000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 66000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 22000
+  },
+  "Creator_10": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Quick-Cook Reels",
+    "fee_band_inr": [
+      54000,
+      67000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 60000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 20000
+  },
+  "Creator_11": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Reels + 6x Stories",
+    "fee_band_inr": [
+      113000,
+      141000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 126000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 42000
+  },
+  "Creator_12": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Gameplay Spotlights",
+    "fee_band_inr": [
+      157000,
+      195000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 174000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 58000
+  },
+  "Creator_13": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Campaign Reels",
+    "fee_band_inr": [
+      310000,
+      386000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 345000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 115000
+  },
+  "Creator_14": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Dedicated Integrations",
+    "fee_band_inr": [
+      351000,
+      437000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 390000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 130000
+  },
+  "Creator_15": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Multi-Platform Breakdowns",
+    "fee_band_inr": [
+      176000,
+      218000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 195000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 65000
+  },
+  "Creator_16": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Routine Reels",
+    "fee_band_inr": [
+      202000,
+      252000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 225000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 75000
+  },
+  "Creator_17": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Sponsored Segments",
+    "fee_band_inr": [
+      324000,
+      403000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 360000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 120000
+  },
+  "Creator_18": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Stream Integrations + Shorts",
+    "fee_band_inr": [
+      116000,
+      144000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 129000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 43000
+  },
+  "Creator_19": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Recipe Reels",
+    "fee_band_inr": [
+      94000,
+      118000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 105000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 35000
+  },
+  "Creator_20": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Hero Reels",
+    "fee_band_inr": [
+      364000,
+      454000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 405000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 135000
+  },
+  "Creator_21": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Reels + Stories",
+    "fee_band_inr": [
+      59000,
+      74000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 66000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 22000
+  },
+  "Creator_22": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Tournament Pre-Rolls",
+    "fee_band_inr": [
+      338000,
+      420000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 375000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 125000
+  },
+  "Creator_23": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Reels + 3x Shorts",
+    "fee_band_inr": [
+      184000,
+      228000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 204000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 68000
+  },
+  "Creator_24": {
+    "baseline_posts": 3,
+    "deliverable_type": "3x Lifestyle Reels",
+    "fee_band_inr": [
+      105000,
+      131000
+    ],
+    "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+    "is_simulated": true,
+    "quoted_fee_inr": 117000,
+    "simulation_source": "synthetic_benchmark_rate_card_v1",
+    "test_post_fee_inr": 39000
+  }
+}
