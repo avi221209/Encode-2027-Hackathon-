@@ -101,20 +101,26 @@
         </div>
       </div>
 
+      <!-- Before vs After Change Summary Strip (Shown right above updated plan) -->
+      <section id="pushback-diff" class="sr-card sr-card--compact sr-diff-strip" style="margin-bottom: 20px;" hidden aria-label="Plan update comparison">
+        <div class="sr-section-head" style="margin-bottom: 8px;">
+          <div>
+            <h3 class="sr-section-title" style="font-size: 0.9375rem;">Change Summary (Before vs. After)</h3>
+            <span id="pushback-diff-summary" class="sr-section-meta"></span>
+          </div>
+          <button id="undo-change-btn" type="button" class="sr-btn sr-btn--secondary" hidden>
+            Undo last change
+          </button>
+        </div>
+        <div id="pushback-diff-grid" class="sr-diff-grid"></div>
+        <div id="pushback-diff-chips" class="sr-diff-chips-wrap"></div>
+      </section>
+
       <!-- 4-Up KPI Strip -->
       <div id="kpi-strip" class="sr-kpi-grid"></div>
 
       <!-- Grounded Narrative Summary -->
       <div id="plan-narrative" class="sr-narrative" style="margin-top: 20px;"></div>
-
-      <!-- Before vs After Diff (Shown after live pushback) -->
-      <section id="pushback-diff" class="sr-card sr-card--compact" style="margin-top: 20px;" hidden aria-label="Plan update comparison">
-        <div class="sr-section-head" style="margin-bottom: 8px;">
-          <h3 class="sr-section-title" style="font-size: 0.9375rem;">What changed after your pushback</h3>
-          <span id="pushback-diff-summary" class="sr-section-meta"></span>
-        </div>
-        <div id="pushback-diff-grid" class="sr-diff-grid"></div>
-      </section>
 
       <!-- Creator Signal Inspector (Shown on "Why not Creator_XX?") -->
       <section id="creator-inspector" class="sr-inspector" style="margin-top: 20px;" hidden aria-label="Creator signal inspection"></section>
@@ -133,11 +139,12 @@
       <div id="approval-bar" class="sr-approval-bar" style="margin-top: 24px;">
         <div>
           <div id="approval-title" class="sr-section-title">Ready for Brand Manager Sign-Off</div>
-          <div id="approval-subtitle" class="sr-section-meta">Lock this deterministic plan or download an audit-ready ledger.</div>
+          <div id="approval-subtitle" class="sr-section-meta">Lock this deterministic plan or share/export an audit-ready brief.</div>
         </div>
         <div class="sr-approval-bar__actions">
-          <button id="export-csv-btn" type="button" class="sr-btn sr-btn--secondary">Export CSV</button>
-          <button id="export-json-btn" type="button" class="sr-btn sr-btn--secondary">Export JSON</button>
+          <button id="copy-link-btn" type="button" class="sr-btn sr-btn--secondary">Copy Plan Link</button>
+          <button id="export-csv-btn" type="button" class="sr-btn sr-btn--secondary">Download Brief (CSV)</button>
+          <button id="export-json-btn" type="button" class="sr-btn sr-btn--ghost">Export JSON</button>
           <button id="print-plan-btn" type="button" class="sr-btn sr-btn--ghost">Print Brief</button>
           <button id="approve-plan-btn" type="button" class="sr-btn sr-btn--primary">
             Approve <span id="approve-btn-amount" class="num">₹10,00,000</span> Plan

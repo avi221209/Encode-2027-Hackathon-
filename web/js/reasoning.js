@@ -100,18 +100,76 @@ export function inspectCreator(creatorId, creators, plan) {
 
 /**
  * Compute deterministic Before vs. After plan diff after pushback.
+ * Includes budget delta, P50 views delta, 80% uncertainty shift, and 1-line creator reasons.
  * @param {any} prevPlan
  * @param {any} nextPlan
+ * @param {any} [nextConstraints]
  */
-export function computePlanDiff(prevPlan, nextPlan) {
-  const prevIds = new Set(prevPlan.selected.map((x) => x.creator.creator_id));
-  const nextIds = new Set(nextPlan.selected.map((x) => x.creator.creator_id));
+export function computePlanDiff(prevPlan, nextPlan, nextConstraints = {}) {
+  const prevMap = new Map(prevPlan.selected.map((x) => [x.creator.creator_id, x]));
+  const nextMap = new Map(nextPlan.selected.map((x) => [x.creator.creator_id, x]));
+  const excludedSet = new Set(nextConstraints.excludedIds || []);
+
+  const droppedIds = [...prevMap.keys()].filter((id) => !nextMap.has(id));
+  const addedIds = [...nextMap.keys()].filter((id) => !prevMap.has(id));
+
+  const droppedDetails = droppedIds.map((id) => {
+    const prevItem = prevMap.get(id);
+    const feeStr = prevItem ? formatInr(prevItem.slot.feeInr) : "";
+    let reason = `Reallocated away from ${feeStr} slot for higher-fit efficiency`;
+    if (excludedSet.has(id)) {
+      reason = "Excluded by your pushback";
+    } else if (nextConstraints.saferBias && prevItem?.creator.campaign_auditor.trust_status === "Needs Review") {
+      reason = "Replaced under safer Verified-only filter";
+    } else if (nextPlan.budgetInr < prevPlan.budgetInr) {
+      reason = `Dropped to fit tighter ${formatInr(nextPlan.budgetInr)} budget`;
+    }
+    return { creatorId: id, reason };
+  });
+
+  const addedDetails = addedIds.map((id) => {
+    const nextItem = nextMap.get(id);
+    const roi = nextItem ? Number(nextItem.creator.influencer_intel.expected_roi_multiple.p50).toFixed(2) : "0.00";
+    const trust = nextItem?.creator.campaign_auditor.trust_status || "Verified";
+    return {
+      creatorId: id,
+      reason: `Added (${roi}x P50 ROI, ${trust}) to optimize new constraints`,
+    };
+  });
+
+  const adjustedDetails = [];
+  for (const [id, nextItem] of nextMap.entries()) {
+    const prevItem = prevMap.get(id);
+    if (prevItem && prevItem.slot.recommendedPosts !== nextItem.slot.recommendedPosts) {
+      adjustedDetails.push({
+        creatorId: id,
+        reason: `Post count adjusted ${prevItem.slot.recommendedPosts} → ${nextItem.slot.recommendedPosts}`,
+      });
+    } else if (nextItem.creator.conflict_resolution.has_conflict && nextItem.slot.recommendedPosts < nextItem.slot.baselinePosts) {
+      adjustedDetails.push({
+        creatorId: id,
+        reason: `Held at ${nextItem.slot.recommendedPosts}/${nextItem.slot.baselinePosts} posts (50% review cap)`,
+      });
+    }
+  }
+
+  const prevSpread = (prevPlan.totals.views.p90 - prevPlan.totals.views.p10) / Math.max(prevPlan.totals.views.p50, 1);
+  const nextSpread = (nextPlan.totals.views.p90 - nextPlan.totals.views.p10) / Math.max(nextPlan.totals.views.p50, 1);
+  const uncertaintyShiftPct = Math.round(((nextSpread - prevSpread) / Math.max(prevSpread, 1e-6)) * 100);
 
   return {
-    droppedIds: [...prevIds].filter((id) => !nextIds.has(id)),
-    addedIds: [...nextIds].filter((id) => !prevIds.has(id)),
+    prevBudgetInr: prevPlan.budgetInr,
+    nextBudgetInr: nextPlan.budgetInr,
+    prevAllocatedInr: prevPlan.totalAllocatedInr,
+    nextAllocatedInr: nextPlan.totalAllocatedInr,
+    droppedIds,
+    addedIds,
+    droppedDetails,
+    addedDetails,
+    adjustedDetails,
     budgetDeltaInr: nextPlan.totalAllocatedInr - prevPlan.totalAllocatedInr,
     viewsP50Delta: nextPlan.totals.views.p50 - prevPlan.totals.views.p50,
     viewsP10Delta: nextPlan.totals.views.p10 - prevPlan.totals.views.p10,
+    uncertaintyShiftPct,
   };
 }

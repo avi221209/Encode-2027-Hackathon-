@@ -1139,6 +1139,118 @@ select {
 }
 
 /* ==========================================================================
+   Change Summary Strip Chips & Expandable 3-Agent Debate View
+   ========================================================================== */
+
+.sr-diff-strip {
+  border-left: 3px solid var(--accent-emerald);
+}
+
+.sr-diff-chips-wrap {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sr-diff-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sr-diff-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sr-diff-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  font-size: 0.75rem;
+}
+
+.sr-diff-chip__reason {
+  color: var(--ink-secondary);
+}
+
+.sr-debate {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--space-3);
+}
+
+.sr-debate__summary {
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sr-debate__summary::-webkit-details-marker {
+  display: none;
+}
+
+.sr-debate__summary::before {
+  content: "▸";
+  font-size: 0.75rem;
+}
+
+.sr-debate[open] .sr-debate__summary::before {
+  content: "▾";
+}
+
+.sr-debate__body {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+}
+
+.sr-debate__row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sr-debate__agent {
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.sr-debate__detail {
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.sr-debate__ruling {
+  margin-top: 2px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-emerald-tint);
+  color: var(--accent-emerald);
+}
+
+.sr-debate__ruling--conflict {
+  background-color: var(--accent-amber-tint);
+  color: var(--accent-amber-ink);
+}
+
+/* ==========================================================================
    Reduced Motion & Clean Procurement Print View
    ========================================================================== */
 

@@ -18,29 +18,34 @@ export {
   parseGoalText,
   parsePushbackText,
 } from "./js/parser.js";
-export {
-  getScaledCreatorSlot,
-  optimizeBudget,
-} from "./js/optimizer.js";
-export {
-  buildCreatorReasons,
-  computePlanDiff,
-  inspectCreator,
-} from "./js/reasoning.js";
+export { getScaledCreatorSlot, optimizeBudget } from "./js/optimizer.js";
+export { buildCreatorReasons, computePlanDiff, inspectCreator } from "./js/reasoning.js";
 export {
   buildAllowedNumberTokens,
+  buildShareCsvFilename,
   getGroundedNarrative,
   narratePlanSummary,
   planToCsv,
   verifyNarrativeGrounding,
 } from "./js/narrative.js";
+export { popSnapshot, pushSnapshot } from "./js/history.js";
+export { decodePlanHash, encodePlanHash } from "./js/share.js";
+export { renderCreatorCards } from "./js/render-cards.js";
 export { renderValidationDrawer, renderWorkspace } from "./js/render.js";
 
-import { planToCsv } from "./js/narrative.js";
+import { popSnapshot, pushSnapshot } from "./js/history.js";
+import { buildShareCsvFilename, planToCsv } from "./js/narrative.js";
 import { optimizeBudget } from "./js/optimizer.js";
 import { parseGoalText, parsePushbackText } from "./js/parser.js";
 import { computePlanDiff, inspectCreator } from "./js/reasoning.js";
 import { renderValidationDrawer, renderWorkspace } from "./js/render.js";
+import { decodePlanHash, encodePlanHash } from "./js/share.js";
+
+function syncUrlHash(constraints) {
+  if (typeof window !== "undefined" && window.history?.replaceState && constraints) {
+    window.history.replaceState(null, "", encodePlanHash(constraints));
+  }
+}
 
 function downloadTextFile(filename, content, mimeType) {
   const blob = new Blob([content], { type: mimeType });
@@ -54,6 +59,28 @@ function downloadTextFile(filename, content, mimeType) {
   URL.revokeObjectURL(url);
 }
 
+function renderAll(state) {
+  renderWorkspace(state, {
+    onDropCreator: (cmd) => applyPushbackCommand(cmd, state),
+    onUndo: () => undoLastChange(state),
+  });
+}
+
+function undoLastChange(state) {
+  const { snapshot, remainingHistory } = popSnapshot(state.history);
+  if (!snapshot) return;
+  state.history = remainingHistory;
+  state.constraints = snapshot.constraints;
+  state.currentPlan = snapshot.currentPlan;
+  state.lastDiff = snapshot.lastDiff;
+  state.lastPushbackLabel = snapshot.lastPushbackLabel;
+  state.inspected = snapshot.inspected;
+  state.approved = false;
+  state.approvedAt = null;
+  syncUrlHash(state.constraints);
+  renderAll(state);
+}
+
 function applyPushbackCommand(commandText, state) {
   const prevPlan = state.currentPlan;
   const parsed = parsePushbackText(commandText, state.constraints);
@@ -65,19 +92,21 @@ function applyPushbackCommand(commandText, state) {
       requestedId: parsed.creatorId,
       verdict: `${parsed.creatorId} was not found in creators.json (valid IDs: Creator_01 to Creator_${String(state.creators.length).padStart(2, "0")}).`,
     };
-    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+    renderAll(state);
     document.getElementById("creator-inspector")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return;
   }
 
+  state.history = pushSnapshot(state.history, state);
   state.constraints = parsed.constraints;
   state.approved = false;
   state.approvedAt = null;
   const nextPlan = optimizeBudget(state.creators, state.constraints);
-  state.lastDiff = prevPlan?.feasible && nextPlan.feasible ? computePlanDiff(prevPlan, nextPlan) : null;
+  state.lastDiff = prevPlan?.feasible && nextPlan.feasible ? computePlanDiff(prevPlan, nextPlan, state.constraints) : null;
   state.lastPushbackLabel = parsed.reasonLabel;
   state.currentPlan = nextPlan;
-  renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+  syncUrlHash(state.constraints);
+  renderAll(state);
 }
 
 function setupModalFocusTrap(backdrop, drawer, openBtn, closeBtn) {
@@ -129,18 +158,14 @@ async function initApp() {
     lastDiff: null,
     lastPushbackLabel: null,
     inspected: null,
+    history: [],
     approved: false,
     approvedAt: null,
   };
 
   try {
-    const [creatorsRes, evalRes] = await Promise.all([
-      fetch("./data/creators.json"),
-      fetch("./data/eval_report.json"),
-    ]);
-    if (!creatorsRes.ok || !evalRes.ok) {
-      throw new Error("Failed to load creators.json or eval_report.json");
-    }
+    const [creatorsRes, evalRes] = await Promise.all([fetch("./data/creators.json"), fetch("./data/eval_report.json")]);
+    if (!creatorsRes.ok || !evalRes.ok) throw new Error("Failed to load creators.json or eval_report.json");
     const creatorsPayload = await creatorsRes.json();
     const evalPayload = await evalRes.json();
     state.creators = creatorsPayload.creators || [];
@@ -160,27 +185,36 @@ async function initApp() {
   const pushbackForm = document.getElementById("pushback-form");
   const pushbackInput = document.getElementById("pushback-input");
 
-  const runGoal = (text) => {
-    state.constraints = parseGoalText(text);
+  const runConstraints = (constraints) => {
+    state.constraints = constraints;
     state.currentPlan = optimizeBudget(state.creators, state.constraints);
     state.lastDiff = null;
     state.lastPushbackLabel = null;
     state.inspected = null;
+    state.history = [];
     state.approved = false;
     state.approvedAt = null;
-    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+    syncUrlHash(state.constraints);
+    renderAll(state);
   };
+
+  // Restore shared #plan=... scenario automatically if present
+  const shared = decodePlanHash(window.location.hash);
+  if (shared) {
+    if (goalInput && shared.goalText) goalInput.value = shared.goalText;
+    runConstraints(shared);
+  }
 
   goalForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (goalInput?.value.trim()) runGoal(goalInput.value);
+    if (goalInput?.value.trim()) runConstraints(parseGoalText(goalInput.value));
   });
 
   document.querySelectorAll("[data-sample-goal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sample = btn.getAttribute("data-sample-goal") || "";
       if (goalInput) goalInput.value = sample;
-      runGoal(sample);
+      runConstraints(parseGoalText(sample));
     });
   });
 
@@ -213,12 +247,29 @@ async function initApp() {
   document.getElementById("approve-plan-btn")?.addEventListener("click", () => {
     state.approved = true;
     state.approvedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+    renderAll(state);
   });
 
   document.getElementById("export-csv-btn")?.addEventListener("click", () => {
     if (state.currentPlan) {
-      downloadTextFile("spendright_plan.csv", planToCsv(state.currentPlan), "text/csv;charset=utf-8");
+      downloadTextFile(buildShareCsvFilename(state.currentPlan.budgetInr), planToCsv(state.currentPlan), "text/csv;charset=utf-8");
+    }
+  });
+
+  document.getElementById("copy-link-btn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    if (!state.constraints) return;
+    syncUrlHash(state.constraints);
+    try {
+      await navigator.clipboard?.writeText(window.location.href);
+      if (btn) {
+        btn.textContent = "Copied Plan Link";
+        setTimeout(() => {
+          btn.textContent = "Copy Plan Link";
+        }, 1800);
+      }
+    } catch {
+      window.prompt("Copy shareable SpendRight plan URL:", window.location.href);
     }
   });
 
@@ -250,9 +301,7 @@ async function initApp() {
     }
   });
 
-  document.getElementById("print-plan-btn")?.addEventListener("click", () => {
-    window.print();
-  });
+  document.getElementById("print-plan-btn")?.addEventListener("click", () => window.print());
 }
 
 if (typeof document !== "undefined") {

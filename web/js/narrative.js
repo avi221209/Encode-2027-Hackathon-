@@ -94,6 +94,16 @@ export function getGroundedNarrative(plan, constraints) {
 }
 
 /**
+ * Build deterministic CSV filename for the current budget.
+ * @param {number} budgetInr
+ * @returns {string}
+ */
+export function buildShareCsvFilename(budgetInr) {
+  const cleanBudget = Math.max(0, Math.round(Number(budgetInr) || 0));
+  return `spendright-plan-${cleanBudget}.csv`;
+}
+
+/**
  * Build RFC-4180 CSV ledger with formula-injection protection for plan export.
  * @param {any} plan
  * @returns {string}

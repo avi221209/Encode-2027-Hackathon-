@@ -7,8 +7,11 @@ import { fileURLToPath } from "node:url";
 import {
   MAX_SAFE_BUDGET_INR,
   buildCreatorReasons,
+  buildShareCsvFilename,
   computePlanDiff,
   csvCell,
+  decodePlanHash,
+  encodePlanHash,
   formatInr,
   getGroundedNarrative,
   inspectCreator,
@@ -17,6 +20,8 @@ import {
   parseGoalText,
   parsePushbackText,
   planToCsv,
+  popSnapshot,
+  pushSnapshot,
   verifyNarrativeGrounding,
 } from "../../web/app.js";
 
@@ -145,7 +150,7 @@ test("CSV export and static zero-dependency audit pass", () => {
   assert.equal(evalPayload.total_checks, 4);
   assert.equal(evalPayload.overall_status, "PASS");
 
-  for (const rel of ["web/index.html", "web/styles.css", "web/app.js", "web/js/formatters.js", "web/js/parser.js", "web/js/optimizer.js", "web/js/reasoning.js", "web/js/narrative.js", "web/js/render.js"]) {
+  for (const rel of ["web/index.html", "web/styles.css", "web/app.js", "web/js/formatters.js", "web/js/parser.js", "web/js/optimizer.js", "web/js/reasoning.js", "web/js/narrative.js", "web/js/history.js", "web/js/share.js", "web/js/render-cards.js", "web/js/render.js"]) {
     const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const sanitized = content.replaceAll("http://www.w3.org/2000/svg", "");
     assert.equal(/https?:\/\//i.test(sanitized), false, `External URL found in ${rel}`);
@@ -190,5 +195,49 @@ test("pushback regression: swap X for Y, cut+keep, non-1000 ceiling, OOM clamp, 
 
   assert.equal(csvCell("=CMD()"), "'=CMD()");
   assert.equal(csvCell("+1+1"), "'+1+1");
+  assert.equal(csvCell('He said "hi", ok'), '"He said ""hi"", ok"');
+  assert.equal(buildShareCsvFilename(600_000), "spendright-plan-600000.csv");
   assert.ok(getGroundedNarrative(optimizeBudget(creators, base), base).includes("₹"));
+});
+
+test("change summary diff, undo stack, and shareable URL hash round-trip", () => {
+  const initialConstraints = parseGoalText("We are launching a sunscreen for college students and we have ₹10,00,000");
+  const initialPlan = optimizeBudget(creators, initialConstraints);
+
+  const pushback = parsePushbackText("Cut the budget to ₹6,00,000", initialConstraints);
+  const nextPlan = optimizeBudget(creators, pushback.constraints);
+  const diff = computePlanDiff(initialPlan, nextPlan, pushback.constraints);
+
+  assert.equal(diff.prevBudgetInr, 1_000_000);
+  assert.equal(diff.nextBudgetInr, 600_000);
+  assert.ok(diff.budgetDeltaInr < 0);
+  assert.equal(typeof diff.uncertaintyShiftPct, "number");
+  assert.ok(diff.droppedDetails.length >= 1);
+  assert.ok(diff.droppedDetails[0].reason.includes("₹6,00,000"));
+
+  // Undo stack round-trip
+  let history = [];
+  history = pushSnapshot(history, {
+    constraints: initialConstraints,
+    currentPlan: initialPlan,
+    lastDiff: null,
+    lastPushbackLabel: null,
+    inspected: null,
+  });
+  assert.equal(history.length, 1);
+
+  const { snapshot, remainingHistory } = popSnapshot(history);
+  assert.equal(remainingHistory.length, 0);
+  assert.equal(snapshot.constraints.budgetInr, 1_000_000);
+  assert.equal(snapshot.currentPlan.totalAllocatedInr, initialPlan.totalAllocatedInr);
+  assert.deepEqual(popSnapshot([]), { snapshot: null, remainingHistory: [] });
+
+  // Shareable URL hash round-trip
+  const hash = encodePlanHash(pushback.constraints);
+  assert.ok(hash.startsWith("#plan="));
+  const decoded = decodePlanHash(hash);
+  assert.ok(decoded !== null);
+  assert.equal(decoded.budgetInr, 600_000);
+  assert.deepEqual(decoded.preferredNiches, initialConstraints.preferredNiches);
+  assert.equal(decodePlanHash("#plan=not-valid-base64!!!"), null);
 });
