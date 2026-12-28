@@ -24,7 +24,7 @@ def test_evaluate_exports_valid_creators_and_4_passing_checks(tmp_path: Path) ->
     assert "@" not in creators_text
 
     creators = json.loads(creators_text)["creators"]
-    assert len(creators) == 24
+    assert 24 <= len(creators) <= 40
     for c in creators:
         assert re.match(r"^Creator_\d{2,}$", c["creator_id"])
         assert c["fee_card"]["is_simulated"] is True
@@ -52,5 +52,5 @@ def test_evaluate_exports_valid_creators_and_4_passing_checks(tmp_path: Path) ->
         "budget_backtest_10lakh",
     ]
     assert all(ch["passed"] is True for ch in eval_report["checks"])
-    assert creators_payload["creator_count"] == 24
+    assert 24 <= creators_payload["creator_count"] <= 40
     assert eval_payload["overall_status"] == "PASS"

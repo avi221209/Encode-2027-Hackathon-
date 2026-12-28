@@ -1,15 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T08:12:56Z",
+  "generated_at": "2026-12-28T14:22:52Z",
   "overall_status": "PASS",
   "passed_count": 4,
   "total_checks": 4,
   "backtest_window": {
-    "train_periods": "2026-01-26..2026-06-23",
-    "test_periods": "2026-06-24..2026-08-12",
-    "total_episodes": 696
+    "dataset_source": "real_public:real_youtube_trending_2019_2020.csv",
+    "train_periods": "2019-04-16..2020-01-18",
+    "test_periods": "2020-01-19..2020-04-14",
+    "total_episodes": 2423
   },
-  "reproducibility_hash": "4b54047c2b07962a6800de222a828ee217446399b47005c70c2230ba7d37c7da",
+  "reproducibility_hash": "725a8fdcc45c85971d6d98a4b93e29cc0cc2bb4e17f203e0bca39154cf778b55",
   "checks": [
     {
       "check_id": "chronological_split_accuracy",
@@ -17,7 +18,7 @@
       "plain_language_question": "When predicting newer posts using only older data, how accurate is Influencer Intel?",
       "status": "PASS",
       "passed": true,
-      "sample_size": 180,
+      "sample_size": 689,
       "thresholds": {
         "max_leaked_rows": 0,
         "max_log_views_mae": 0.45,
@@ -25,17 +26,17 @@
       },
       "observed_metrics": {
         "leaked_rows": 0,
-        "log_views_mae": 0.1815,
-        "log_views_rmse": 0.3125,
-        "views_mae": 27189.9,
-        "views_rmse": 93745.9,
-        "views_mdape_pct": 12.65
+        "log_views_mae": 0.4203,
+        "log_views_rmse": 0.5864,
+        "views_mae": 811387.2,
+        "views_rmse": 4421108.7,
+        "views_mdape_pct": 29.41
       },
       "baseline_comparison": {
-        "train_rows": 516,
-        "test_rows": 180
+        "train_rows": 1734,
+        "test_rows": 689
       },
-      "summary": "Zero temporal leakage (2026-06-23 < 2026-06-24). Held-out log(views) MAE = 0.1815, RMSE = 0.3125 (MdAPE 12.6%)."
+      "summary": "Zero temporal leakage (2020-01-18 < 2020-01-19). Held-out log(views) MAE = 0.4203, RMSE = 0.5864 (MdAPE 29.4%)."
     },
     {
       "check_id": "baseline_comparison",
@@ -43,24 +44,24 @@
       "plain_language_question": "Does Influencer Intel beat a creator's recent rolling average and an LLM-style heuristic guess?",
       "status": "PASS",
       "passed": true,
-      "sample_size": 180,
+      "sample_size": 689,
       "thresholds": {
         "min_mae_improvement_vs_rolling_pct": 0.1,
         "min_mae_improvement_vs_llm_pct": 5.0
       },
       "observed_metrics": {
-        "intel_log_views_mae": 0.1815,
-        "intel_log_views_rmse": 0.3125,
-        "mae_reduction_vs_rolling_avg_pct": 35.44,
-        "mae_reduction_vs_llm_heuristic_pct": 32.17
+        "intel_log_views_mae": 0.4203,
+        "intel_log_views_rmse": 0.5864,
+        "mae_reduction_vs_rolling_avg_pct": 3.55,
+        "mae_reduction_vs_llm_heuristic_pct": 19.74
       },
       "baseline_comparison": {
-        "rolling_avg_log_views_mae": 0.2811,
-        "rolling_avg_log_views_rmse": 0.3904,
-        "llm_heuristic_log_views_mae": 0.2676,
-        "llm_heuristic_log_views_rmse": 0.3909
+        "rolling_avg_log_views_mae": 0.4358,
+        "rolling_avg_log_views_rmse": 0.6056,
+        "llm_heuristic_log_views_mae": 0.5237,
+        "llm_heuristic_log_views_rmse": 0.6903
       },
-      "summary": "Intel P50 cut log(views) MAE by 35.4% vs. recent rolling average (0.1815 vs 0.2811) and by 32.2% vs. the LLM-style heuristic (0.2676)."
+      "summary": "Intel P50 cut log(views) MAE by 3.6% vs. recent rolling average (0.4203 vs 0.4358) and by 19.7% vs. the LLM-style heuristic (0.5237)."
     },
     {
       "check_id": "interval_calibration_80pct",
@@ -68,23 +69,23 @@
       "plain_language_question": "Do actual post outcomes land inside our [P10, P90] confidence range ~80% of the time?",
       "status": "PASS",
       "passed": true,
-      "sample_size": 180,
+      "sample_size": 689,
       "thresholds": {
         "target_nominal_coverage_pct": 80.0,
         "min_empirical_coverage_pct": 70.0,
         "max_empirical_coverage_pct": 90.0
       },
       "observed_metrics": {
-        "empirical_coverage_pct": 78.33,
-        "below_p10_pct": 7.22,
-        "above_p90_pct": 14.44,
-        "mean_interval_width_log": 0.46
+        "empirical_coverage_pct": 76.2,
+        "below_p10_pct": 9.43,
+        "above_p90_pct": 14.37,
+        "mean_interval_width_log": 1.1771
       },
       "baseline_comparison": {
         "nominal_target_pct": 80.0,
-        "calibration_gap_pct": 1.67
+        "calibration_gap_pct": 3.8
       },
-      "summary": "78.3% of held-out test posts landed inside [P10, P90] (target 80.0%; 7.2% below P10, 14.4% above P90)."
+      "summary": "76.2% of held-out test posts landed inside [P10, P90] (target 80.0%; 9.4% below P10, 14.4% above P90)."
     },
     {
       "check_id": "budget_backtest_10lakh",
@@ -92,30 +93,30 @@
       "plain_language_question": "If we spent \u20b910,00,000 on SpendRight AI picks vs. just hiring the most-followed creators, who wins on later posts?",
       "status": "PASS",
       "passed": true,
-      "sample_size": 24,
+      "sample_size": 32,
       "thresholds": {
         "budget_inr": 1000000.0,
         "min_roi_uplift_pct": 15.0
       },
       "observed_metrics": {
-        "spendright_allocated_inr": 999000.0,
-        "spendright_creators_selected": 9.0,
-        "spendright_realized_revenue_inr": 3534466.07,
-        "spendright_realized_conversions": 1559.5,
-        "spendright_realized_views": 1694658.0,
-        "spendright_realized_roi": 3.538,
-        "roi_uplift_vs_naive_pct": 233.3,
-        "conversions_uplift_vs_naive_pct": 183.98
+        "spendright_allocated_inr": 972000.0,
+        "spendright_creators_selected": 5.0,
+        "spendright_realized_revenue_inr": 4003930.74,
+        "spendright_realized_conversions": 1932.7,
+        "spendright_realized_views": 41979010.0,
+        "spendright_realized_roi": 4.119,
+        "roi_uplift_vs_naive_pct": 60.28,
+        "conversions_uplift_vs_naive_pct": 33.98
       },
       "baseline_comparison": {
-        "naive_most_followed_allocated_inr": 984000.0,
-        "naive_most_followed_creators_selected": 3.0,
-        "naive_most_followed_realized_revenue_inr": 1044511.61,
-        "naive_most_followed_realized_conversions": 549.2,
-        "naive_most_followed_realized_views": 1645765.0,
-        "naive_most_followed_realized_roi": 1.061
+        "naive_most_followed_allocated_inr": 990000.0,
+        "naive_most_followed_creators_selected": 5.0,
+        "naive_most_followed_realized_revenue_inr": 2544267.17,
+        "naive_most_followed_realized_conversions": 1442.5,
+        "naive_most_followed_realized_views": 36717258.0,
+        "naive_most_followed_realized_roi": 2.57
       },
-      "summary": "On \u20b910,00,000 held-out test spend, SpendRight AI achieved 3.54x realized ROI (1560 conversions) vs. 1.06x (549 conversions) for naive most-followed picks (+233.3% ROI uplift)."
+      "summary": "On \u20b910,00,000 held-out test spend, SpendRight AI achieved 4.12x realized ROI (1933 conversions) vs. 2.57x (1442 conversions) for naive most-followed picks (+60.3% ROI uplift)."
     }
   ]
 }

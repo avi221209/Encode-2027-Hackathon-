@@ -280,7 +280,7 @@ export function renderValidationDrawer(evalReport) {
         <li><strong>Simulated rate cards:</strong> Fee quotes (<code class="num">is_simulated: true</code>) are calibrated market benchmarks, not live signed creator contracts—actual creator negotiation can shift ROI.</li>
         <li><strong>Right-tail under-coverage:</strong> Held-out <code class="num">[P10, P90]</code> coverage is <span class="num">${escapeHtml(covPct)}%</span> (target <span class="num">80%</span>), with <span class="num">${escapeHtml(abovePct)}%</span> of posts exceeding <code class="num">P90</code> during viral spikes.</li>
         <li><strong>Historical attribution assumption:</strong> Conversion projections assume a creator's historical conversion-per-view efficiency holds on your landing page and creative brief.</li>
-        <li><strong>Snapshot scope:</strong> Evaluated on <span class="num">${escapeHtml(evalReport.backtest_window.total_episodes)}</span> public post episodes across <span class="num">24</span> anonymized creators; brand-new creators with &lt;3 posts are excluded.</li>
+        <li><strong>Snapshot scope:</strong> Evaluated on <span class="num">${escapeHtml(evalReport.backtest_window.total_episodes)}</span> post episodes across anonymized creators; brand-new creators with &lt;3 posts are excluded.</li>
       </ul>
     </div>
   `;

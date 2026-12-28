@@ -43,7 +43,7 @@ jobs:
           eval_doc = json.loads(pathlib.Path('../web/data/eval_report.json').read_text(encoding='utf-8'))
           assert creators_doc['currency'] == 'INR'
           assert creators_doc['anonymization_policy']['pii_removed'] is True
-          assert creators_doc['creator_count'] == len(creators_doc['creators']) == 24
+          assert 24 <= creators_doc['creator_count'] == len(creators_doc['creators']) <= 40
           for c in creators_doc['creators']:
               assert re.match(r'^Creator_\d{2,}$', c['creator_id'])
               assert c['fee_card']['is_simulated'] is True

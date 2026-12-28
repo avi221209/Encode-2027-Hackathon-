@@ -131,6 +131,7 @@ def run_evaluation_and_export(
         "passed_count": passed_count,
         "total_checks": 4,
         "backtest_window": {
+            "dataset_source": dataset.dataset_source,
             "train_periods": f"{train_min_date}..{train_max_date}",
             "test_periods": f"{test_min_date}..{test_max_date}",
             "total_episodes": len(dataset.full_df),

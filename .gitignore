@@ -26,6 +26,8 @@ npm-debug.log*
 # Un-anonymized raw data (regenerate locally with ml/seed_raw.py)
 data/raw/*.csv
 data/raw/*.json
+data/raw/*.parquet
+data/raw/*.zip
 !data/raw/.gitkeep
 
 # Local IDE / Agent workspace scaffolding

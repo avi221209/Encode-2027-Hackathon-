@@ -1,88 +1,959 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T08:12:56Z",
+  "generated_at": "2026-12-28T14:22:52Z",
   "currency": "INR",
   "anonymization_policy": {
     "id_pattern": "Creator_01..N",
     "pii_removed": true,
     "fee_cards_simulated_note": "All fee cards marked is_simulated=true represent calibrated benchmark rate cards, not live creator quotes."
   },
-  "creator_count": 24,
+  "creator_count": 32,
   "creators": [
     {
       "creator_id": "Creator_01",
-      "niche": "Tech",
-      "tier": "Micro",
+      "niche": "Food",
+      "tier": "Mid",
       "platform": "YouTube",
-      "follower_band": "50K-150K",
+      "follower_band": "150K-400K",
       "fee_card": {
-        "deliverable_type": "3x Integrated Videos",
+        "deliverable_type": "3x Dedicated Integrations",
         "baseline_posts": 3,
-        "quoted_fee_inr": 135000,
-        "test_post_fee_inr": 45000,
+        "quoted_fee_inr": 210000,
+        "test_post_fee_inr": 70000,
         "fee_band_inr": [
-          122000,
-          151000
+          189000,
+          235000
         ],
         "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 135000
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000
       },
       "trend_scout": {
-        "momentum_score": 65.0,
-        "momentum_label": "Rising",
-        "velocity_pct": 10.7,
-        "rolling_4w_avg_views": 84577,
-        "rolling_12w_avg_views": 74573,
+        "momentum_score": 32.2,
+        "momentum_label": "Fading",
+        "velocity_pct": -12.7,
+        "rolling_4w_avg_views": 1715616,
+        "rolling_12w_avg_views": 2183518,
         "signals": [
-          "4-week avg views +13.4% vs. 12-week rolling baseline",
-          "Topic momentum index 1.28 (+4.5% 4w vs. 12w)"
+          "4-week avg views -21.4% vs. 12-week rolling baseline",
+          "Topic momentum index 1.14 (+7.6% 4w vs. 12w)"
         ]
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 10.8544,
-          "p50": 11.1259,
-          "p90": 11.5302
+          "p10": 13.9048,
+          "p50": 14.4772,
+          "p90": 14.8423
         },
         "expected_views": {
-          "p10": 51762,
-          "p50": 67909,
-          "p90": 101742
+          "p10": 1093391,
+          "p50": 1938087,
+          "p90": 2791950
         },
         "engagement_lift": {
-          "p10": 0.728,
-          "p50": 0.955,
-          "p90": 1.43
+          "p10": 0.484,
+          "p50": 0.858,
+          "p90": 1.236
         },
         "expected_conversions": {
-          "p10": 129,
-          "p50": 169,
-          "p90": 253
+          "p10": 146,
+          "p50": 258,
+          "p90": 372
         },
         "expected_revenue_inr": {
-          "p10": 309600.0,
-          "p50": 405600.0,
-          "p90": 607200.0
+          "p10": 252081.4,
+          "p50": 445458.92,
+          "p90": 642289.61
         },
         "expected_roi_multiple": {
-          "p10": 2.29,
-          "p50": 3.0,
-          "p90": 4.5
+          "p10": 1.2,
+          "p50": 2.12,
+          "p90": 3.06
         },
-        "rolling_baseline_views": 71127,
-        "historical_campaigns_count": 29,
+        "rolling_baseline_views": 2258636,
+        "historical_campaigns_count": 75,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 59.6,
+        "z_score_max": 3.23,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.99,
+        "anomaly_flags": [
+          "view_spike_z_3.2_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 3 post(s) exceeded the IQR band (max z=3.2)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_02",
+      "niche": "Tech",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 210000,
+        "test_post_fee_inr": 70000,
+        "fee_band_inr": [
+          189000,
+          235000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 210000
+      },
+      "trend_scout": {
+        "momentum_score": 47.1,
+        "momentum_label": "Stable",
+        "velocity_pct": -2.1,
+        "rolling_4w_avg_views": 1597065,
+        "rolling_12w_avg_views": 1625798,
+        "signals": [
+          "4-week avg views -1.8% vs. 12-week rolling baseline",
+          "Topic momentum index 0.96 (-2.9% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.5392,
+          "p50": 14.1894,
+          "p90": 14.6689
+        },
+        "expected_views": {
+          "p10": 758539,
+          "p50": 1453380,
+          "p90": 2347573
+        },
+        "engagement_lift": {
+          "p10": 0.504,
+          "p50": 0.966,
+          "p90": 1.561
+        },
+        "expected_conversions": {
+          "p10": 69,
+          "p50": 132,
+          "p90": 213
+        },
+        "expected_revenue_inr": {
+          "p10": 165600.0,
+          "p50": 316800.0,
+          "p90": 511200.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.79,
+          "p50": 1.51,
+          "p90": 2.43
+        },
+        "rolling_baseline_views": 1503942,
+        "historical_campaigns_count": 64,
         "confidence_tier": "High"
       },
       "campaign_auditor": {
         "trust_status": "Verified",
-        "trust_score": 85.9,
-        "z_score_max": 2.12,
+        "trust_score": 90.2,
+        "z_score_max": 2.2,
         "iqr_outlier_count": 1,
         "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.863,
+        "brand_safety_score": 0.938,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.2, IQR spikes=1) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": false,
+        "conflict_type": "NONE",
+        "conflicting_agents": [],
+        "severity": "none",
+        "resolution_action": "NO_ADJUSTMENT",
+        "allocation_cap_pct": 100,
+        "multiplier_applied": 1.0,
+        "baseline_posts": 3,
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 210000,
+        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
+        "tradeoff_explanation": "All agents agree: Stable momentum, 1.51x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_03",
+      "niche": "Finance",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 153000,
+        "test_post_fee_inr": 51000,
+        "fee_band_inr": [
+          138000,
+          171000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 76000
+      },
+      "trend_scout": {
+        "momentum_score": 42.1,
+        "momentum_label": "Stable",
+        "velocity_pct": -5.6,
+        "rolling_4w_avg_views": 2081956,
+        "rolling_12w_avg_views": 2307241,
+        "signals": [
+          "4-week avg views -9.8% vs. 12-week rolling baseline",
+          "Topic momentum index 1.35 (+4.0% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.4658,
+          "p50": 14.3332,
+          "p90": 14.9418
+        },
+        "expected_views": {
+          "p10": 704872,
+          "p50": 1678106,
+          "p90": 3084285
+        },
+        "engagement_lift": {
+          "p10": 0.461,
+          "p50": 1.098,
+          "p90": 2.019
+        },
+        "expected_conversions": {
+          "p10": 51,
+          "p50": 121,
+          "p90": 223
+        },
+        "expected_revenue_inr": {
+          "p10": 147900.0,
+          "p50": 350900.0,
+          "p90": 646700.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.97,
+          "p50": 2.29,
+          "p90": 4.23
+        },
+        "rolling_baseline_views": 1527712,
+        "historical_campaigns_count": 46,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 58.7,
+        "z_score_max": 3.44,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.899,
+        "anomaly_flags": [
+          "view_spike_z_3.4_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 3 post(s) exceeded the IQR band (max z=3.4)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 76000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_04",
+      "niche": "Tech",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 219000,
+        "test_post_fee_inr": 73000,
+        "fee_band_inr": [
+          197000,
+          245000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 153000
+      },
+      "trend_scout": {
+        "momentum_score": 33.8,
+        "momentum_label": "Fading",
+        "velocity_pct": -11.6,
+        "rolling_4w_avg_views": 2509728,
+        "rolling_12w_avg_views": 3127833,
+        "signals": [
+          "4-week avg views -19.8% vs. 12-week rolling baseline",
+          "Topic momentum index 1.06 (+7.6% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.9172,
+          "p50": 14.5221,
+          "p90": 15.2694
+        },
+        "expected_views": {
+          "p10": 1107065,
+          "p50": 2027068,
+          "p90": 4279737
+        },
+        "engagement_lift": {
+          "p10": 0.448,
+          "p50": 0.82,
+          "p90": 1.732
+        },
+        "expected_conversions": {
+          "p10": 118,
+          "p50": 216,
+          "p90": 456
+        },
+        "expected_revenue_inr": {
+          "p10": 283200.0,
+          "p50": 518400.0,
+          "p90": 1094400.0
+        },
+        "expected_roi_multiple": {
+          "p10": 1.29,
+          "p50": 2.37,
+          "p90": 5.0
+        },
+        "rolling_baseline_views": 2470738,
+        "historical_campaigns_count": 72,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 92.0,
+        "z_score_max": 2.04,
+        "iqr_outlier_count": 8,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.961,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.0, IQR spikes=8) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "FADING_MOMENTUM_VS_HISTORICAL_ROI",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel"
+        ],
+        "severity": "low",
+        "resolution_action": "REDUCE_PACKAGE_WEIGHT",
+        "allocation_cap_pct": 70,
+        "multiplier_applied": 0.75,
+        "baseline_posts": 3,
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 153000,
+        "uncertainty_note": "Moderate uncertainty: historical conversion efficiency is solid, but 4-week reach is cooling.",
+        "tradeoff_explanation": "Influencer Intel shows 2.37x historical ROI, but Trend Scout detects Fading 4-week momentum (-11.6%). Weight is trimmed to 75% (2 posts instead of 3)."
+      }
+    },
+    {
+      "creator_id": "Creator_05",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 174000,
+        "test_post_fee_inr": 58000,
+        "fee_band_inr": [
+          157000,
+          195000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 87000
+      },
+      "trend_scout": {
+        "momentum_score": 74.7,
+        "momentum_label": "Rising",
+        "velocity_pct": 17.7,
+        "rolling_4w_avg_views": 1986382,
+        "rolling_12w_avg_views": 1644481,
+        "signals": [
+          "4-week avg views +20.8% vs. 12-week rolling baseline",
+          "Topic momentum index 1.23 (+10.3% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.7329,
+          "p50": 14.1398,
+          "p90": 14.6931
+        },
+        "expected_views": {
+          "p10": 920673,
+          "p50": 1383070,
+          "p90": 2405004
+        },
+        "engagement_lift": {
+          "p10": 0.671,
+          "p50": 1.008,
+          "p90": 1.752
+        },
+        "expected_conversions": {
+          "p10": 99,
+          "p50": 149,
+          "p90": 258
+        },
+        "expected_revenue_inr": {
+          "p10": 172723.1,
+          "p50": 259956.99,
+          "p90": 450126.86
+        },
+        "expected_roi_multiple": {
+          "p10": 0.99,
+          "p50": 1.49,
+          "p90": 2.59
+        },
+        "rolling_baseline_views": 1372669,
+        "historical_campaigns_count": 83,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 49.8,
+        "z_score_max": 3.3,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.913,
+        "anomaly_flags": [
+          "view_spike_z_3.3_above_iqr_fence",
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 3 post(s) exceeded the IQR band (max z=3.3); comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 87000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Rising. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_06",
+      "niche": "Lifestyle",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 198000,
+        "test_post_fee_inr": 66000,
+        "fee_band_inr": [
+          178000,
+          222000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 198000
+      },
+      "trend_scout": {
+        "momentum_score": 49.1,
+        "momentum_label": "Stable",
+        "velocity_pct": -0.7,
+        "rolling_4w_avg_views": 2032661,
+        "rolling_12w_avg_views": 2067227,
+        "signals": [
+          "4-week avg views -1.7% vs. 12-week rolling baseline",
+          "Topic momentum index 1.01 (+1.6% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.9093,
+          "p50": 14.4538,
+          "p90": 14.8871
+        },
+        "expected_views": {
+          "p10": 1098382,
+          "p50": 1893257,
+          "p90": 2920133
+        },
+        "engagement_lift": {
+          "p10": 0.525,
+          "p50": 0.905,
+          "p90": 1.396
+        },
+        "expected_conversions": {
+          "p10": 161,
+          "p50": 277,
+          "p90": 428
+        },
+        "expected_revenue_inr": {
+          "p10": 290900.59,
+          "p50": 500493.56,
+          "p90": 773325.8
+        },
+        "expected_roi_multiple": {
+          "p10": 1.47,
+          "p50": 2.53,
+          "p90": 3.91
+        },
+        "rolling_baseline_views": 2091731,
+        "historical_campaigns_count": 56,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 89.5,
+        "z_score_max": 2.29,
+        "iqr_outlier_count": 5,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.932,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.3, IQR spikes=5) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": false,
+        "conflict_type": "NONE",
+        "conflicting_agents": [],
+        "severity": "none",
+        "resolution_action": "NO_ADJUSTMENT",
+        "allocation_cap_pct": 100,
+        "multiplier_applied": 1.0,
+        "baseline_posts": 3,
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 198000,
+        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
+        "tradeoff_explanation": "All agents agree: Stable momentum, 2.53x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_07",
+      "niche": "Finance",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 153000,
+        "test_post_fee_inr": 51000,
+        "fee_band_inr": [
+          138000,
+          171000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 76000
+      },
+      "trend_scout": {
+        "momentum_score": 43.1,
+        "momentum_label": "Stable",
+        "velocity_pct": -4.9,
+        "rolling_4w_avg_views": 677726,
+        "rolling_12w_avg_views": 726587,
+        "signals": [
+          "4-week avg views -6.7% vs. 12-week rolling baseline",
+          "Topic momentum index 1.17 (-0.8% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.1312,
+          "p50": 13.6574,
+          "p90": 14.1198
+        },
+        "expected_views": {
+          "p10": 504455,
+          "p50": 853739,
+          "p90": 1355707
+        },
+        "engagement_lift": {
+          "p10": 0.787,
+          "p50": 1.332,
+          "p90": 2.115
+        },
+        "expected_conversions": {
+          "p10": 48,
+          "p50": 81,
+          "p90": 129
+        },
+        "expected_revenue_inr": {
+          "p10": 119816.0,
+          "p50": 202189.5,
+          "p90": 322005.49
+        },
+        "expected_roi_multiple": {
+          "p10": 0.78,
+          "p50": 1.32,
+          "p90": 2.1
+        },
+        "rolling_baseline_views": 640945,
+        "historical_campaigns_count": 84,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 48.3,
+        "z_score_max": 3.67,
+        "iqr_outlier_count": 7,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.934,
+        "anomaly_flags": [
+          "view_spike_z_3.7_above_iqr_fence",
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 7 post(s) exceeded the IQR band (max z=3.7); comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 76000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_08",
+      "niche": "Lifestyle",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 195000,
+        "test_post_fee_inr": 65000,
+        "fee_band_inr": [
+          176000,
+          218000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 98000
+      },
+      "trend_scout": {
+        "momentum_score": 53.9,
+        "momentum_label": "Stable",
+        "velocity_pct": 2.8,
+        "rolling_4w_avg_views": 1587575,
+        "rolling_12w_avg_views": 1580841,
+        "signals": [
+          "4-week avg views +0.4% vs. 12-week rolling baseline",
+          "Topic momentum index 1.21 (+8.2% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.3102,
+          "p50": 13.9574,
+          "p90": 14.7412
+        },
+        "expected_views": {
+          "p10": 603320,
+          "p50": 1152433,
+          "p90": 2523570
+        },
+        "engagement_lift": {
+          "p10": 0.479,
+          "p50": 0.914,
+          "p90": 2.002
+        },
+        "expected_conversions": {
+          "p10": 48,
+          "p50": 91,
+          "p90": 199
+        },
+        "expected_revenue_inr": {
+          "p10": 86400.0,
+          "p50": 163800.0,
+          "p90": 358200.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.44,
+          "p50": 0.84,
+          "p90": 1.84
+        },
+        "rolling_baseline_views": 1260528,
+        "historical_campaigns_count": 112,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 50.9,
+        "z_score_max": 3.04,
+        "iqr_outlier_count": 6,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.941,
+        "anomaly_flags": [
+          "view_spike_z_3.0_above_iqr_fence",
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 6 post(s) exceeded the IQR band (max z=3.0); comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 98000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_09",
+      "niche": "Beauty",
+      "tier": "Macro",
+      "platform": "YouTube",
+      "follower_band": "400K-1.2M",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 240000,
+        "test_post_fee_inr": 80000,
+        "fee_band_inr": [
+          216000,
+          269000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 168000
+      },
+      "trend_scout": {
+        "momentum_score": 32.1,
+        "momentum_label": "Fading",
+        "velocity_pct": -12.8,
+        "rolling_4w_avg_views": 3638976,
+        "rolling_12w_avg_views": 4762865,
+        "signals": [
+          "4-week avg views -23.6% vs. 12-week rolling baseline",
+          "Topic momentum index 1.16 (+12.4% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.8597,
+          "p50": 14.5864,
+          "p90": 15.589
+        },
+        "expected_views": {
+          "p10": 1045150,
+          "p50": 2161712,
+          "p90": 5891569
+        },
+        "engagement_lift": {
+          "p10": 0.31,
+          "p50": 0.642,
+          "p90": 1.75
+        },
+        "expected_conversions": {
+          "p10": 148,
+          "p50": 306,
+          "p90": 835
+        },
+        "expected_revenue_inr": {
+          "p10": 249765.41,
+          "p50": 516406.87,
+          "p90": 1409149.46
+        },
+        "expected_roi_multiple": {
+          "p10": 1.04,
+          "p50": 2.15,
+          "p90": 5.87
+        },
+        "rolling_baseline_views": 3366802,
+        "historical_campaigns_count": 29,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 91.4,
+        "z_score_max": 2.28,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.962,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.3, IQR spikes=3) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "FADING_MOMENTUM_VS_HISTORICAL_ROI",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel"
+        ],
+        "severity": "low",
+        "resolution_action": "REDUCE_PACKAGE_WEIGHT",
+        "allocation_cap_pct": 70,
+        "multiplier_applied": 0.75,
+        "baseline_posts": 3,
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 168000,
+        "uncertainty_note": "Moderate uncertainty: historical conversion efficiency is solid, but 4-week reach is cooling.",
+        "tradeoff_explanation": "Influencer Intel shows 2.15x historical ROI, but Trend Scout detects Fading 4-week momentum (-12.8%). Weight is trimmed to 75% (2 posts instead of 3)."
+      }
+    },
+    {
+      "creator_id": "Creator_10",
+      "niche": "Finance",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 123000,
+        "test_post_fee_inr": 41000,
+        "fee_band_inr": [
+          111000,
+          138000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 123000
+      },
+      "trend_scout": {
+        "momentum_score": 20.8,
+        "momentum_label": "Fading",
+        "velocity_pct": -20.9,
+        "rolling_4w_avg_views": 820298,
+        "rolling_12w_avg_views": 1037460,
+        "signals": [
+          "4-week avg views -20.9% vs. 12-week rolling baseline",
+          "Topic momentum index 0.90 (-20.7% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 12.9176,
+          "p50": 13.4236,
+          "p90": 14.3209
+        },
+        "expected_views": {
+          "p10": 407424,
+          "p50": 675773,
+          "p90": 1657581
+        },
+        "engagement_lift": {
+          "p10": 0.521,
+          "p50": 0.864,
+          "p90": 2.12
+        },
+        "expected_conversions": {
+          "p10": 35,
+          "p50": 58,
+          "p90": 142
+        },
+        "expected_revenue_inr": {
+          "p10": 99784.7,
+          "p50": 165357.51,
+          "p90": 404840.79
+        },
+        "expected_roi_multiple": {
+          "p10": 0.81,
+          "p50": 1.34,
+          "p90": 3.29
+        },
+        "rolling_baseline_views": 781943,
+        "historical_campaigns_count": 47,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 90.3,
+        "z_score_max": 2.11,
+        "iqr_outlier_count": 1,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.935,
         "anomaly_flags": [],
         "eligible_for_auto_allocation": true,
         "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.1, IQR spikes=1) and strong brand fit."
@@ -97,937 +968,88 @@
         "multiplier_applied": 1.0,
         "baseline_posts": 3,
         "recommended_posts": 3,
-        "max_allowed_fee_inr": 135000,
+        "max_allowed_fee_inr": 123000,
         "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 3.00x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_02",
-      "niche": "Beauty",
-      "tier": "Nano",
-      "platform": "Instagram",
-      "follower_band": "25K-50K",
-      "fee_card": {
-        "deliverable_type": "3x Tutorial Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 72000,
-        "test_post_fee_inr": 24000,
-        "fee_band_inr": [
-          65000,
-          81000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 72000
-      },
-      "trend_scout": {
-        "momentum_score": 57.2,
-        "momentum_label": "Stable",
-        "velocity_pct": 5.1,
-        "rolling_4w_avg_views": 33138,
-        "rolling_12w_avg_views": 30451,
-        "signals": [
-          "4-week avg views +8.8% vs. 12-week rolling baseline",
-          "Topic momentum index 0.95 (-3.5% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.2229,
-          "p50": 10.438,
-          "p90": 10.6346
-        },
-        "expected_views": {
-          "p10": 27527,
-          "p50": 34131,
-          "p90": 41548
-        },
-        "engagement_lift": {
-          "p10": 0.919,
-          "p50": 1.14,
-          "p90": 1.388
-        },
-        "expected_conversions": {
-          "p10": 96,
-          "p50": 119,
-          "p90": 145
-        },
-        "expected_revenue_inr": {
-          "p10": 148800.0,
-          "p50": 184450.0,
-          "p90": 224750.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.07,
-          "p50": 2.56,
-          "p90": 3.12
-        },
-        "rolling_baseline_views": 29944,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 88.1,
-        "z_score_max": 1.98,
-        "iqr_outlier_count": 1,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.891,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.0, IQR spikes=1) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 72000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 2.56x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_03",
-      "niche": "Food",
-      "tier": "Mid",
-      "platform": "Multi",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Tasting Reels + Shorts",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 180000,
-        "test_post_fee_inr": 60000,
-        "fee_band_inr": [
-          162000,
-          202000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 180000
-      },
-      "trend_scout": {
-        "momentum_score": 48.2,
-        "momentum_label": "Stable",
-        "velocity_pct": -1.3,
-        "rolling_4w_avg_views": 87702,
-        "rolling_12w_avg_views": 88758,
-        "signals": [
-          "4-week avg views -1.2% vs. 12-week rolling baseline",
-          "Topic momentum index 0.97 (-1.5% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.0991,
-          "p50": 11.2971,
-          "p90": 11.6724
-        },
-        "expected_views": {
-          "p10": 66110,
-          "p50": 80589,
-          "p90": 117292
-        },
-        "engagement_lift": {
-          "p10": 0.726,
-          "p50": 0.885,
-          "p90": 1.287
-        },
-        "expected_conversions": {
-          "p10": 133,
-          "p50": 162,
-          "p90": 236
-        },
-        "expected_revenue_inr": {
-          "p10": 199500.0,
-          "p50": 243000.0,
-          "p90": 354000.0
-        },
-        "expected_roi_multiple": {
-          "p10": 1.11,
-          "p50": 1.35,
-          "p90": 1.97
-        },
-        "rolling_baseline_views": 91101,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 89.1,
-        "z_score_max": 1.79,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.9,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.8, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 180000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 1.35x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_04",
-      "niche": "Food",
-      "tier": "Macro",
-      "platform": "YouTube",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Kitchen Feature Videos",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 315000,
-        "test_post_fee_inr": 105000,
-        "fee_band_inr": [
-          284000,
-          353000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 158000
-      },
-      "trend_scout": {
-        "momentum_score": 46.1,
-        "momentum_label": "Stable",
-        "velocity_pct": -2.8,
-        "rolling_4w_avg_views": 91531,
-        "rolling_12w_avg_views": 93183,
-        "signals": [
-          "4-week avg views -1.8% vs. 12-week rolling baseline",
-          "Topic momentum index 0.83 (-5.1% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.8103,
-          "p50": 11.0156,
-          "p90": 11.5631
-        },
-        "expected_views": {
-          "p10": 49528,
-          "p50": 60815,
-          "p90": 105141
-        },
-        "engagement_lift": {
-          "p10": 0.541,
-          "p50": 0.665,
-          "p90": 1.149
-        },
-        "expected_conversions": {
-          "p10": 35,
-          "p50": 43,
-          "p90": 75
-        },
-        "expected_revenue_inr": {
-          "p10": 57750.0,
-          "p50": 70950.0,
-          "p90": 123750.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.18,
-          "p50": 0.23,
-          "p90": 0.39
-        },
-        "rolling_baseline_views": 91489,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Needs Review",
-        "trust_score": 62.5,
-        "z_score_max": 1.6,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Brand-Fit Check",
-        "brand_safety_score": 0.522,
-        "anomaly_flags": [
-          "recent_caption_brand_fit_below_0.68"
-        ],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: recent caption brand-fit score averaged 0.52."
-      },
-      "conflict_resolution": {
-        "has_conflict": true,
-        "conflict_type": "AUDIT_REVIEW_CAUTION",
-        "conflicting_agents": [
-          "influencer_intel",
-          "campaign_auditor"
-        ],
-        "severity": "medium",
-        "resolution_action": "CAP_ALLOCATION_50_PCT",
-        "allocation_cap_pct": 50,
-        "multiplier_applied": 0.45,
-        "baseline_posts": 3,
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 158000,
-        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
-        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
-      }
-    },
-    {
-      "creator_id": "Creator_05",
-      "niche": "Tech",
-      "tier": "Mid",
-      "platform": "YouTube",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Tech Reviews",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 210000,
-        "test_post_fee_inr": 70000,
-        "fee_band_inr": [
-          189000,
-          235000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 105000
-      },
-      "trend_scout": {
-        "momentum_score": 98.0,
-        "momentum_label": "Rising",
-        "velocity_pct": 47.5,
-        "rolling_4w_avg_views": 310261,
-        "rolling_12w_avg_views": 185299,
-        "signals": [
-          "4-week avg views +67.4% vs. 12-week rolling baseline",
-          "Topic momentum index 1.24 (+1.0% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.2796,
-          "p50": 11.5233,
-          "p90": 12.4841
-        },
-        "expected_views": {
-          "p10": 79191,
-          "p50": 101039,
-          "p90": 264104
-        },
-        "engagement_lift": {
-          "p10": 0.586,
-          "p50": 0.748,
-          "p90": 1.955
-        },
-        "expected_conversions": {
-          "p10": 141,
-          "p50": 180,
-          "p90": 471
-        },
-        "expected_revenue_inr": {
-          "p10": 366600.0,
-          "p50": 468000.0,
-          "p90": 1224600.0
-        },
-        "expected_roi_multiple": {
-          "p10": 1.75,
-          "p50": 2.23,
-          "p90": 5.83
-        },
-        "rolling_baseline_views": 135068,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "Medium"
-      },
-      "campaign_auditor": {
-        "trust_status": "Needs Review",
-        "trust_score": 50.0,
-        "z_score_max": 3.25,
-        "iqr_outlier_count": 2,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.916,
-        "anomaly_flags": [
-          "view_spike_z_3.2_above_iqr_fence",
-          "lower_comment_share_depth_during_spike"
-        ],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=3.2); comment/share depth was thinner than this creator's usual baseline."
-      },
-      "conflict_resolution": {
-        "has_conflict": true,
-        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
-        "conflicting_agents": [
-          "trend_scout",
-          "influencer_intel",
-          "campaign_auditor"
-        ],
-        "severity": "high",
-        "resolution_action": "CAP_ALLOCATION_50_PCT",
-        "allocation_cap_pct": 50,
-        "multiplier_applied": 0.5,
-        "baseline_posts": 3,
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 105000,
-        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
-        "tradeoff_explanation": "Trend Scout shows Rising momentum (+47.5%) and Influencer Intel forecasts strong median ROI (2.23x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
-      }
-    },
-    {
-      "creator_id": "Creator_06",
-      "niche": "Finance",
-      "tier": "Nano",
-      "platform": "Instagram",
-      "follower_band": "25K-50K",
-      "fee_card": {
-        "deliverable_type": "3x Carousel + Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 63000,
-        "test_post_fee_inr": 21000,
-        "fee_band_inr": [
-          57000,
-          71000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 63000
-      },
-      "trend_scout": {
-        "momentum_score": 65.6,
-        "momentum_label": "Rising",
-        "velocity_pct": 11.2,
-        "rolling_4w_avg_views": 35062,
-        "rolling_12w_avg_views": 30805,
-        "signals": [
-          "4-week avg views +13.8% vs. 12-week rolling baseline",
-          "Topic momentum index 1.30 (+5.0% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.2261,
-          "p50": 10.5388,
-          "p90": 11.041
-        },
-        "expected_views": {
-          "p10": 27614,
-          "p50": 37749,
-          "p90": 62380
-        },
-        "engagement_lift": {
-          "p10": 0.952,
-          "p50": 1.302,
-          "p90": 2.151
-        },
-        "expected_conversions": {
-          "p10": 85,
-          "p50": 116,
-          "p90": 191
-        },
-        "expected_revenue_inr": {
-          "p10": 242250.0,
-          "p50": 330600.0,
-          "p90": 544350.0
-        },
-        "expected_roi_multiple": {
-          "p10": 3.85,
-          "p50": 5.25,
-          "p90": 8.64
-        },
-        "rolling_baseline_views": 29003,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 87.2,
-        "z_score_max": 2.39,
-        "iqr_outlier_count": 2,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.899,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.4, IQR spikes=2) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 63000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 5.25x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_07",
-      "niche": "Finance",
-      "tier": "Micro",
-      "platform": "YouTube",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Explainer Shorts + Video",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 150000,
-        "test_post_fee_inr": 50000,
-        "fee_band_inr": [
-          135000,
-          168000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 150000
-      },
-      "trend_scout": {
-        "momentum_score": 50.0,
-        "momentum_label": "Stable",
-        "velocity_pct": -0.0,
-        "rolling_4w_avg_views": 75829,
-        "rolling_12w_avg_views": 76662,
-        "signals": [
-          "4-week avg views -1.1% vs. 12-week rolling baseline",
-          "Topic momentum index 1.25 (+2.5% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.9093,
-          "p50": 11.1403,
-          "p90": 11.5792
-        },
-        "expected_views": {
-          "p10": 54684,
-          "p50": 68894,
-          "p90": 106848
-        },
-        "engagement_lift": {
-          "p10": 0.74,
-          "p50": 0.932,
-          "p90": 1.445
-        },
-        "expected_conversions": {
-          "p10": 148,
-          "p50": 187,
-          "p90": 290
-        },
-        "expected_revenue_inr": {
-          "p10": 458800.0,
-          "p50": 579700.0,
-          "p90": 899000.0
-        },
-        "expected_roi_multiple": {
-          "p10": 3.06,
-          "p50": 3.86,
-          "p90": 5.99
-        },
-        "rolling_baseline_views": 73945,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 87.3,
-        "z_score_max": 2.09,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.884,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.1, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 150000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 3.86x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_08",
-      "niche": "Lifestyle",
-      "tier": "Nano",
-      "platform": "Instagram",
-      "follower_band": "50K-150K",
-      "fee_card": {
-        "deliverable_type": "3x Campus Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 69000,
-        "test_post_fee_inr": 23000,
-        "fee_band_inr": [
-          62000,
-          77000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 69000
-      },
-      "trend_scout": {
-        "momentum_score": 52.7,
-        "momentum_label": "Stable",
-        "velocity_pct": 2.0,
-        "rolling_4w_avg_views": 34086,
-        "rolling_12w_avg_views": 33571,
-        "signals": [
-          "4-week avg views +1.5% vs. 12-week rolling baseline",
-          "Topic momentum index 1.26 (+2.9% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.3138,
-          "p50": 10.5667,
-          "p90": 11.0611
-        },
-        "expected_views": {
-          "p10": 30145,
-          "p50": 38818,
-          "p90": 63645
-        },
-        "engagement_lift": {
-          "p10": 0.946,
-          "p50": 1.218,
-          "p90": 1.998
-        },
-        "expected_conversions": {
-          "p10": 90,
-          "p50": 116,
-          "p90": 191
-        },
-        "expected_revenue_inr": {
-          "p10": 144000.0,
-          "p50": 185600.0,
-          "p90": 305600.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.09,
-          "p50": 2.69,
-          "p90": 4.43
-        },
-        "rolling_baseline_views": 31862,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 87.8,
-        "z_score_max": 1.82,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.879,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.8, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 69000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 2.69x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_09",
-      "niche": "Gaming",
-      "tier": "Nano",
-      "platform": "Multi",
-      "follower_band": "50K-150K",
-      "fee_card": {
-        "deliverable_type": "3x Setup Shorts",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 66000,
-        "test_post_fee_inr": 22000,
-        "fee_band_inr": [
-          59000,
-          74000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 66000
-      },
-      "trend_scout": {
-        "momentum_score": 66.5,
-        "momentum_label": "Rising",
-        "velocity_pct": 11.8,
-        "rolling_4w_avg_views": 39698,
-        "rolling_12w_avg_views": 34432,
-        "signals": [
-          "4-week avg views +15.3% vs. 12-week rolling baseline",
-          "Topic momentum index 1.26 (+3.6% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.158,
-          "p50": 10.5586,
-          "p90": 10.9445
-        },
-        "expected_views": {
-          "p10": 25795,
-          "p50": 38505,
-          "p90": 56643
-        },
-        "engagement_lift": {
-          "p10": 0.736,
-          "p50": 1.098,
-          "p90": 1.615
-        },
-        "expected_conversions": {
-          "p10": 74,
-          "p50": 110,
-          "p90": 162
-        },
-        "expected_revenue_inr": {
-          "p10": 133200.0,
-          "p50": 198000.0,
-          "p90": 291600.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.02,
-          "p50": 3.0,
-          "p90": 4.42
-        },
-        "rolling_baseline_views": 35071,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 89.3,
-        "z_score_max": 2.0,
-        "iqr_outlier_count": 2,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.914,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.0, IQR spikes=2) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 66000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 3.00x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_10",
-      "niche": "Food",
-      "tier": "Nano",
-      "platform": "Instagram",
-      "follower_band": "25K-50K",
-      "fee_card": {
-        "deliverable_type": "3x Quick-Cook Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 60000,
-        "test_post_fee_inr": 20000,
-        "fee_band_inr": [
-          54000,
-          67000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 60000
-      },
-      "trend_scout": {
-        "momentum_score": 50.4,
-        "momentum_label": "Stable",
-        "velocity_pct": 0.3,
-        "rolling_4w_avg_views": 25232,
-        "rolling_12w_avg_views": 24984,
-        "signals": [
-          "4-week avg views +1.0% vs. 12-week rolling baseline",
-          "Topic momentum index 0.97 (-1.4% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.0257,
-          "p50": 10.241,
-          "p90": 10.5471
-        },
-        "expected_views": {
-          "p10": 22598,
-          "p50": 28029,
-          "p90": 38065
-        },
-        "engagement_lift": {
-          "p10": 0.904,
-          "p50": 1.121,
-          "p90": 1.522
-        },
-        "expected_conversions": {
-          "p10": 71,
-          "p50": 88,
-          "p90": 120
-        },
-        "expected_revenue_inr": {
-          "p10": 99400.0,
-          "p50": 123200.0,
-          "p90": 168000.0
-        },
-        "expected_roi_multiple": {
-          "p10": 1.66,
-          "p50": 2.05,
-          "p90": 2.8
-        },
-        "rolling_baseline_views": 25007,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 90.3,
-        "z_score_max": 1.72,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.916,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 60000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 2.05x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+        "tradeoff_explanation": "All agents agree: Fading momentum, 1.34x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
       }
     },
     {
       "creator_id": "Creator_11",
-      "niche": "Beauty",
-      "tier": "Micro",
-      "platform": "Instagram",
+      "niche": "Finance",
+      "tier": "Mid",
+      "platform": "YouTube",
       "follower_band": "150K-400K",
       "fee_card": {
-        "deliverable_type": "3x Reels + 6x Stories",
+        "deliverable_type": "3x Dedicated Integrations",
         "baseline_posts": 3,
-        "quoted_fee_inr": 126000,
-        "test_post_fee_inr": 42000,
+        "quoted_fee_inr": 156000,
+        "test_post_fee_inr": 52000,
         "fee_band_inr": [
-          113000,
-          141000
+          140000,
+          175000
         ],
         "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
         "recommended_posts": 3,
-        "max_allowed_fee_inr": 126000
+        "max_allowed_fee_inr": 156000
       },
       "trend_scout": {
-        "momentum_score": 62.7,
-        "momentum_label": "Rising",
-        "velocity_pct": 9.1,
-        "rolling_4w_avg_views": 97784,
-        "rolling_12w_avg_views": 87768,
+        "momentum_score": 56.4,
+        "momentum_label": "Stable",
+        "velocity_pct": 4.6,
+        "rolling_4w_avg_views": 2409841,
+        "rolling_12w_avg_views": 2307467,
         "signals": [
-          "4-week avg views +11.4% vs. 12-week rolling baseline",
-          "Topic momentum index 1.26 (+3.7% 4w vs. 12w)"
+          "4-week avg views +4.4% vs. 12-week rolling baseline",
+          "Topic momentum index 1.12 (+4.9% 4w vs. 12w)"
         ]
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 11.2707,
-          "p50": 11.6226,
-          "p90": 12.046
+          "p10": 13.9203,
+          "p50": 14.4254,
+          "p90": 14.9525
         },
         "expected_views": {
-          "p10": 78489,
-          "p50": 111592,
-          "p90": 170418
+          "p10": 1110484,
+          "p50": 1840145,
+          "p90": 3117336
         },
         "engagement_lift": {
-          "p10": 0.908,
-          "p50": 1.29,
-          "p90": 1.971
+          "p10": 0.662,
+          "p50": 1.097,
+          "p90": 1.859
         },
         "expected_conversions": {
-          "p10": 260,
-          "p50": 370,
-          "p90": 565
+          "p10": 157,
+          "p50": 261,
+          "p90": 442
         },
         "expected_revenue_inr": {
-          "p10": 429000.0,
-          "p50": 610500.0,
-          "p90": 932250.0
+          "p10": 437972.18,
+          "p50": 728093.88,
+          "p90": 1233017.23
         },
         "expected_roi_multiple": {
-          "p10": 3.4,
-          "p50": 4.85,
-          "p90": 7.4
+          "p10": 2.81,
+          "p50": 4.67,
+          "p90": 7.9
         },
-        "rolling_baseline_views": 86478,
-        "historical_campaigns_count": 29,
+        "rolling_baseline_views": 1677318,
+        "historical_campaigns_count": 32,
         "confidence_tier": "High"
       },
       "campaign_auditor": {
         "trust_status": "Verified",
-        "trust_score": 90.0,
-        "z_score_max": 1.61,
-        "iqr_outlier_count": 0,
+        "trust_score": 90.4,
+        "z_score_max": 2.23,
+        "iqr_outlier_count": 2,
         "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.906,
+        "brand_safety_score": 0.943,
         "anomaly_flags": [],
         "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.6, IQR spikes=0) and strong brand fit."
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.2, IQR spikes=2) and strong brand fit."
       },
       "conflict_resolution": {
         "has_conflict": false,
@@ -1039,688 +1061,19 @@
         "multiplier_applied": 1.0,
         "baseline_posts": 3,
         "recommended_posts": 3,
-        "max_allowed_fee_inr": 126000,
+        "max_allowed_fee_inr": 156000,
         "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 4.85x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+        "tradeoff_explanation": "All agents agree: Stable momentum, 4.67x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
       }
     },
     {
       "creator_id": "Creator_12",
-      "niche": "Gaming",
-      "tier": "Mid",
-      "platform": "YouTube",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Gameplay Spotlights",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 174000,
-        "test_post_fee_inr": 58000,
-        "fee_band_inr": [
-          157000,
-          195000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 174000
-      },
-      "trend_scout": {
-        "momentum_score": 62.7,
-        "momentum_label": "Rising",
-        "velocity_pct": 9.1,
-        "rolling_4w_avg_views": 96245,
-        "rolling_12w_avg_views": 84582,
-        "signals": [
-          "4-week avg views +13.8% vs. 12-week rolling baseline",
-          "Topic momentum index 0.98 (-2.0% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.6653,
-          "p50": 10.9991,
-          "p90": 11.473
-        },
-        "expected_views": {
-          "p10": 42841,
-          "p50": 59818,
-          "p90": 96086
-        },
-        "engagement_lift": {
-          "p10": 0.53,
-          "p50": 0.739,
-          "p90": 1.188
-        },
-        "expected_conversions": {
-          "p10": 88,
-          "p50": 122,
-          "p90": 197
-        },
-        "expected_revenue_inr": {
-          "p10": 176000.0,
-          "p50": 244000.0,
-          "p90": 394000.0
-        },
-        "expected_roi_multiple": {
-          "p10": 1.01,
-          "p50": 1.4,
-          "p90": 2.26
-        },
-        "rolling_baseline_views": 80895,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 88.7,
-        "z_score_max": 1.64,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.886,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.6, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 174000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 1.40x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_13",
-      "niche": "Lifestyle",
-      "tier": "Macro",
-      "platform": "Instagram",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Campaign Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 345000,
-        "test_post_fee_inr": 115000,
-        "fee_band_inr": [
-          310000,
-          386000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 345000
-      },
-      "trend_scout": {
-        "momentum_score": 40.8,
-        "momentum_label": "Stable",
-        "velocity_pct": -6.6,
-        "rolling_4w_avg_views": 95085,
-        "rolling_12w_avg_views": 103493,
-        "signals": [
-          "4-week avg views -8.1% vs. 12-week rolling baseline",
-          "Topic momentum index 0.84 (-2.9% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.3884,
-          "p50": 11.6329,
-          "p90": 11.9847
-        },
-        "expected_views": {
-          "p10": 88286,
-          "p50": 112750,
-          "p90": 160278
-        },
-        "engagement_lift": {
-          "p10": 0.869,
-          "p50": 1.109,
-          "p90": 1.577
-        },
-        "expected_conversions": {
-          "p10": 67,
-          "p50": 86,
-          "p90": 122
-        },
-        "expected_revenue_inr": {
-          "p10": 130650.0,
-          "p50": 167700.0,
-          "p90": 237900.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.38,
-          "p50": 0.49,
-          "p90": 0.69
-        },
-        "rolling_baseline_views": 101622,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 89.3,
-        "z_score_max": 1.94,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.911,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.9, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 345000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 0.49x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_14",
-      "niche": "Tech",
-      "tier": "Macro",
-      "platform": "YouTube",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Dedicated Integrations",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 390000,
-        "test_post_fee_inr": 130000,
-        "fee_band_inr": [
-          351000,
-          437000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 390000
-      },
-      "trend_scout": {
-        "momentum_score": 37.9,
-        "momentum_label": "Fading",
-        "velocity_pct": -8.7,
-        "rolling_4w_avg_views": 93089,
-        "rolling_12w_avg_views": 104748,
-        "signals": [
-          "4-week avg views -11.1% vs. 12-week rolling baseline",
-          "Topic momentum index 0.85 (-2.9% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.9289,
-          "p50": 11.2248,
-          "p90": 11.7253
-        },
-        "expected_views": {
-          "p10": 55765,
-          "p50": 74965,
-          "p90": 123660
-        },
-        "engagement_lift": {
-          "p10": 0.518,
-          "p50": 0.696,
-          "p90": 1.149
-        },
-        "expected_conversions": {
-          "p10": 47,
-          "p50": 63,
-          "p90": 104
-        },
-        "expected_revenue_inr": {
-          "p10": 108100.0,
-          "p50": 144900.0,
-          "p90": 239200.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.28,
-          "p50": 0.37,
-          "p90": 0.61
-        },
-        "rolling_baseline_views": 107669,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 88.6,
-        "z_score_max": 1.69,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.887,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 390000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Fading momentum, 0.37x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_15",
-      "niche": "Finance",
-      "tier": "Mid",
-      "platform": "Multi",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Multi-Platform Breakdowns",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 195000,
-        "test_post_fee_inr": 65000,
-        "fee_band_inr": [
-          176000,
-          218000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 195000
-      },
-      "trend_scout": {
-        "momentum_score": 67.8,
-        "momentum_label": "Rising",
-        "velocity_pct": 12.7,
-        "rolling_4w_avg_views": 97092,
-        "rolling_12w_avg_views": 81853,
-        "signals": [
-          "4-week avg views +18.6% vs. 12-week rolling baseline",
-          "Topic momentum index 0.98 (-1.1% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.1594,
-          "p50": 11.485,
-          "p90": 11.7982
-        },
-        "expected_views": {
-          "p10": 70217,
-          "p50": 97244,
-          "p90": 133007
-        },
-        "engagement_lift": {
-          "p10": 0.907,
-          "p50": 1.256,
-          "p90": 1.718
-        },
-        "expected_conversions": {
-          "p10": 166,
-          "p50": 230,
-          "p90": 314
-        },
-        "expected_revenue_inr": {
-          "p10": 489700.0,
-          "p50": 678500.0,
-          "p90": 926300.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.51,
-          "p50": 3.48,
-          "p90": 4.75
-        },
-        "rolling_baseline_views": 77404,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 88.5,
-        "z_score_max": 1.79,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.89,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.8, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 195000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 3.48x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_16",
-      "niche": "Beauty",
-      "tier": "Mid",
-      "platform": "Instagram",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Routine Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 225000,
-        "test_post_fee_inr": 75000,
-        "fee_band_inr": [
-          202000,
-          252000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 112000
-      },
-      "trend_scout": {
-        "momentum_score": 98.0,
-        "momentum_label": "Rising",
-        "velocity_pct": 59.9,
-        "rolling_4w_avg_views": 427187,
-        "rolling_12w_avg_views": 232810,
-        "signals": [
-          "4-week avg views +83.5% vs. 12-week rolling baseline",
-          "Topic momentum index 1.29 (+4.7% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.823,
-          "p50": 12.2133,
-          "p90": 13.0528
-        },
-        "expected_views": {
-          "p10": 136345,
-          "p50": 201440,
-          "p90": 466379
-        },
-        "engagement_lift": {
-          "p10": 0.866,
-          "p50": 1.28,
-          "p90": 2.963
-        },
-        "expected_conversions": {
-          "p10": 268,
-          "p50": 397,
-          "p90": 918
-        },
-        "expected_revenue_inr": {
-          "p10": 455600.0,
-          "p50": 674900.0,
-          "p90": 1560600.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.02,
-          "p50": 3.0,
-          "p90": 6.94
-        },
-        "rolling_baseline_views": 157405,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "Medium"
-      },
-      "campaign_auditor": {
-        "trust_status": "Needs Review",
-        "trust_score": 50.3,
-        "z_score_max": 3.17,
-        "iqr_outlier_count": 2,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.887,
-        "anomaly_flags": [
-          "view_spike_z_3.2_above_iqr_fence",
-          "lower_comment_share_depth_during_spike"
-        ],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=3.2); comment/share depth was thinner than this creator's usual baseline."
-      },
-      "conflict_resolution": {
-        "has_conflict": true,
-        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
-        "conflicting_agents": [
-          "trend_scout",
-          "influencer_intel",
-          "campaign_auditor"
-        ],
-        "severity": "high",
-        "resolution_action": "CAP_ALLOCATION_50_PCT",
-        "allocation_cap_pct": 50,
-        "multiplier_applied": 0.5,
-        "baseline_posts": 3,
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 112000,
-        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
-        "tradeoff_explanation": "Trend Scout shows Rising momentum (+59.9%) and Influencer Intel forecasts strong median ROI (3.00x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
-      }
-    },
-    {
-      "creator_id": "Creator_17",
-      "niche": "Finance",
-      "tier": "Macro",
-      "platform": "YouTube",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Sponsored Segments",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 360000,
-        "test_post_fee_inr": 120000,
-        "fee_band_inr": [
-          324000,
-          403000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 180000
-      },
-      "trend_scout": {
-        "momentum_score": 40.3,
-        "momentum_label": "Stable",
-        "velocity_pct": -6.9,
-        "rolling_4w_avg_views": 82018,
-        "rolling_12w_avg_views": 89666,
-        "signals": [
-          "4-week avg views -8.5% vs. 12-week rolling baseline",
-          "Topic momentum index 0.85 (-3.3% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.0327,
-          "p50": 11.2045,
-          "p90": 11.6249
-        },
-        "expected_views": {
-          "p10": 61863,
-          "p50": 73456,
-          "p90": 111850
-        },
-        "engagement_lift": {
-          "p10": 0.691,
-          "p50": 0.821,
-          "p90": 1.25
-        },
-        "expected_conversions": {
-          "p10": 52,
-          "p50": 61,
-          "p90": 93
-        },
-        "expected_revenue_inr": {
-          "p10": 145600.0,
-          "p50": 170800.0,
-          "p90": 260400.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.4,
-          "p50": 0.47,
-          "p90": 0.72
-        },
-        "rolling_baseline_views": 89497,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Needs Review",
-        "trust_score": 51.9,
-        "z_score_max": 2.77,
-        "iqr_outlier_count": 2,
-        "brand_fit_tag": "Brand-Fit Check",
-        "brand_safety_score": 0.58,
-        "anomaly_flags": [
-          "view_spike_z_2.8_above_iqr_fence",
-          "recent_caption_brand_fit_below_0.68"
-        ],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=2.8); recent caption brand-fit score averaged 0.58."
-      },
-      "conflict_resolution": {
-        "has_conflict": true,
-        "conflict_type": "AUDIT_REVIEW_CAUTION",
-        "conflicting_agents": [
-          "influencer_intel",
-          "campaign_auditor"
-        ],
-        "severity": "medium",
-        "resolution_action": "CAP_ALLOCATION_50_PCT",
-        "allocation_cap_pct": 50,
-        "multiplier_applied": 0.45,
-        "baseline_posts": 3,
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 180000,
-        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
-        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
-      }
-    },
-    {
-      "creator_id": "Creator_18",
-      "niche": "Gaming",
-      "tier": "Micro",
-      "platform": "YouTube",
-      "follower_band": "150K-400K",
-      "fee_card": {
-        "deliverable_type": "3x Stream Integrations + Shorts",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 129000,
-        "test_post_fee_inr": 43000,
-        "fee_band_inr": [
-          116000,
-          144000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 64000
-      },
-      "trend_scout": {
-        "momentum_score": 57.9,
-        "momentum_label": "Stable",
-        "velocity_pct": 5.7,
-        "rolling_4w_avg_views": 88540,
-        "rolling_12w_avg_views": 82679,
-        "signals": [
-          "4-week avg views +7.1% vs. 12-week rolling baseline",
-          "Topic momentum index 1.25 (+2.4% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.9831,
-          "p50": 11.2297,
-          "p90": 11.6993
-        },
-        "expected_views": {
-          "p10": 58869,
-          "p50": 75335,
-          "p90": 120487
-        },
-        "engagement_lift": {
-          "p10": 0.741,
-          "p50": 0.948,
-          "p90": 1.517
-        },
-        "expected_conversions": {
-          "p10": 145,
-          "p50": 186,
-          "p90": 298
-        },
-        "expected_revenue_inr": {
-          "p10": 282750.0,
-          "p50": 362700.0,
-          "p90": 581100.0
-        },
-        "expected_roi_multiple": {
-          "p10": 2.19,
-          "p50": 2.81,
-          "p90": 4.5
-        },
-        "rolling_baseline_views": 79433,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Needs Review",
-        "trust_score": 62.4,
-        "z_score_max": 2.53,
-        "iqr_outlier_count": 1,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.921,
-        "anomaly_flags": [
-          "view_spike_z_2.5_above_iqr_fence"
-        ],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 1 post(s) exceeded the IQR band (max z=2.5)."
-      },
-      "conflict_resolution": {
-        "has_conflict": true,
-        "conflict_type": "AUDIT_REVIEW_CAUTION",
-        "conflicting_agents": [
-          "influencer_intel",
-          "campaign_auditor"
-        ],
-        "severity": "medium",
-        "resolution_action": "CAP_ALLOCATION_50_PCT",
-        "allocation_cap_pct": 50,
-        "multiplier_applied": 0.45,
-        "baseline_posts": 3,
-        "recommended_posts": 1,
-        "max_allowed_fee_inr": 64000,
-        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
-        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
-      }
-    },
-    {
-      "creator_id": "Creator_19",
       "niche": "Food",
       "tier": "Micro",
-      "platform": "Instagram",
+      "platform": "YouTube",
       "follower_band": "50K-150K",
       "fee_card": {
-        "deliverable_type": "3x Recipe Reels",
+        "deliverable_type": "3x Dedicated Integrations",
         "baseline_posts": 3,
         "quoted_fee_inr": 105000,
         "test_post_fee_inr": 35000,
@@ -1729,436 +1082,160 @@
           118000
         ],
         "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 105000
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 74000
       },
       "trend_scout": {
-        "momentum_score": 60.0,
-        "momentum_label": "Stable",
-        "velocity_pct": 7.1,
-        "rolling_4w_avg_views": 78270,
-        "rolling_12w_avg_views": 72261,
+        "momentum_score": 37.5,
+        "momentum_label": "Fading",
+        "velocity_pct": -8.9,
+        "rolling_4w_avg_views": 352033,
+        "rolling_12w_avg_views": 384845,
         "signals": [
-          "4-week avg views +8.3% vs. 12-week rolling baseline",
-          "Topic momentum index 1.28 (+4.4% 4w vs. 12w)"
+          "4-week avg views -8.5% vs. 12-week rolling baseline",
+          "Topic momentum index 0.95 (-9.9% 4w vs. 12w)"
         ]
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 11.1033,
-          "p50": 11.3999,
-          "p90": 11.9092
+          "p10": 12.422,
+          "p50": 12.7957,
+          "p90": 13.3324
         },
         "expected_views": {
-          "p10": 66386,
-          "p50": 89315,
-          "p90": 148633
+          "p10": 248200,
+          "p50": 360671,
+          "p90": 616832
         },
         "engagement_lift": {
-          "p10": 0.951,
-          "p50": 1.28,
-          "p90": 2.13
+          "p10": 0.765,
+          "p50": 1.112,
+          "p90": 1.902
         },
         "expected_conversions": {
-          "p10": 172,
-          "p50": 232,
-          "p90": 386
+          "p10": 23,
+          "p50": 33,
+          "p90": 56
         },
         "expected_revenue_inr": {
-          "p10": 249400.0,
-          "p50": 336400.0,
-          "p90": 559700.0
+          "p10": 35780.7,
+          "p50": 51337.53,
+          "p90": 87118.24
         },
         "expected_roi_multiple": {
-          "p10": 2.38,
-          "p50": 3.2,
-          "p90": 5.33
+          "p10": 0.34,
+          "p50": 0.49,
+          "p90": 0.83
         },
-        "rolling_baseline_views": 69775,
-        "historical_campaigns_count": 29,
+        "rolling_baseline_views": 324358,
+        "historical_campaigns_count": 115,
         "confidence_tier": "High"
       },
       "campaign_auditor": {
         "trust_status": "Verified",
-        "trust_score": 86.8,
-        "z_score_max": 2.02,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.874,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.0, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 105000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 3.20x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_20",
-      "niche": "Beauty",
-      "tier": "Macro",
-      "platform": "Instagram",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Hero Reels",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 405000,
-        "test_post_fee_inr": 135000,
-        "fee_band_inr": [
-          364000,
-          454000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 405000
-      },
-      "trend_scout": {
-        "momentum_score": 60.9,
-        "momentum_label": "Stable",
-        "velocity_pct": 7.8,
-        "rolling_4w_avg_views": 144558,
-        "rolling_12w_avg_views": 129733,
-        "signals": [
-          "4-week avg views +11.4% vs. 12-week rolling baseline",
-          "Topic momentum index 0.98 (-0.7% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.6457,
-          "p50": 11.9384,
-          "p90": 12.2804
-        },
-        "expected_views": {
-          "p10": 114201,
-          "p50": 153036,
-          "p90": 215421
-        },
-        "engagement_lift": {
-          "p10": 0.901,
-          "p50": 1.207,
-          "p90": 1.699
-        },
-        "expected_conversions": {
-          "p10": 105,
-          "p50": 140,
-          "p90": 198
-        },
-        "expected_revenue_inr": {
-          "p10": 189000.0,
-          "p50": 252000.0,
-          "p90": 356400.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.47,
-          "p50": 0.62,
-          "p90": 0.88
-        },
-        "rolling_baseline_views": 126799,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 88.0,
-        "z_score_max": 1.61,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.873,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.6, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 405000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 0.62x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_21",
-      "niche": "Tech",
-      "tier": "Nano",
-      "platform": "Instagram",
-      "follower_band": "50K-150K",
-      "fee_card": {
-        "deliverable_type": "3x Reels + Stories",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 66000,
-        "test_post_fee_inr": 22000,
-        "fee_band_inr": [
-          59000,
-          74000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 66000
-      },
-      "trend_scout": {
-        "momentum_score": 65.7,
-        "momentum_label": "Rising",
-        "velocity_pct": 11.2,
-        "rolling_4w_avg_views": 42304,
-        "rolling_12w_avg_views": 36870,
-        "signals": [
-          "4-week avg views +14.7% vs. 12-week rolling baseline",
-          "Topic momentum index 1.25 (+3.0% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 10.4377,
-          "p50": 10.733,
-          "p90": 11.1642
-        },
-        "expected_views": {
-          "p10": 34123,
-          "p50": 45844,
-          "p90": 70561
-        },
-        "engagement_lift": {
-          "p10": 0.946,
-          "p50": 1.271,
-          "p90": 1.956
-        },
-        "expected_conversions": {
-          "p10": 108,
-          "p50": 145,
-          "p90": 223
-        },
-        "expected_revenue_inr": {
-          "p10": 226800.0,
-          "p50": 304500.0,
-          "p90": 468300.0
-        },
-        "expected_roi_multiple": {
-          "p10": 3.44,
-          "p50": 4.61,
-          "p90": 7.1
-        },
-        "rolling_baseline_views": 36066,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 89.0,
-        "z_score_max": 1.73,
+        "trust_score": 91.5,
+        "z_score_max": 2.37,
         "iqr_outlier_count": 4,
         "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.895,
+        "brand_safety_score": 0.969,
         "anomaly_flags": [],
         "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=4) and strong brand fit."
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.4, IQR spikes=4) and strong brand fit."
       },
       "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
+        "has_conflict": true,
+        "conflict_type": "FADING_MOMENTUM_VS_HISTORICAL_ROI",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel"
+        ],
+        "severity": "low",
+        "resolution_action": "REDUCE_PACKAGE_WEIGHT",
+        "allocation_cap_pct": 70,
+        "multiplier_applied": 0.75,
         "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 66000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Rising momentum, 4.61x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+        "recommended_posts": 2,
+        "max_allowed_fee_inr": 74000,
+        "uncertainty_note": "Moderate uncertainty: historical conversion efficiency is solid, but 4-week reach is cooling.",
+        "tradeoff_explanation": "Influencer Intel shows 0.49x historical ROI, but Trend Scout detects Fading 4-week momentum (-8.9%). Weight is trimmed to 75% (2 posts instead of 3)."
       }
     },
     {
-      "creator_id": "Creator_22",
-      "niche": "Gaming",
-      "tier": "Macro",
+      "creator_id": "Creator_13",
+      "niche": "Finance",
+      "tier": "Micro",
       "platform": "YouTube",
-      "follower_band": "400K-1.2M",
+      "follower_band": "50K-150K",
       "fee_card": {
-        "deliverable_type": "3x Tournament Pre-Rolls",
+        "deliverable_type": "3x Dedicated Integrations",
         "baseline_posts": 3,
-        "quoted_fee_inr": 375000,
-        "test_post_fee_inr": 125000,
+        "quoted_fee_inr": 135000,
+        "test_post_fee_inr": 45000,
         "fee_band_inr": [
-          338000,
-          420000
+          122000,
+          151000
         ],
         "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 375000
-      },
-      "trend_scout": {
-        "momentum_score": 41.5,
-        "momentum_label": "Stable",
-        "velocity_pct": -6.1,
-        "rolling_4w_avg_views": 95858,
-        "rolling_12w_avg_views": 103216,
-        "signals": [
-          "4-week avg views -7.1% vs. 12-week rolling baseline",
-          "Topic momentum index 0.84 (-3.5% 4w vs. 12w)"
-        ]
-      },
-      "influencer_intel": {
-        "predicted_log_views": {
-          "p10": 11.1823,
-          "p50": 11.3154,
-          "p90": 11.7414
-        },
-        "expected_views": {
-          "p10": 71845,
-          "p50": 82075,
-          "p90": 125667
-        },
-        "engagement_lift": {
-          "p10": 0.713,
-          "p50": 0.815,
-          "p90": 1.248
-        },
-        "expected_conversions": {
-          "p10": 54,
-          "p50": 62,
-          "p90": 95
-        },
-        "expected_revenue_inr": {
-          "p10": 110700.0,
-          "p50": 127100.0,
-          "p90": 194750.0
-        },
-        "expected_roi_multiple": {
-          "p10": 0.3,
-          "p50": 0.34,
-          "p90": 0.52
-        },
-        "rolling_baseline_views": 100731,
-        "historical_campaigns_count": 29,
-        "confidence_tier": "High"
-      },
-      "campaign_auditor": {
-        "trust_status": "Verified",
-        "trust_score": 90.1,
-        "z_score_max": 1.72,
-        "iqr_outlier_count": 0,
-        "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.913,
-        "anomaly_flags": [],
-        "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=0) and strong brand fit."
-      },
-      "conflict_resolution": {
-        "has_conflict": false,
-        "conflict_type": "NONE",
-        "conflicting_agents": [],
-        "severity": "none",
-        "resolution_action": "NO_ADJUSTMENT",
-        "allocation_cap_pct": 100,
-        "multiplier_applied": 1.0,
-        "baseline_posts": 3,
-        "recommended_posts": 3,
-        "max_allowed_fee_inr": 375000,
-        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 0.34x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
-      }
-    },
-    {
-      "creator_id": "Creator_23",
-      "niche": "Lifestyle",
-      "tier": "Mid",
-      "platform": "Multi",
-      "follower_band": "400K-1.2M",
-      "fee_card": {
-        "deliverable_type": "3x Reels + 3x Shorts",
-        "baseline_posts": 3,
-        "quoted_fee_inr": 204000,
-        "test_post_fee_inr": 68000,
-        "fee_band_inr": [
-          184000,
-          228000
-        ],
-        "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
         "recommended_posts": 1,
-        "max_allowed_fee_inr": 102000
+        "max_allowed_fee_inr": 68000
       },
       "trend_scout": {
-        "momentum_score": 98.0,
+        "momentum_score": 64.5,
         "momentum_label": "Rising",
-        "velocity_pct": 62.3,
-        "rolling_4w_avg_views": 444178,
-        "rolling_12w_avg_views": 236746,
+        "velocity_pct": 10.3,
+        "rolling_4w_avg_views": 1410745,
+        "rolling_12w_avg_views": 1304743,
         "signals": [
-          "4-week avg views +87.6% vs. 12-week rolling baseline",
-          "Topic momentum index 1.28 (+3.3% 4w vs. 12w)"
+          "4-week avg views +8.1% vs. 12-week rolling baseline",
+          "Topic momentum index 1.31 (+15.5% 4w vs. 12w)"
         ]
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 11.7719,
-          "p50": 12.1514,
-          "p90": 12.9739
+          "p10": 13.2775,
+          "p50": 14.1165,
+          "p90": 14.7009
         },
         "expected_views": {
-          "p10": 129562,
-          "p50": 189366,
-          "p90": 430993
+          "p10": 583891,
+          "p50": 1351153,
+          "p90": 2423905
         },
         "engagement_lift": {
-          "p10": 0.872,
-          "p50": 1.275,
-          "p90": 2.901
+          "p10": 0.529,
+          "p50": 1.225,
+          "p90": 2.197
         },
         "expected_conversions": {
-          "p10": 209,
-          "p50": 305,
-          "p90": 695
+          "p10": 35,
+          "p50": 82,
+          "p90": 147
         },
         "expected_revenue_inr": {
-          "p10": 397100.0,
-          "p50": 579500.0,
-          "p90": 1320500.0
+          "p10": 100909.64,
+          "p50": 236416.87,
+          "p90": 423820.48
         },
         "expected_roi_multiple": {
-          "p10": 1.95,
-          "p50": 2.84,
-          "p90": 6.47
+          "p10": 0.75,
+          "p50": 1.75,
+          "p90": 3.14
         },
-        "rolling_baseline_views": 148580,
-        "historical_campaigns_count": 29,
+        "rolling_baseline_views": 1103394,
+        "historical_campaigns_count": 39,
         "confidence_tier": "Medium"
       },
       "campaign_auditor": {
         "trust_status": "Needs Review",
-        "trust_score": 49.8,
-        "z_score_max": 3.31,
+        "trust_score": 50.0,
+        "z_score_max": 3.26,
         "iqr_outlier_count": 2,
         "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.877,
+        "brand_safety_score": 0.859,
         "anomaly_flags": [
           "view_spike_z_3.3_above_iqr_fence",
           "lower_comment_share_depth_during_spike"
@@ -2180,88 +1257,88 @@
         "multiplier_applied": 0.5,
         "baseline_posts": 3,
         "recommended_posts": 1,
-        "max_allowed_fee_inr": 102000,
+        "max_allowed_fee_inr": 68000,
         "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
-        "tradeoff_explanation": "Trend Scout shows Rising momentum (+62.3%) and Influencer Intel forecasts strong median ROI (2.84x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
+        "tradeoff_explanation": "Trend Scout shows Rising momentum (+10.3%) and Influencer Intel forecasts strong median ROI (1.75x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
       }
     },
     {
-      "creator_id": "Creator_24",
-      "niche": "Lifestyle",
-      "tier": "Micro",
-      "platform": "Instagram",
-      "follower_band": "50K-150K",
+      "creator_id": "Creator_14",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
       "fee_card": {
-        "deliverable_type": "3x Lifestyle Reels",
+        "deliverable_type": "3x Dedicated Integrations",
         "baseline_posts": 3,
-        "quoted_fee_inr": 117000,
-        "test_post_fee_inr": 39000,
+        "quoted_fee_inr": 192000,
+        "test_post_fee_inr": 64000,
         "fee_band_inr": [
-          105000,
-          131000
+          173000,
+          215000
         ],
         "is_simulated": true,
-        "simulation_source": "synthetic_benchmark_rate_card_v1",
-        "fee_disclosure": "Simulated benchmark fee card (not a live creator quote)",
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
         "recommended_posts": 3,
-        "max_allowed_fee_inr": 117000
+        "max_allowed_fee_inr": 192000
       },
       "trend_scout": {
-        "momentum_score": 56.8,
+        "momentum_score": 44.0,
         "momentum_label": "Stable",
-        "velocity_pct": 4.8,
-        "rolling_4w_avg_views": 70161,
-        "rolling_12w_avg_views": 65111,
+        "velocity_pct": -4.3,
+        "rolling_4w_avg_views": 1503063,
+        "rolling_12w_avg_views": 1778170,
         "signals": [
-          "4-week avg views +7.8% vs. 12-week rolling baseline",
-          "Topic momentum index 0.97 (-2.0% 4w vs. 12w)"
+          "4-week avg views -15.5% vs. 12-week rolling baseline",
+          "Topic momentum index 1.30 (+21.7% 4w vs. 12w)"
         ]
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 10.7206,
-          "p50": 10.9957,
-          "p90": 11.2572
+          "p10": 13.8575,
+          "p50": 14.4048,
+          "p90": 14.7682
         },
         "expected_views": {
-          "p10": 45280,
-          "p50": 59614,
-          "p90": 77436
+          "p10": 1042839,
+          "p50": 1802707,
+          "p90": 2592762
         },
         "engagement_lift": {
-          "p10": 0.717,
-          "p50": 0.944,
-          "p90": 1.226
+          "p10": 0.602,
+          "p50": 1.04,
+          "p90": 1.496
         },
         "expected_conversions": {
-          "p10": 112,
-          "p50": 148,
-          "p90": 192
+          "p10": 114,
+          "p50": 197,
+          "p90": 283
         },
         "expected_revenue_inr": {
-          "p10": 207200.0,
-          "p50": 273800.0,
-          "p90": 355200.0
+          "p10": 165300.0,
+          "p50": 285650.0,
+          "p90": 410350.0
         },
         "expected_roi_multiple": {
-          "p10": 1.77,
-          "p50": 2.34,
-          "p90": 3.04
+          "p10": 0.86,
+          "p50": 1.49,
+          "p90": 2.14
         },
-        "rolling_baseline_views": 63148,
-        "historical_campaigns_count": 29,
+        "rolling_baseline_views": 1733105,
+        "historical_campaigns_count": 65,
         "confidence_tier": "High"
       },
       "campaign_auditor": {
         "trust_status": "Verified",
-        "trust_score": 89.9,
-        "z_score_max": 1.67,
+        "trust_score": 92.7,
+        "z_score_max": 2.38,
         "iqr_outlier_count": 0,
         "brand_fit_tag": "Strong Brand Fit",
-        "brand_safety_score": 0.908,
+        "brand_safety_score": 0.99,
         "anomaly_flags": [],
         "eligible_for_auto_allocation": true,
-        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=0) and strong brand fit."
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.4, IQR spikes=0) and strong brand fit."
       },
       "conflict_resolution": {
         "has_conflict": false,
@@ -2273,9 +1350,1764 @@
         "multiplier_applied": 1.0,
         "baseline_posts": 3,
         "recommended_posts": 3,
-        "max_allowed_fee_inr": 117000,
+        "max_allowed_fee_inr": 192000,
         "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
-        "tradeoff_explanation": "All agents agree: Stable momentum, 2.34x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+        "tradeoff_explanation": "All agents agree: Stable momentum, 1.49x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_15",
+      "niche": "Gaming",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 210000,
+        "test_post_fee_inr": 70000,
+        "fee_band_inr": [
+          189000,
+          235000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000
+      },
+      "trend_scout": {
+        "momentum_score": 13.3,
+        "momentum_label": "Fading",
+        "velocity_pct": -26.2,
+        "rolling_4w_avg_views": 1890023,
+        "rolling_12w_avg_views": 2870634,
+        "signals": [
+          "4-week avg views -34.2% vs. 12-week rolling baseline",
+          "Topic momentum index 1.08 (-7.7% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.898,
+          "p50": 14.4479,
+          "p90": 15.2431
+        },
+        "expected_views": {
+          "p10": 1086040,
+          "p50": 1882112,
+          "p90": 4168605
+        },
+        "engagement_lift": {
+          "p10": 0.576,
+          "p50": 0.999,
+          "p90": 2.212
+        },
+        "expected_conversions": {
+          "p10": 114,
+          "p50": 197,
+          "p90": 437
+        },
+        "expected_revenue_inr": {
+          "p10": 216600.0,
+          "p50": 374300.0,
+          "p90": 830300.0
+        },
+        "expected_roi_multiple": {
+          "p10": 1.03,
+          "p50": 1.78,
+          "p90": 3.95
+        },
+        "rolling_baseline_views": 1884589,
+        "historical_campaigns_count": 32,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 62.5,
+        "z_score_max": 2.29,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.963,
+        "anomaly_flags": [
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_16",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 162000,
+        "test_post_fee_inr": 54000,
+        "fee_band_inr": [
+          146000,
+          181000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 162000
+      },
+      "trend_scout": {
+        "momentum_score": 98.0,
+        "momentum_label": "Rising",
+        "velocity_pct": 37.8,
+        "rolling_4w_avg_views": 2691164,
+        "rolling_12w_avg_views": 1867504,
+        "signals": [
+          "4-week avg views +44.1% vs. 12-week rolling baseline",
+          "Topic momentum index 1.42 (+23.2% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.7495,
+          "p50": 14.3649,
+          "p90": 15.1565
+        },
+        "expected_views": {
+          "p10": 936118,
+          "p50": 1732228,
+          "p90": 3822839
+        },
+        "engagement_lift": {
+          "p10": 0.519,
+          "p50": 0.96,
+          "p90": 2.119
+        },
+        "expected_conversions": {
+          "p10": 92,
+          "p50": 169,
+          "p90": 374
+        },
+        "expected_revenue_inr": {
+          "p10": 134415.87,
+          "p50": 246916.11,
+          "p90": 546429.74
+        },
+        "expected_roi_multiple": {
+          "p10": 0.83,
+          "p50": 1.52,
+          "p90": 3.37
+        },
+        "rolling_baseline_views": 1804287,
+        "historical_campaigns_count": 108,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 92.5,
+        "z_score_max": 2.43,
+        "iqr_outlier_count": 2,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.988,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=2.4, IQR spikes=2) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": false,
+        "conflict_type": "NONE",
+        "conflicting_agents": [],
+        "severity": "none",
+        "resolution_action": "NO_ADJUSTMENT",
+        "allocation_cap_pct": 100,
+        "multiplier_applied": 1.0,
+        "baseline_posts": 3,
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 162000,
+        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
+        "tradeoff_explanation": "All agents agree: Rising momentum, 1.52x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_17",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 150000,
+        "test_post_fee_inr": 50000,
+        "fee_band_inr": [
+          135000,
+          168000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 75000
+      },
+      "trend_scout": {
+        "momentum_score": 55.7,
+        "momentum_label": "Stable",
+        "velocity_pct": 4.1,
+        "rolling_4w_avg_views": 1814792,
+        "rolling_12w_avg_views": 1778698,
+        "signals": [
+          "4-week avg views +2.0% vs. 12-week rolling baseline",
+          "Topic momentum index 1.13 (+8.9% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.4024,
+          "p50": 14.0971,
+          "p90": 14.8596
+        },
+        "expected_views": {
+          "p10": 661610,
+          "p50": 1325205,
+          "p90": 2840854
+        },
+        "engagement_lift": {
+          "p10": 0.552,
+          "p50": 1.106,
+          "p90": 2.371
+        },
+        "expected_conversions": {
+          "p10": 46,
+          "p50": 93,
+          "p90": 199
+        },
+        "expected_revenue_inr": {
+          "p10": 82800.0,
+          "p50": 167400.0,
+          "p90": 358200.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.55,
+          "p50": 1.12,
+          "p90": 2.39
+        },
+        "rolling_baseline_views": 1197994,
+        "historical_campaigns_count": 54,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 60.3,
+        "z_score_max": 3.05,
+        "iqr_outlier_count": 5,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.958,
+        "anomaly_flags": [
+          "view_spike_z_3.1_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 5 post(s) exceeded the IQR band (max z=3.1)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 75000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_18",
+      "niche": "Beauty",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 198000,
+        "test_post_fee_inr": 66000,
+        "fee_band_inr": [
+          178000,
+          222000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 99000
+      },
+      "trend_scout": {
+        "momentum_score": 5.0,
+        "momentum_label": "Fading",
+        "velocity_pct": -37.4,
+        "rolling_4w_avg_views": 2398515,
+        "rolling_12w_avg_views": 5164019,
+        "signals": [
+          "4-week avg views -53.6% vs. 12-week rolling baseline",
+          "Topic momentum index 1.06 (+0.2% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.7846,
+          "p50": 14.4254,
+          "p90": 15.305
+        },
+        "expected_views": {
+          "p10": 969564,
+          "p50": 1840206,
+          "p90": 4434855
+        },
+        "engagement_lift": {
+          "p10": 0.469,
+          "p50": 0.89,
+          "p90": 2.144
+        },
+        "expected_conversions": {
+          "p10": 164,
+          "p50": 311,
+          "p90": 748
+        },
+        "expected_revenue_inr": {
+          "p10": 308299.16,
+          "p50": 584640.48,
+          "p90": 1406144.95
+        },
+        "expected_roi_multiple": {
+          "p10": 1.56,
+          "p50": 2.95,
+          "p90": 7.1
+        },
+        "rolling_baseline_views": 2068714,
+        "historical_campaigns_count": 26,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 59.1,
+        "z_score_max": 3.36,
+        "iqr_outlier_count": 2,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.919,
+        "anomaly_flags": [
+          "view_spike_z_3.4_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=3.4)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 99000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_19",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 129000,
+        "test_post_fee_inr": 43000,
+        "fee_band_inr": [
+          116000,
+          144000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 64000
+      },
+      "trend_scout": {
+        "momentum_score": 6.6,
+        "momentum_label": "Fading",
+        "velocity_pct": -31.0,
+        "rolling_4w_avg_views": 733102,
+        "rolling_12w_avg_views": 1371155,
+        "signals": [
+          "4-week avg views -46.5% vs. 12-week rolling baseline",
+          "Topic momentum index 1.04 (+5.2% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.0679,
+          "p50": 13.9971,
+          "p90": 14.9679
+        },
+        "expected_views": {
+          "p10": 473519,
+          "p50": 1199093,
+          "p90": 3165806
+        },
+        "engagement_lift": {
+          "p10": 0.296,
+          "p50": 0.75,
+          "p90": 1.98
+        },
+        "expected_conversions": {
+          "p10": 27,
+          "p50": 67,
+          "p90": 177
+        },
+        "expected_revenue_inr": {
+          "p10": 48557.29,
+          "p50": 120494.01,
+          "p90": 318320.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.38,
+          "p50": 0.93,
+          "p90": 2.47
+        },
+        "rolling_baseline_views": 1598720,
+        "historical_campaigns_count": 107,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 59.2,
+        "z_score_max": 3.33,
+        "iqr_outlier_count": 7,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.9,
+        "anomaly_flags": [
+          "view_spike_z_3.3_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 7 post(s) exceeded the IQR band (max z=3.3)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 64000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_20",
+      "niche": "Lifestyle",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 189000,
+        "test_post_fee_inr": 63000,
+        "fee_band_inr": [
+          170000,
+          212000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 94000
+      },
+      "trend_scout": {
+        "momentum_score": 98.0,
+        "momentum_label": "Rising",
+        "velocity_pct": 104.4,
+        "rolling_4w_avg_views": 28771484,
+        "rolling_12w_avg_views": 11432187,
+        "signals": [
+          "4-week avg views +151.7% vs. 12-week rolling baseline",
+          "Topic momentum index 0.98 (-6.0% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.2457,
+          "p50": 14.1383,
+          "p90": 15.2166
+        },
+        "expected_views": {
+          "p10": 565658,
+          "p50": 1381009,
+          "p90": 4059423
+        },
+        "engagement_lift": {
+          "p10": 0.197,
+          "p50": 0.48,
+          "p90": 1.411
+        },
+        "expected_conversions": {
+          "p10": 38,
+          "p50": 94,
+          "p90": 276
+        },
+        "expected_revenue_inr": {
+          "p10": 68188.14,
+          "p50": 168675.93,
+          "p90": 495261.24
+        },
+        "expected_roi_multiple": {
+          "p10": 0.36,
+          "p50": 0.89,
+          "p90": 2.62
+        },
+        "rolling_baseline_views": 2876517,
+        "historical_campaigns_count": 82,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 55.4,
+        "z_score_max": 4.27,
+        "iqr_outlier_count": 1,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.91,
+        "anomaly_flags": [
+          "view_spike_z_4.3_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 1 post(s) exceeded the IQR band (max z=4.3)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 94000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Rising. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_21",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 219000,
+        "test_post_fee_inr": 73000,
+        "fee_band_inr": [
+          197000,
+          245000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 219000
+      },
+      "trend_scout": {
+        "momentum_score": 47.7,
+        "momentum_label": "Stable",
+        "velocity_pct": -1.7,
+        "rolling_4w_avg_views": 3687636,
+        "rolling_12w_avg_views": 3982995,
+        "signals": [
+          "4-week avg views -7.4% vs. 12-week rolling baseline",
+          "Topic momentum index 1.15 (+11.7% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.9249,
+          "p50": 14.673,
+          "p90": 15.5592
+        },
+        "expected_views": {
+          "p10": 1115627,
+          "p50": 2357203,
+          "p90": 5718371
+        },
+        "engagement_lift": {
+          "p10": 0.476,
+          "p50": 1.007,
+          "p90": 2.442
+        },
+        "expected_conversions": {
+          "p10": 119,
+          "p50": 252,
+          "p90": 611
+        },
+        "expected_revenue_inr": {
+          "p10": 176183.08,
+          "p50": 373093.57,
+          "p90": 904603.86
+        },
+        "expected_roi_multiple": {
+          "p10": 0.8,
+          "p50": 1.7,
+          "p90": 4.13
+        },
+        "rolling_baseline_views": 2341323,
+        "historical_campaigns_count": 41,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 94.4,
+        "z_score_max": 1.75,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.985,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.7, IQR spikes=3) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": false,
+        "conflict_type": "NONE",
+        "conflicting_agents": [],
+        "severity": "none",
+        "resolution_action": "NO_ADJUSTMENT",
+        "allocation_cap_pct": 100,
+        "multiplier_applied": 1.0,
+        "baseline_posts": 3,
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 219000,
+        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
+        "tradeoff_explanation": "All agents agree: Stable momentum, 1.70x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_22",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 111000,
+        "test_post_fee_inr": 37000,
+        "fee_band_inr": [
+          100000,
+          124000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 56000
+      },
+      "trend_scout": {
+        "momentum_score": 70.0,
+        "momentum_label": "Rising",
+        "velocity_pct": 14.3,
+        "rolling_4w_avg_views": 556460,
+        "rolling_12w_avg_views": 464499,
+        "signals": [
+          "4-week avg views +19.8% vs. 12-week rolling baseline",
+          "Topic momentum index 1.05 (+1.5% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 12.5968,
+          "p50": 13.2455,
+          "p90": 13.6935
+        },
+        "expected_views": {
+          "p10": 295607,
+          "p50": 565538,
+          "p90": 885131
+        },
+        "engagement_lift": {
+          "p10": 0.675,
+          "p50": 1.291,
+          "p90": 2.02
+        },
+        "expected_conversions": {
+          "p10": 16,
+          "p50": 31,
+          "p90": 49
+        },
+        "expected_revenue_inr": {
+          "p10": 28800.0,
+          "p50": 55800.0,
+          "p90": 88200.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.26,
+          "p50": 0.5,
+          "p90": 0.79
+        },
+        "rolling_baseline_views": 438102,
+        "historical_campaigns_count": 63,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 56.6,
+        "z_score_max": 3.97,
+        "iqr_outlier_count": 4,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.908,
+        "anomaly_flags": [
+          "view_spike_z_4.0_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 4 post(s) exceeded the IQR band (max z=4.0)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "high",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.5,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 56000,
+        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
+        "tradeoff_explanation": "Trend Scout shows Rising momentum (+14.3%) and Influencer Intel forecasts strong median ROI (0.50x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
+      }
+    },
+    {
+      "creator_id": "Creator_23",
+      "niche": "Gaming",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 210000,
+        "test_post_fee_inr": 70000,
+        "fee_band_inr": [
+          189000,
+          235000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000
+      },
+      "trend_scout": {
+        "momentum_score": 78.5,
+        "momentum_label": "Rising",
+        "velocity_pct": 20.3,
+        "rolling_4w_avg_views": 2781091,
+        "rolling_12w_avg_views": 2046740,
+        "signals": [
+          "4-week avg views +35.9% vs. 12-week rolling baseline",
+          "Topic momentum index 0.99 (-15.9% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.9698,
+          "p50": 14.5681,
+          "p90": 15.1451
+        },
+        "expected_views": {
+          "p10": 1166775,
+          "p50": 2122592,
+          "p90": 3779490
+        },
+        "engagement_lift": {
+          "p10": 0.607,
+          "p50": 1.103,
+          "p90": 1.965
+        },
+        "expected_conversions": {
+          "p10": 152,
+          "p50": 277,
+          "p90": 492
+        },
+        "expected_revenue_inr": {
+          "p10": 288800.0,
+          "p50": 526300.0,
+          "p90": 934800.0
+        },
+        "expected_roi_multiple": {
+          "p10": 1.38,
+          "p50": 2.51,
+          "p90": 4.45
+        },
+        "rolling_baseline_views": 1923558,
+        "historical_campaigns_count": 21,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 51.3,
+        "z_score_max": 2.92,
+        "iqr_outlier_count": 1,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.933,
+        "anomaly_flags": [
+          "view_spike_z_2.9_above_iqr_fence",
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 1 post(s) exceeded the IQR band (max z=2.9); comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "high",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.5,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 105000,
+        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
+        "tradeoff_explanation": "Trend Scout shows Rising momentum (+20.3%) and Influencer Intel forecasts strong median ROI (2.51x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
+      }
+    },
+    {
+      "creator_id": "Creator_24",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 162000,
+        "test_post_fee_inr": 54000,
+        "fee_band_inr": [
+          146000,
+          181000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 81000
+      },
+      "trend_scout": {
+        "momentum_score": 23.4,
+        "momentum_label": "Fading",
+        "velocity_pct": -19.0,
+        "rolling_4w_avg_views": 688481,
+        "rolling_12w_avg_views": 987409,
+        "signals": [
+          "4-week avg views -30.3% vs. 12-week rolling baseline",
+          "Topic momentum index 1.03 (+7.3% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.2327,
+          "p50": 13.6674,
+          "p90": 14.283
+        },
+        "expected_views": {
+          "p10": 558349,
+          "p50": 862294,
+          "p90": 1596045
+        },
+        "engagement_lift": {
+          "p10": 0.647,
+          "p50": 1.0,
+          "p90": 1.851
+        },
+        "expected_conversions": {
+          "p10": 56,
+          "p50": 87,
+          "p90": 160
+        },
+        "expected_revenue_inr": {
+          "p10": 120239.3,
+          "p50": 186800.35,
+          "p90": 343540.87
+        },
+        "expected_roi_multiple": {
+          "p10": 0.74,
+          "p50": 1.15,
+          "p90": 2.12
+        },
+        "rolling_baseline_views": 862460,
+        "historical_campaigns_count": 113,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 55.9,
+        "z_score_max": 4.15,
+        "iqr_outlier_count": 5,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.944,
+        "anomaly_flags": [
+          "view_spike_z_4.2_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 5 post(s) exceeded the IQR band (max z=4.2)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 81000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_25",
+      "niche": "Lifestyle",
+      "tier": "Macro",
+      "platform": "YouTube",
+      "follower_band": "400K-1.2M",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 225000,
+        "test_post_fee_inr": 75000,
+        "fee_band_inr": [
+          202000,
+          252000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 225000
+      },
+      "trend_scout": {
+        "momentum_score": 15.1,
+        "momentum_label": "Fading",
+        "velocity_pct": -24.9,
+        "rolling_4w_avg_views": 2148234,
+        "rolling_12w_avg_views": 3201590,
+        "signals": [
+          "4-week avg views -32.9% vs. 12-week rolling baseline",
+          "Topic momentum index 1.02 (-6.3% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.4724,
+          "p50": 14.4402,
+          "p90": 15.4069
+        },
+        "expected_views": {
+          "p10": 709535,
+          "p50": 1867756,
+          "p90": 4910738
+        },
+        "engagement_lift": {
+          "p10": 0.39,
+          "p50": 1.027,
+          "p90": 2.699
+        },
+        "expected_conversions": {
+          "p10": 58,
+          "p50": 153,
+          "p90": 401
+        },
+        "expected_revenue_inr": {
+          "p10": 102376.38,
+          "p50": 270061.82,
+          "p90": 707809.09
+        },
+        "expected_roi_multiple": {
+          "p10": 0.46,
+          "p50": 1.2,
+          "p90": 3.15
+        },
+        "rolling_baseline_views": 1819284,
+        "historical_campaigns_count": 58,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Verified",
+        "trust_score": 93.4,
+        "z_score_max": 1.65,
+        "iqr_outlier_count": 5,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.964,
+        "anomaly_flags": [],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Verified \u2014 consistent engagement cadence (max z=1.6, IQR spikes=5) and strong brand fit."
+      },
+      "conflict_resolution": {
+        "has_conflict": false,
+        "conflict_type": "NONE",
+        "conflicting_agents": [],
+        "severity": "none",
+        "resolution_action": "NO_ADJUSTMENT",
+        "allocation_cap_pct": 100,
+        "multiplier_applied": 1.0,
+        "baseline_posts": 3,
+        "recommended_posts": 3,
+        "max_allowed_fee_inr": 225000,
+        "uncertainty_note": "Standard 80% [P10, P90] band; all three agents are aligned.",
+        "tradeoff_explanation": "All agents agree: Fading momentum, 1.20x median ROI forecast, and Verified audit status. Eligible for full 3-post allocation."
+      }
+    },
+    {
+      "creator_id": "Creator_26",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 141000,
+        "test_post_fee_inr": 47000,
+        "fee_band_inr": [
+          127000,
+          158000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 70000
+      },
+      "trend_scout": {
+        "momentum_score": 37.4,
+        "momentum_label": "Fading",
+        "velocity_pct": -9.0,
+        "rolling_4w_avg_views": 730254,
+        "rolling_12w_avg_views": 861055,
+        "signals": [
+          "4-week avg views -15.2% vs. 12-week rolling baseline",
+          "Topic momentum index 1.11 (+5.5% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.091,
+          "p50": 13.428,
+          "p90": 14.1735
+        },
+        "expected_views": {
+          "p10": 484564,
+          "p50": 678734,
+          "p90": 1430496
+        },
+        "engagement_lift": {
+          "p10": 0.591,
+          "p50": 0.828,
+          "p90": 1.745
+        },
+        "expected_conversions": {
+          "p10": 57,
+          "p50": 79,
+          "p90": 167
+        },
+        "expected_revenue_inr": {
+          "p10": 127418.4,
+          "p50": 176597.44,
+          "p90": 373313.57
+        },
+        "expected_roi_multiple": {
+          "p10": 0.9,
+          "p50": 1.25,
+          "p90": 2.65
+        },
+        "rolling_baseline_views": 819579,
+        "historical_campaigns_count": 55,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 61.4,
+        "z_score_max": 2.79,
+        "iqr_outlier_count": 3,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.949,
+        "anomaly_flags": [
+          "view_spike_z_2.8_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 3 post(s) exceeded the IQR band (max z=2.8)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 70000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_27",
+      "niche": "Tech",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 159000,
+        "test_post_fee_inr": 53000,
+        "fee_band_inr": [
+          143000,
+          178000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 80000
+      },
+      "trend_scout": {
+        "momentum_score": 71.5,
+        "momentum_label": "Rising",
+        "velocity_pct": 15.4,
+        "rolling_4w_avg_views": 1446987,
+        "rolling_12w_avg_views": 1199478,
+        "signals": [
+          "4-week avg views +20.6% vs. 12-week rolling baseline",
+          "Topic momentum index 1.07 (+3.1% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.4832,
+          "p50": 13.9113,
+          "p90": 14.3427
+        },
+        "expected_views": {
+          "p10": 717236,
+          "p50": 1100531,
+          "p90": 1694155
+        },
+        "engagement_lift": {
+          "p10": 0.675,
+          "p50": 1.036,
+          "p90": 1.594
+        },
+        "expected_conversions": {
+          "p10": 82,
+          "p50": 126,
+          "p90": 195
+        },
+        "expected_revenue_inr": {
+          "p10": 196800.0,
+          "p50": 302400.0,
+          "p90": 468000.0
+        },
+        "expected_roi_multiple": {
+          "p10": 1.24,
+          "p50": 1.9,
+          "p90": 2.94
+        },
+        "rolling_baseline_views": 1062578,
+        "historical_campaigns_count": 167,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 58.3,
+        "z_score_max": 3.55,
+        "iqr_outlier_count": 5,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.928,
+        "anomaly_flags": [
+          "view_spike_z_3.6_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 5 post(s) exceeded the IQR band (max z=3.6)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "high",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.5,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 80000,
+        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
+        "tradeoff_explanation": "Trend Scout shows Rising momentum (+15.4%) and Influencer Intel forecasts strong median ROI (1.90x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
+      }
+    },
+    {
+      "creator_id": "Creator_28",
+      "niche": "Food",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 168000,
+        "test_post_fee_inr": 56000,
+        "fee_band_inr": [
+          151000,
+          188000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 84000
+      },
+      "trend_scout": {
+        "momentum_score": 38.9,
+        "momentum_label": "Fading",
+        "velocity_pct": -7.9,
+        "rolling_4w_avg_views": 1157330,
+        "rolling_12w_avg_views": 1215411,
+        "signals": [
+          "4-week avg views -4.8% vs. 12-week rolling baseline",
+          "Topic momentum index 0.83 (-15.2% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.5346,
+          "p50": 13.9615,
+          "p90": 14.3718
+        },
+        "expected_views": {
+          "p10": 755077,
+          "p50": 1157136,
+          "p90": 1744230
+        },
+        "engagement_lift": {
+          "p10": 0.647,
+          "p50": 0.991,
+          "p90": 1.494
+        },
+        "expected_conversions": {
+          "p10": 70,
+          "p50": 108,
+          "p90": 163
+        },
+        "expected_revenue_inr": {
+          "p10": 109335.02,
+          "p50": 168688.32,
+          "p90": 254594.41
+        },
+        "expected_roi_multiple": {
+          "p10": 0.65,
+          "p50": 1.0,
+          "p90": 1.52
+        },
+        "rolling_baseline_views": 1167126,
+        "historical_campaigns_count": 134,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 61.3,
+        "z_score_max": 2.8,
+        "iqr_outlier_count": 2,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.974,
+        "anomaly_flags": [
+          "view_spike_z_2.8_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=2.8)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 84000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_29",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 126000,
+        "test_post_fee_inr": 42000,
+        "fee_band_inr": [
+          113000,
+          141000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 63000
+      },
+      "trend_scout": {
+        "momentum_score": 38.2,
+        "momentum_label": "Fading",
+        "velocity_pct": -8.4,
+        "rolling_4w_avg_views": 374702,
+        "rolling_12w_avg_views": 411814,
+        "signals": [
+          "4-week avg views -9.0% vs. 12-week rolling baseline",
+          "Topic momentum index 0.99 (-7.0% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 12.4409,
+          "p50": 13.0049,
+          "p90": 13.4734
+        },
+        "expected_views": {
+          "p10": 252948,
+          "p50": 444597,
+          "p90": 710269
+        },
+        "engagement_lift": {
+          "p10": 0.63,
+          "p50": 1.108,
+          "p90": 1.769
+        },
+        "expected_conversions": {
+          "p10": 16,
+          "p50": 28,
+          "p90": 44
+        },
+        "expected_revenue_inr": {
+          "p10": 28721.6,
+          "p50": 50262.8,
+          "p90": 78984.4
+        },
+        "expected_roi_multiple": {
+          "p10": 0.23,
+          "p50": 0.4,
+          "p90": 0.63
+        },
+        "rolling_baseline_views": 401401,
+        "historical_campaigns_count": 125,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 54.4,
+        "z_score_max": 4.52,
+        "iqr_outlier_count": 4,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.905,
+        "anomaly_flags": [
+          "view_spike_z_4.5_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 4 post(s) exceeded the IQR band (max z=4.5)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 63000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Fading. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_30",
+      "niche": "Tech",
+      "tier": "Mid",
+      "platform": "YouTube",
+      "follower_band": "150K-400K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 156000,
+        "test_post_fee_inr": 52000,
+        "fee_band_inr": [
+          140000,
+          175000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 78000
+      },
+      "trend_scout": {
+        "momentum_score": 43.9,
+        "momentum_label": "Stable",
+        "velocity_pct": -4.3,
+        "rolling_4w_avg_views": 802579,
+        "rolling_12w_avg_views": 835399,
+        "signals": [
+          "4-week avg views -3.9% vs. 12-week rolling baseline",
+          "Topic momentum index 1.01 (-5.3% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.2662,
+          "p50": 13.5948,
+          "p90": 14.1162
+        },
+        "expected_views": {
+          "p10": 577369,
+          "p50": 801930,
+          "p90": 1350737
+        },
+        "engagement_lift": {
+          "p10": 0.765,
+          "p50": 1.063,
+          "p90": 1.79
+        },
+        "expected_conversions": {
+          "p10": 81,
+          "p50": 113,
+          "p90": 190
+        },
+        "expected_revenue_inr": {
+          "p10": 194400.0,
+          "p50": 271200.0,
+          "p90": 456000.0
+        },
+        "expected_roi_multiple": {
+          "p10": 1.25,
+          "p50": 1.74,
+          "p90": 2.92
+        },
+        "rolling_baseline_views": 754729,
+        "historical_campaigns_count": 56,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 61.7,
+        "z_score_max": 2.7,
+        "iqr_outlier_count": 1,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.903,
+        "anomaly_flags": [
+          "view_spike_z_2.7_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 1 post(s) exceeded the IQR band (max z=2.7)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 78000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_31",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 138000,
+        "test_post_fee_inr": 46000,
+        "fee_band_inr": [
+          124000,
+          155000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 69000
+      },
+      "trend_scout": {
+        "momentum_score": 55.5,
+        "momentum_label": "Stable",
+        "velocity_pct": 3.9,
+        "rolling_4w_avg_views": 1206792,
+        "rolling_12w_avg_views": 1155630,
+        "signals": [
+          "4-week avg views +4.4% vs. 12-week rolling baseline",
+          "Topic momentum index 1.04 (+2.7% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 13.3805,
+          "p50": 13.8692,
+          "p90": 14.2255
+        },
+        "expected_views": {
+          "p10": 647241,
+          "p50": 1055163,
+          "p90": 1506832
+        },
+        "engagement_lift": {
+          "p10": 0.561,
+          "p50": 0.915,
+          "p90": 1.306
+        },
+        "expected_conversions": {
+          "p10": 76,
+          "p50": 123,
+          "p90": 176
+        },
+        "expected_revenue_inr": {
+          "p10": 136800.0,
+          "p50": 221400.0,
+          "p90": 316800.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.99,
+          "p50": 1.6,
+          "p90": 2.3
+        },
+        "rolling_baseline_views": 1153382,
+        "historical_campaigns_count": 70,
+        "confidence_tier": "High"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 62.4,
+        "z_score_max": 2.53,
+        "iqr_outlier_count": 2,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.92,
+        "anomaly_flags": [
+          "view_spike_z_2.5_above_iqr_fence"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 2 post(s) exceeded the IQR band (max z=2.5)."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "AUDIT_REVIEW_CAUTION",
+        "conflicting_agents": [
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "medium",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.45,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 69000,
+        "uncertainty_note": "Uncertainty widened: Campaign Auditor flagged an item to review before scaling spend.",
+        "tradeoff_explanation": "Campaign Auditor flagged 'Needs Review \u2014 something to check, not an accusation' while momentum is Stable. SpendRight caps allocation at 50% (1 test post instead of 3) with a conservative 0.45x scoring multiplier."
+      }
+    },
+    {
+      "creator_id": "Creator_32",
+      "niche": "Lifestyle",
+      "tier": "Micro",
+      "platform": "YouTube",
+      "follower_band": "50K-150K",
+      "fee_card": {
+        "deliverable_type": "3x Dedicated Integrations",
+        "baseline_posts": 3,
+        "quoted_fee_inr": 141000,
+        "test_post_fee_inr": 47000,
+        "fee_band_inr": [
+          127000,
+          158000
+        ],
+        "is_simulated": true,
+        "simulation_source": "derived_from_real_views_benchmark_rate_card_v1",
+        "fee_disclosure": "Simulated benchmark fee card derived from historical median views (views/likes/comments are real public data)",
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 70000
+      },
+      "trend_scout": {
+        "momentum_score": 89.5,
+        "momentum_label": "Rising",
+        "velocity_pct": 28.2,
+        "rolling_4w_avg_views": 1140047,
+        "rolling_12w_avg_views": 815293,
+        "signals": [
+          "4-week avg views +39.8% vs. 12-week rolling baseline",
+          "Topic momentum index 1.02 (+1.1% 4w vs. 12w)"
+        ]
+      },
+      "influencer_intel": {
+        "predicted_log_views": {
+          "p10": 12.8005,
+          "p50": 13.4808,
+          "p90": 14.3777
+        },
+        "expected_views": {
+          "p10": 362380,
+          "p50": 715550,
+          "p90": 1754523
+        },
+        "engagement_lift": {
+          "p10": 0.533,
+          "p50": 1.052,
+          "p90": 2.579
+        },
+        "expected_conversions": {
+          "p10": 23,
+          "p50": 45,
+          "p90": 111
+        },
+        "expected_revenue_inr": {
+          "p10": 41400.0,
+          "p50": 81000.0,
+          "p90": 199800.0
+        },
+        "expected_roi_multiple": {
+          "p10": 0.29,
+          "p50": 0.57,
+          "p90": 1.42
+        },
+        "rolling_baseline_views": 680398,
+        "historical_campaigns_count": 192,
+        "confidence_tier": "Medium"
+      },
+      "campaign_auditor": {
+        "trust_status": "Needs Review",
+        "trust_score": 49.7,
+        "z_score_max": 3.33,
+        "iqr_outlier_count": 7,
+        "brand_fit_tag": "Strong Brand Fit",
+        "brand_safety_score": 0.936,
+        "anomaly_flags": [
+          "view_spike_z_3.3_above_iqr_fence",
+          "lower_comment_share_depth_during_spike"
+        ],
+        "eligible_for_auto_allocation": true,
+        "auditor_summary": "Needs Review \u2014 something to check, not an accusation: 7 post(s) exceeded the IQR band (max z=3.3); comment/share depth was thinner than this creator's usual baseline."
+      },
+      "conflict_resolution": {
+        "has_conflict": true,
+        "conflict_type": "HYPE_VS_AUDIT_REVIEW",
+        "conflicting_agents": [
+          "trend_scout",
+          "influencer_intel",
+          "campaign_auditor"
+        ],
+        "severity": "high",
+        "resolution_action": "CAP_ALLOCATION_50_PCT",
+        "allocation_cap_pct": 50,
+        "multiplier_applied": 0.5,
+        "baseline_posts": 3,
+        "recommended_posts": 1,
+        "max_allowed_fee_inr": 70000,
+        "uncertainty_note": "Uncertainty widened: recent statistical spikes require a quick human check before committing full multi-post spend, so SpendRight shifts weight toward P10 downside.",
+        "tradeoff_explanation": "Trend Scout shows Rising momentum (+28.2%) and Influencer Intel forecasts strong median ROI (0.57x), but Campaign Auditor marked 'Needs Review \u2014 something to check, not an accusation'. Allocation is capped at 50% (1 test post instead of 3) to test real conversion quality before scaling."
       }
     }
   ]

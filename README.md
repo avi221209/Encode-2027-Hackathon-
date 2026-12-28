@@ -27,8 +27,9 @@
 │   └── processed/             # Anonymized chronological train/test splits & lagged feature tables
 ├── ml/
 │   ├── pyproject.toml         # Python 3.13 + uv environment definition
-│   ├── data_loader.py         # Handle anonymization (Creator_01..N), simulated fee flags, chronological split
-│   ├── train_intel.py         # LightGBM Quantile Regression (0.1, 0.5, 0.9) + CQR calibration
+│   ├── data_loader.py         # Real YouTube auto-detect + CI seed fallback, SHA-256 anonymization, chronological split
+│   ├── real_ingest.py         # Snapshot deduplication, niche/tier mapping, pre-post text signals, simulated fee cards
+│   ├── train_intel.py         # LightGBM Quantile Regression (0.1, 0.5, 0.9) + train-only TimeSeriesSplit CV & CQR
 │   ├── agents.py              # Trend Scout (4w vs 12w) & Campaign Auditor (z-score/IQR + brand fit)
 │   ├── resolver.py            # Deterministic 50% cap conflict resolution & knapsack reference solver
 │   ├── checks.py              # The 4 mandatory EnCode backtest check builders
@@ -46,10 +47,19 @@
 
 ---
 
-## Anonymization, Simulated Fees & Neutral Audit Framing
+## Public Dataset Source, Anonymization & Honest Limitations
 
-- **Creator Anonymization (`Creator_01..Creator_24`):** `ml/data_loader.py` deterministically maps sorted creator handles to `Creator_01..Creator_24`, strips `raw_handle` and rewrites `post_id` prior to writing `data/processed/` or `web/data/creators.json`, and exposes only coarse `follower_band` ranges in public JSON.
-- **Simulated Fee Cards (`is_simulated: true`):** Every creator fee card carries `"is_simulated": true` and `"fee_disclosure": "Simulated benchmark fee card (not a live creator quote)"` in JSON and displays `"Simulated fees · Real public post histories"` / `"Simulated fee"` disclosures in the UI.
+- **Real Public Dataset Source:** Trained and evaluated on real public YouTube trending creator post histories combining:
+  - [`astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15`](https://huggingface.co/datasets/astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15) (video titles, tags, category IDs, channel titles, publish timestamps)
+  - [`jettisonthenet/timeseries_trending_youtube_videos_2019-04-15_to_2020-04-15`](https://huggingface.co/datasets/jettisonthenet/timeseries_trending_youtube_videos_2019-04-15_to_2020-04-15) (`videostats.csv` deduplicated per `video_id` by keeping strictly the latest `fetch_date` snapshot).
+  - Active slice: **`32` distinct channels** (`2,423` post episodes after 3-post warm-up, `1,734` train `2019-04-16..2020-01-18` vs. `689` held-out test `2020-01-19..2020-04-14`).
+  - **CI Fallback:** Raw downloaded datasets in `data/raw/` are gitignored. When `data/raw/` is empty (such as on GitHub Actions CI), `ml/data_loader.py` falls back cleanly to `ml/seed_raw.py` without overwriting real local datasets.
+- **Creator Anonymization (`Creator_01..Creator_N`):** `ml/real_ingest.py` and `ml/data_loader.py` sort unique channel names by SHA-256 hash order and map them to `Creator_01..Creator_N`, stripping all real channel names, video IDs, titles, descriptions, and tags before writing `data/processed/` or `web/data/creators.json`.
+- **Simulated Commercial Fields (`is_simulated: true`):** Public trending datasets do not include private sponsorship pricing or conversion logs. Fee cards (`quoted_fee_inr`, `is_simulated: true`) and commercial conversion/revenue proxies are transparently derived from historical views/engagement and flagged in JSON and UI.
+- **Honest Real-Data Limitations:**
+  - *Trending-only selection bias:* Every video in this dataset reached YouTube Trending, so non-trending baseline uploads from the same channels are unobserved.
+  - *Right-tail viral skew:* Real creator views exhibit heavy viral tails (`MdAPE 29.4%`, `14.4%` of test posts above `P90`, empirical 80% coverage `76.2%`).
+  - *Static conversion attribution:* Realized INR ROI backtest figures rely on simulated commercial conversion rates applied to real held-out views and engagement rates.
 - **Neutral Audit Framing:** Statistical view bursts or thin comment/share depth are framed strictly as `"Needs Review — something to check, not an accusation"` and capped at `50%` (`1` test post instead of `3`) when `Trend Scout` is `Rising` and `Influencer Intel` is strong (`HYPE_VS_AUDIT_REVIEW`).
 
 ---
