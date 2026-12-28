@@ -1,0 +1,260 @@
+/**
+ * SpendRight AI — Application coordinator & public ES6 module surface.
+ */
+
+export {
+  csvCell,
+  escapeHtml,
+  formatCompactViews,
+  formatInr,
+  formatInt,
+  formatSignedInr,
+} from "./js/formatters.js";
+export {
+  DEFAULT_BUDGET_INR,
+  MAX_SAFE_BUDGET_INR,
+  extractBudgetInr,
+  extractCreatorIds,
+  parseGoalText,
+  parsePushbackText,
+} from "./js/parser.js";
+export {
+  getScaledCreatorSlot,
+  optimizeBudget,
+} from "./js/optimizer.js";
+export {
+  buildCreatorReasons,
+  computePlanDiff,
+  inspectCreator,
+} from "./js/reasoning.js";
+export {
+  buildAllowedNumberTokens,
+  getGroundedNarrative,
+  narratePlanSummary,
+  planToCsv,
+  verifyNarrativeGrounding,
+} from "./js/narrative.js";
+export { renderValidationDrawer, renderWorkspace } from "./js/render.js";
+
+import { planToCsv } from "./js/narrative.js";
+import { optimizeBudget } from "./js/optimizer.js";
+import { parseGoalText, parsePushbackText } from "./js/parser.js";
+import { computePlanDiff, inspectCreator } from "./js/reasoning.js";
+import { renderValidationDrawer, renderWorkspace } from "./js/render.js";
+
+function downloadTextFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function applyPushbackCommand(commandText, state) {
+  const prevPlan = state.currentPlan;
+  const parsed = parsePushbackText(commandText, state.constraints);
+
+  if (parsed.action === "INSPECT_CREATOR") {
+    const found = inspectCreator(parsed.creatorId, state.creators, prevPlan);
+    state.inspected = found || {
+      notFound: true,
+      requestedId: parsed.creatorId,
+      verdict: `${parsed.creatorId} was not found in creators.json (valid IDs: Creator_01 to Creator_${String(state.creators.length).padStart(2, "0")}).`,
+    };
+    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+    document.getElementById("creator-inspector")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  state.constraints = parsed.constraints;
+  state.approved = false;
+  state.approvedAt = null;
+  const nextPlan = optimizeBudget(state.creators, state.constraints);
+  state.lastDiff = prevPlan?.feasible && nextPlan.feasible ? computePlanDiff(prevPlan, nextPlan) : null;
+  state.lastPushbackLabel = parsed.reasonLabel;
+  state.currentPlan = nextPlan;
+  renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+}
+
+function setupModalFocusTrap(backdrop, drawer, openBtn, closeBtn) {
+  const openDrawer = () => {
+    if (!backdrop) return;
+    backdrop.hidden = false;
+    closeBtn?.focus();
+  };
+  const closeDrawer = () => {
+    if (!backdrop) return;
+    backdrop.hidden = true;
+    openBtn?.focus();
+  };
+
+  openBtn?.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  backdrop?.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeDrawer();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!backdrop || backdrop.hidden) return;
+    if (e.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (e.key === "Tab" && drawer) {
+      const focusables = drawer.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+async function initApp() {
+  const state = {
+    creators: [],
+    evalReport: null,
+    constraints: null,
+    currentPlan: null,
+    lastDiff: null,
+    lastPushbackLabel: null,
+    inspected: null,
+    approved: false,
+    approvedAt: null,
+  };
+
+  try {
+    const [creatorsRes, evalRes] = await Promise.all([
+      fetch("./data/creators.json"),
+      fetch("./data/eval_report.json"),
+    ]);
+    if (!creatorsRes.ok || !evalRes.ok) {
+      throw new Error("Failed to load creators.json or eval_report.json");
+    }
+    const creatorsPayload = await creatorsRes.json();
+    const evalPayload = await evalRes.json();
+    state.creators = creatorsPayload.creators || [];
+    state.evalReport = evalPayload;
+    renderValidationDrawer(evalPayload);
+  } catch (err) {
+    const alert = document.getElementById("workspace-alert");
+    if (alert) {
+      alert.hidden = false;
+      alert.textContent = `Could not load SpendRight datasets: ${err instanceof Error ? err.message : String(err)}`;
+    }
+    return;
+  }
+
+  const goalForm = document.getElementById("goal-form");
+  const goalInput = document.getElementById("goal-input");
+  const pushbackForm = document.getElementById("pushback-form");
+  const pushbackInput = document.getElementById("pushback-input");
+
+  const runGoal = (text) => {
+    state.constraints = parseGoalText(text);
+    state.currentPlan = optimizeBudget(state.creators, state.constraints);
+    state.lastDiff = null;
+    state.lastPushbackLabel = null;
+    state.inspected = null;
+    state.approved = false;
+    state.approvedAt = null;
+    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+  };
+
+  goalForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (goalInput?.value.trim()) runGoal(goalInput.value);
+  });
+
+  document.querySelectorAll("[data-sample-goal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sample = btn.getAttribute("data-sample-goal") || "";
+      if (goalInput) goalInput.value = sample;
+      runGoal(sample);
+    });
+  });
+
+  pushbackForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cmd = pushbackInput?.value.trim();
+    if (cmd && state.constraints) {
+      applyPushbackCommand(cmd, state);
+      pushbackInput.value = "";
+    }
+  });
+
+  document.querySelectorAll("[data-pushback]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cmd = btn.getAttribute("data-pushback") || "";
+      if (cmd && state.constraints) {
+        if (pushbackInput) pushbackInput.value = cmd;
+        applyPushbackCommand(cmd, state);
+      }
+    });
+  });
+
+  setupModalFocusTrap(
+    document.getElementById("validation-backdrop"),
+    document.getElementById("validation-drawer"),
+    document.getElementById("open-validation-btn"),
+    document.getElementById("close-validation-btn")
+  );
+
+  document.getElementById("approve-plan-btn")?.addEventListener("click", () => {
+    state.approved = true;
+    state.approvedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    renderWorkspace(state, (cmd) => applyPushbackCommand(cmd, state));
+  });
+
+  document.getElementById("export-csv-btn")?.addEventListener("click", () => {
+    if (state.currentPlan) {
+      downloadTextFile("spendright_plan.csv", planToCsv(state.currentPlan), "text/csv;charset=utf-8");
+    }
+  });
+
+  document.getElementById("export-json-btn")?.addEventListener("click", () => {
+    if (state.currentPlan) {
+      const payload = {
+        approved: state.approved,
+        approved_at: state.approvedAt,
+        constraints: state.constraints,
+        plan: {
+          budget_inr: state.currentPlan.budgetInr,
+          total_allocated_inr: state.currentPlan.totalAllocatedInr,
+          remaining_inr: state.currentPlan.remainingInr,
+          totals: state.currentPlan.totals,
+          selected_creators: state.currentPlan.selected.map(({ creator, slot }) => ({
+            creator_id: creator.creator_id,
+            niche: creator.niche,
+            tier: creator.tier,
+            recommended_posts: slot.recommendedPosts,
+            allocated_fee_inr: slot.feeInr,
+            is_simulated_fee: creator.fee_card.is_simulated,
+            expected_views: slot.views,
+            trust_status: creator.campaign_auditor.trust_status,
+            conflict_type: creator.conflict_resolution.conflict_type,
+          })),
+        },
+      };
+      downloadTextFile("spendright_plan.json", JSON.stringify(payload, null, 2), "application/json");
+    }
+  });
+
+  document.getElementById("print-plan-btn")?.addEventListener("click", () => {
+    window.print();
+  });
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", initApp);
+}

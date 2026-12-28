@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendRight AI — Downside-Aware Creator Budget Allocation</title>
+  <meta name="description" content="Turn one plain-language campaign brief into an audited, downside-aware creator spending plan backed by chronological backtesting.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FFFFFF'%3ESR%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="sr-skip-link" href="#main-content">Skip to workspace</a>
+
+  <header class="sr-header">
+    <div class="sr-header__inner">
+      <div class="sr-brand">
+        <span class="sr-brand__mark" aria-hidden="true">SR</span>
+        <div>
+          <div class="sr-brand__title">SpendRight AI</div>
+          <div class="sr-brand__subtitle">EnCode 2027 · Editorial Media-Buying Ledger</div>
+        </div>
+      </div>
+
+      <div class="sr-header__actions">
+        <span class="sr-badge sr-badge--simulated" title="Rate cards are simulated market benchmarks while post histories come from public records.">
+          <span class="sr-badge__dot" aria-hidden="true"></span>
+          Simulated fees · Real public post histories
+        </span>
+        <button
+          id="open-validation-btn"
+          type="button"
+          class="sr-btn sr-btn--secondary"
+          aria-haspopup="dialog"
+          aria-controls="validation-drawer"
+        >
+          Backtest Proof · <span id="header-eval-badge" class="num">4/4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="sr-main">
+    <!-- State 1: Goal Entry (Zero Forms) -->
+    <section class="sr-card" aria-labelledby="goal-heading">
+      <h1 id="goal-heading" class="sr-brief-card__lead">
+        Describe your campaign in one plain sentence.
+      </h1>
+      <p class="sr-brief-card__sub">
+        No sliders, dropdowns, or spreadsheets. SpendRight turns your goal into a deterministic
+        <span class="num">₹</span> allocation backed by LightGBM <span class="num">[P10–P90]</span> forecasts and audit checks.
+      </p>
+
+      <form id="goal-form" class="sr-prompt-form" novalidate>
+        <label for="goal-input" class="sr-only">Campaign goal in plain language</label>
+        <input
+          id="goal-input"
+          name="goal"
+          type="text"
+          class="sr-input"
+          value="We are launching a sunscreen for college students and we have ₹10,00,000"
+          placeholder="e.g., We are launching a sunscreen for college students and we have ₹10,00,000"
+          autocomplete="off"
+          required
+        >
+        <button id="build-plan-btn" type="submit" class="sr-btn sr-btn--primary">
+          Build Spending Plan
+        </button>
+      </form>
+
+      <div class="sr-sample-row">
+        <span class="sr-sample-row__label">One-click brief</span>
+        <button
+          type="button"
+          class="sr-chip-btn"
+          data-sample-goal="We are launching a sunscreen for college students and we have ₹10,00,000"
+        >
+          Sunscreen launch · <span class="num">₹10,00,000</span>
+        </button>
+        <button
+          type="button"
+          class="sr-chip-btn"
+          data-sample-goal="Safe tech &amp; productivity creator push with ₹8,00,000 focused on steady conversions"
+        >
+          Tech &amp; productivity · <span class="num">₹8,00,000</span>
+        </button>
+      </div>
+
+      <div id="parsed-constraints" class="sr-constraints-bar" hidden></div>
+    </section>
+
+    <!-- Data / Infeasibility Alert Region -->
+    <div id="workspace-alert" class="sr-alert sr-alert--error" role="status" aria-live="polite" hidden></div>
+
+    <!-- State 2: Instant Draft Plan -->
+    <section id="draft-workspace" hidden aria-label="Recommended spending plan">
+      <div class="sr-section-head">
+        <h2 class="sr-section-title">Draft Allocation Ledger</h2>
+        <div class="sr-badge sr-badge--simulated">
+          <span class="sr-badge__dot" aria-hidden="true"></span>
+          Simulated fees · Real public post histories
+        </div>
+      </div>
+
+      <!-- 4-Up KPI Strip -->
+      <div id="kpi-strip" class="sr-kpi-grid"></div>
+
+      <!-- Grounded Narrative Summary -->
+      <div id="plan-narrative" class="sr-narrative" style="margin-top: 20px;"></div>
+
+      <!-- Before vs After Diff (Shown after live pushback) -->
+      <section id="pushback-diff" class="sr-card sr-card--compact" style="margin-top: 20px;" hidden aria-label="Plan update comparison">
+        <div class="sr-section-head" style="margin-bottom: 8px;">
+          <h3 class="sr-section-title" style="font-size: 0.9375rem;">What changed after your pushback</h3>
+          <span id="pushback-diff-summary" class="sr-section-meta"></span>
+        </div>
+        <div id="pushback-diff-grid" class="sr-diff-grid"></div>
+      </section>
+
+      <!-- Creator Signal Inspector (Shown on "Why not Creator_XX?") -->
+      <section id="creator-inspector" class="sr-inspector" style="margin-top: 20px;" hidden aria-label="Creator signal inspection"></section>
+
+      <!-- Creator Allocation Cards -->
+      <div class="sr-section-head" style="margin-top: 24px;">
+        <h2 class="sr-section-title">Selected Creators (<span id="selected-count" class="num">0</span>)</h2>
+        <span class="sr-section-meta">
+          Every number comes strictly from <code class="num">creators.json</code> &amp; deterministic knapsack math.
+        </span>
+      </div>
+
+      <div id="creator-grid" class="sr-creator-grid"></div>
+
+      <!-- Approval & Export Bar -->
+      <div id="approval-bar" class="sr-approval-bar" style="margin-top: 24px;">
+        <div>
+          <div id="approval-title" class="sr-section-title">Ready for Brand Manager Sign-Off</div>
+          <div id="approval-subtitle" class="sr-section-meta">Lock this deterministic plan or download an audit-ready ledger.</div>
+        </div>
+        <div class="sr-approval-bar__actions">
+          <button id="export-csv-btn" type="button" class="sr-btn sr-btn--secondary">Export CSV</button>
+          <button id="export-json-btn" type="button" class="sr-btn sr-btn--secondary">Export JSON</button>
+          <button id="print-plan-btn" type="button" class="sr-btn sr-btn--ghost">Print Brief</button>
+          <button id="approve-plan-btn" type="button" class="sr-btn sr-btn--primary">
+            Approve <span id="approve-btn-amount" class="num">₹10,00,000</span> Plan
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- State 3: Sticky Live Pushback Bar -->
+  <aside id="pushback-bar" class="sr-pushback-sticky" hidden aria-label="Live pushback command bar">
+    <div class="sr-pushback-sticky__inner">
+      <form id="pushback-form" class="sr-pushback-sticky__row" novalidate>
+        <label for="pushback-input" class="sr-only">Push back on the plan in plain language</label>
+        <input
+          id="pushback-input"
+          type="text"
+          class="sr-input"
+          placeholder='Push back in plain English (e.g., "Cut the budget to ₹6,00,000", "Why not Creator_12?", "Swap Creator_03 for someone safer")'
+          autocomplete="off"
+        >
+        <button id="pushback-submit-btn" type="submit" class="sr-btn sr-btn--primary">
+          Apply Pushback
+        </button>
+      </form>
+      <div class="sr-pushback-sticky__chips">
+        <span class="sr-sample-row__label">Try pushback</span>
+        <button type="button" class="sr-chip-btn" data-pushback="Cut the budget to ₹6,00,000">
+          Cut the budget to <span class="num">₹6,00,000</span>
+        </button>
+        <button type="button" class="sr-chip-btn" data-pushback="Why not Creator_12?">
+          Why not <span class="num">Creator_12</span>?
+        </button>
+        <button type="button" class="sr-chip-btn" data-pushback="Swap Creator_03 for someone safer">
+          Swap <span class="num">Creator_03</span> for someone safer
+        </button>
+        <button type="button" class="sr-chip-btn" data-pushback="Reset to ₹10,00,000">
+          Reset to <span class="num">₹10,00,000</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- State 4: Validation Slide-Over Drawer -->
+  <div id="validation-backdrop" class="sr-drawer-backdrop" hidden>
+    <div
+      id="validation-drawer"
+      class="sr-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="validation-drawer-title"
+    >
+      <div class="sr-drawer__header">
+        <div>
+          <h2 id="validation-drawer-title" class="sr-section-title">Backtest &amp; Validation Proof</h2>
+          <p id="validation-drawer-subtitle" class="sr-section-meta">
+            Chronological out-of-sample checks from <code class="num">eval_report.json</code>
+          </p>
+        </div>
+        <button id="close-validation-btn" type="button" class="sr-btn sr-btn--ghost" aria-label="Close validation drawer">
+          Close
+        </button>
+      </div>
+      <div id="validation-drawer-body" class="sr-drawer__body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
