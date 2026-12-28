@@ -24,6 +24,7 @@ import {
   pushSnapshot,
   verifyNarrativeGrounding,
 } from "../../web/app.js";
+import { renderValidationVisuals } from "../../web/js/charts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -242,4 +243,17 @@ test("change summary diff, undo stack, and shareable URL hash round-trip", () =>
   assert.equal(decoded.budgetInr, 600_000);
   assert.deepEqual(decoded.preferredNiches, initialConstraints.preferredNiches);
   assert.equal(decodePlanHash("#plan=not-valid-base64!!!"), null);
+});
+
+test("validation drawer SVG charts and ROI banner render dynamically from eval_report.json", () => {
+  const html = renderValidationVisuals(evalPayload);
+  assert.ok(html.includes("<svg"));
+  assert.ok(html.includes("Target 80.0%"));
+  assert.ok(html.includes("76.2% inside [P10, P90]"));
+  assert.ok(html.includes("0.4203"));
+  assert.ok(html.includes("0.4358"));
+  assert.ok(html.includes("0.5237"));
+  assert.ok(html.includes("4.12x"));
+  assert.ok(html.includes("2.57x"));
+  assert.ok(html.includes("+60.3%"));
 });

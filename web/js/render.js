@@ -5,6 +5,7 @@
 import { escapeHtml, formatCompactViews, formatInr, formatInt, formatSignedInr } from "./formatters.js";
 import { getGroundedNarrative } from "./narrative.js";
 import { renderCreatorCards } from "./render-cards.js";
+import { renderValidationVisuals } from "./charts.js";
 
 function renderConstraintChips(constraintsBar, c) {
   const chips = [
@@ -262,6 +263,7 @@ export function renderValidationDrawer(evalReport) {
     })
     .join("");
 
+  const visualsHtml = renderValidationVisuals(evalReport);
   const calCheck = evalReport.checks.find((c) => c.check_id === "interval_calibration_80pct");
   const covPct = calCheck?.observed_metrics?.empirical_coverage_pct ?? "78.3";
   const abovePct = calCheck?.observed_metrics?.above_p90_pct ?? "14.4";
@@ -273,6 +275,7 @@ export function renderValidationDrawer(evalReport) {
       </span>
       <span class="sr-badge">Window: <span class="num">${escapeHtml(evalReport.backtest_window.train_periods)}</span> → <span class="num">${escapeHtml(evalReport.backtest_window.test_periods)}</span></span>
     </div>
+    ${visualsHtml}
     ${checkCards}
     <div class="sr-limitations-box">
       <strong>Honest Limitations &amp; Failure Notes</strong>

@@ -1,6 +1,18 @@
 # SpendRight AI — EnCode 2027 ("Spend It Right")
 
+**Live Demo:** [spend-right-ai.netlify.app](https://spend-right-ai.netlify.app/) · **GitHub Repo:** [avi221209/Encode-2027-Hackathon-](https://github.com/avi221209/Encode-2027-Hackathon-)
+
 **SpendRight AI** turns a single plain-language campaign brief into an audited, downside-aware creator spending plan (`₹10,00,000` default workflow) backed by out-of-time chronological evaluation, calibrated `[P10, P50, P90]` LightGBM quantile forecasts, and zero-dependency static web execution.
+
+## Real-Data Evaluation Snapshot (`web/data/eval_report.json`)
+
+| Check / Dimension | Real-Data Observed Result |
+| :--- | :--- |
+| **Dataset** | `2,423` real public YouTube Trending episodes across `32` anonymized creators (`1,734` train / `689` held-out test, `0` leaked rows) |
+| **Chronological Accuracy** | `MAE 0.4203`, `RMSE 0.5864`, `MdAPE 29.41%` |
+| **Baseline Gains** | `−3.55% MAE` vs. rolling avg (`0.4358`), `−19.74% MAE` vs. LLM heuristic (`0.5237`) |
+| **80% Calibration** | `76.2%` coverage (`9.43%` below P10, `14.37%` above P90) |
+| **₹10,00,000 Backtest** | `4.12x ROI` (`₹40,03,931` rev, `1,933` conv) vs. `2.57x ROI` (`₹25,44,267` rev, `1,443` conv) — **`+60.3% ROI uplift`** |
 
 ---
 
@@ -77,7 +89,7 @@ uv sync --frozen
 uv run python seed_raw.py
 uv run python evaluate.py
 ```
-This writes processed splits to `data/processed/` and exports `web/data/creators.json` (24 creators) and `web/data/eval_report.json` (`4/4 PASS`: chronological split accuracy, rolling average & LLM-heuristic baseline comparison, empirical 80% `[P10, P90]` interval calibration, and `₹10,00,000` budget backtest vs. naive most-followed picks).
+This writes processed splits to `data/processed/` and exports `web/data/creators.json` (`32` anonymized creators when the real dataset is present in `data/raw/`, or `24` creators in CI fallback mode) and `web/data/eval_report.json` (`4/4 PASS`: chronological split accuracy, rolling average & LLM-heuristic baseline comparison, empirical 80% `[P10, P90]` interval calibration, and `₹10,00,000` budget backtest vs. naive most-followed picks).
 
 ### 2. Run Type Checking & All Tests
 ```bash
