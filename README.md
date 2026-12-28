@@ -6,7 +6,7 @@
 
 ## Preview & Demo
 
-- **Walkthrough Video:** [Watch Demo Walkthrough (`docs/assets/demo-walkthrough.mp4`)](docs/assets/demo-walkthrough.mp4)
+- **Walkthrough Video:** [Watch / Download Demo Walkthrough (`docs/assets/demo-walkthrough.mp4`)](https://github.com/avi221209/Encode-2027-Hackathon-/raw/main/docs/assets/demo-walkthrough.mp4)
 
 | Draft Plan & Provenance Pill (`1280×800`) | 3-Agent Debate & Budget-Cut Diff (`1280×800`) |
 | :---: | :---: |
