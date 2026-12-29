@@ -138,11 +138,11 @@ def generate_raw_datasets(raw_dir: Path, seed: int = 2027) -> tuple[Path, Path]:
             }[post_format]
             sponsor_mult = 0.82 if is_sponsored else 1.07
 
-            # Brand safety score
+            # Approval-ratio proxy score
             if profile["audit_regime"] == "brand_fit_review" and w >= num_weeks - 5:
-                brand_safety = float(np.clip(0.54 + rng.normal(0.0, 0.05), 0.35, 0.72))
+                approval_proxy = float(np.clip(0.54 + rng.normal(0.0, 0.05), 0.35, 0.72))
             else:
-                brand_safety = float(np.clip(0.89 + rng.normal(0.0, 0.04), 0.72, 0.99))
+                approval_proxy = float(np.clip(0.89 + rng.normal(0.0, 0.04), 0.72, 0.99))
 
             # Expected log views & realistic log-normal dispersion
             noise_sigma = 0.16 if profile["tier"] in ("Nano", "Micro") else 0.15
@@ -163,11 +163,9 @@ def generate_raw_datasets(raw_dir: Path, seed: int = 2027) -> tuple[Path, Path]:
             if is_spike_post:
                 likes = round(views * er * 0.72)
                 comments = round(views * 0.0005)  # unusually thin comment depth on spike
-                shares = round(views * 0.0008)
             else:
                 likes = round(views * er * 0.80)
                 comments = round(views * er * 0.11)
-                shares = round(views * er * 0.09)
 
             # Attributed conversions & revenue for ₹10,00,000 backtest
             eff_views_for_conv = views * (0.35 if is_spike_post else 1.0)
@@ -188,11 +186,10 @@ def generate_raw_datasets(raw_dir: Path, seed: int = 2027) -> tuple[Path, Path]:
                     "topic_trend_index": round(topic_trend_index, 4),
                     "post_format": post_format,
                     "is_sponsored": is_sponsored,
-                    "caption_brand_safety_score": round(brand_safety, 4),
+                    "approval_ratio_proxy": round(approval_proxy, 4),
                     "views": views,
                     "likes": likes,
                     "comments": comments,
-                    "shares": shares,
                     "conversions_attributed": conversions,
                     "revenue_attributed_inr": revenue_inr,
                 }

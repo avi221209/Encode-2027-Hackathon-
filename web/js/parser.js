@@ -76,6 +76,14 @@ export function extractCreatorIds(text) {
   return [...ids];
 }
 
+const NO_PLURAL_ACRONYMS = new Set(["ai", "spf", "upi", "sip", "pc"]);
+
+function matchesWholeKeyword(lowerText, keyword) {
+  const escaped = String(keyword).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const suffix = NO_PLURAL_ACRONYMS.has(keyword) ? "" : "(?:s|es)?";
+  return new RegExp(`\\b${escaped}${suffix}\\b`, "i").test(lowerText);
+}
+
 function stripPerCreatorCapClauses(text) {
   return String(text || "")
     .replace(/\b(?:cap|max|limit|at most|no more than)\s+(?:any|each|single|a|per)\s+creator\s+(?:at|to|under)?\s*(?:₹|rs\.?|inr)?\s*[\d,.]+\s*(?:lakh|lakhs|lac|lacs|l|cr|crore|crores|%)?/gi, " ")
@@ -135,14 +143,14 @@ export function parseGoalText(text) {
 
   const preferredNiches = [];
   for (const [niche, keywords] of Object.entries(NICHE_KEYWORDS)) {
-    if (keywords.some((kw) => lower.includes(kw))) {
+    if (keywords.some((kw) => matchesWholeKeyword(lower, kw))) {
       preferredNiches.push(niche);
     }
   }
 
   const preferredTiers = [];
   for (const [tier, keywords] of Object.entries(TIER_KEYWORDS)) {
-    if (keywords.some((kw) => lower.includes(kw))) {
+    if (keywords.some((kw) => matchesWholeKeyword(lower, kw))) {
       preferredTiers.push(tier);
     }
   }

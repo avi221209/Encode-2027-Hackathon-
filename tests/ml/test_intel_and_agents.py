@@ -137,8 +137,7 @@ def test_auditor_ignores_negative_dip_for_view_spike_flag() -> None:
                 "views": views,
                 "likes": round(views * 0.05),
                 "comments": round(views * 0.006),
-                "shares": round(views * 0.004),
-                "caption_brand_safety_score": 0.90,
+                "approval_ratio_proxy": 0.90,
             }
         )
     df = pd.DataFrame(rows)
@@ -160,3 +159,29 @@ def test_split_cqr_uses_strictly_chronological_train_slice_only() -> None:
     assert bundle_a.cqr_low_offset == bundle_b.cqr_low_offset
     assert bundle_a.cqr_high_offset == bundle_b.cqr_high_offset
     assert bundle_a.calibration_diagnostics == bundle_b.calibration_diagnostics
+
+
+def test_materially_changed_predictions_change_allocation() -> None:
+    base_creators = [
+        {
+            "creator_id": f"Creator_{i:02d}",
+            "influencer_intel": {"expected_revenue_inr": {"p10": 320000.0 if i <= 3 else 120000.0, "p50": 500000.0 if i <= 3 else 180000.0, "p90": 700000.0 if i <= 3 else 240000.0}},
+            "conflict_resolution": {"baseline_posts": 3, "recommended_posts": 3, "max_allowed_fee_inr": 250000, "multiplier_applied": 1.0},
+        }
+        for i in range(1, 7)
+    ]
+    flipped_creators = [
+        {
+            "creator_id": f"Creator_{i:02d}",
+            "influencer_intel": {"expected_revenue_inr": {"p10": 120000.0 if i <= 3 else 360000.0, "p50": 180000.0 if i <= 3 else 560000.0, "p90": 240000.0 if i <= 3 else 780000.0}},
+            "conflict_resolution": {"baseline_posts": 3, "recommended_posts": 3, "max_allowed_fee_inr": 250000, "multiplier_applied": 1.0},
+        }
+        for i in range(1, 7)
+    ]
+    plan_a = solve_deterministic_budget(base_creators, budget_inr=750_000, risk_mode="balanced")
+    plan_b = solve_deterministic_budget(flipped_creators, budget_inr=750_000, risk_mode="balanced")
+    ids_a = {item["creator_id"] for item in plan_a["selected"]}  # type: ignore[union-attr]
+    ids_b = {item["creator_id"] for item in plan_b["selected"]}  # type: ignore[union-attr]
+    assert ids_a == {"Creator_01", "Creator_02", "Creator_03"}
+    assert ids_b == {"Creator_04", "Creator_05", "Creator_06"}
+    assert ids_a != ids_b

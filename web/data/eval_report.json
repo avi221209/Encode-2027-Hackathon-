@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T01:56:41Z",
-  "overall_status": "PASS",
-  "passed_count": 4,
+  "generated_at": "2026-12-29T11:04:51Z",
+  "overall_status": "FAIL",
+  "passed_count": 3,
   "total_checks": 4,
   "backtest_window": {
     "dataset_source": "real_public:real_youtube_trending_2019_2020.csv",
@@ -10,7 +10,7 @@
     "test_periods": "2020-01-19..2020-04-14",
     "total_episodes": 2423
   },
-  "reproducibility_hash": "e8bc92ca93d0b918594840d492a6cbf904219dafb7deba6ec27e7524ba57a541",
+  "reproducibility_hash": "969115c82ad936238e0ce972057b57138175f9a832d5af31174304c3ce23fe70",
   "checks": [
     {
       "check_id": "chronological_split_accuracy",
@@ -26,42 +26,42 @@
       },
       "observed_metrics": {
         "leaked_rows": 0,
-        "log_views_mae": 0.4203,
-        "log_views_rmse": 0.5864,
-        "views_mae": 811387.2,
-        "views_rmse": 4421108.7,
-        "views_mdape_pct": 29.41
+        "log_views_mae": 0.4162,
+        "log_views_rmse": 0.5832,
+        "views_mae": 807745.5,
+        "views_rmse": 4416731.9,
+        "views_mdape_pct": 29.9
       },
       "baseline_comparison": {
         "train_rows": 1734,
         "test_rows": 689
       },
-      "summary": "Zero temporal leakage (2020-01-18 < 2020-01-19). Held-out log(views) MAE = 0.4203, RMSE = 0.5864 (MdAPE 29.4%)."
+      "summary": "Zero temporal leakage (2020-01-18 < 2020-01-19). Held-out log(views) MAE = 0.4162, RMSE = 0.5832 (MdAPE 29.9%)."
     },
     {
       "check_id": "baseline_comparison",
-      "title": "Outperformance vs. Rolling Average & LLM Heuristic Baselines",
-      "plain_language_question": "Does Influencer Intel beat a creator's recent rolling average and an LLM-style heuristic guess?",
+      "title": "Outperformance vs. Rolling Average & Rule-Based Heuristic Baselines",
+      "plain_language_question": "Does Influencer Intel beat a creator's recent rolling average and a rule-based heuristic guess?",
       "status": "PASS",
       "passed": true,
       "sample_size": 689,
       "thresholds": {
         "min_mae_improvement_vs_rolling_pct": 0.1,
-        "min_mae_improvement_vs_llm_pct": 5.0
+        "min_mae_improvement_vs_rule_based_pct": 5.0
       },
       "observed_metrics": {
-        "intel_log_views_mae": 0.4203,
-        "intel_log_views_rmse": 0.5864,
-        "mae_reduction_vs_rolling_avg_pct": 3.55,
-        "mae_reduction_vs_llm_heuristic_pct": 19.74
+        "intel_log_views_mae": 0.4162,
+        "intel_log_views_rmse": 0.5832,
+        "mae_reduction_vs_rolling_avg_pct": 4.49,
+        "mae_reduction_vs_rule_based_heuristic_pct": 20.53
       },
       "baseline_comparison": {
         "rolling_avg_log_views_mae": 0.4358,
         "rolling_avg_log_views_rmse": 0.6056,
-        "llm_heuristic_log_views_mae": 0.5237,
-        "llm_heuristic_log_views_rmse": 0.6903
+        "rule_based_heuristic_log_views_mae": 0.5238,
+        "rule_based_heuristic_log_views_rmse": 0.6903
       },
-      "summary": "Intel P50 cut log(views) MAE by 3.6% vs. recent rolling average (0.4203 vs 0.4358) and by 19.7% vs. the LLM-style heuristic (0.5237)."
+      "summary": "Intel P50 cut log(views) MAE by 4.5% vs. recent rolling average (0.4162 vs 0.4358) and by 20.5% vs. the rule-based heuristic (0.5238)."
     },
     {
       "check_id": "interval_calibration_80pct",
@@ -76,55 +76,70 @@
         "max_empirical_coverage_pct": 90.0
       },
       "observed_metrics": {
-        "empirical_coverage_pct": 76.63,
-        "below_p10_pct": 9.43,
-        "above_p90_pct": 13.93,
-        "mean_interval_width_log": 1.1891,
+        "empirical_coverage_pct": 76.92,
+        "below_p10_pct": 10.3,
+        "above_p90_pct": 12.77,
+        "mean_interval_width_log": 1.2127,
         "raw_empirical_coverage_pct": 76.2,
-        "calibrated_empirical_coverage_pct": 76.63,
-        "cqr_low_offset": 0.0008,
-        "cqr_high_offset": 0.0112,
+        "calibrated_empirical_coverage_pct": 76.92,
+        "cqr_low_offset": -0.0063,
+        "cqr_high_offset": 0.0342,
         "selected_method": "cqr_asymmetric"
       },
       "baseline_comparison": {
         "nominal_target_pct": 80.0,
-        "calibration_gap_pct": 3.37,
-        "raw_mean_interval_width_log": 1.1771,
-        "calibrated_mean_interval_width_log": 1.1891,
+        "calibration_gap_pct": 3.08,
+        "raw_mean_interval_width_log": 1.1848,
+        "calibrated_mean_interval_width_log": 1.2127,
         "cal_slice_rows": 348
       },
-      "summary": "76.6% of held-out test posts landed inside [P10, P90] via cqr_asymmetric (raw 76.2% -> CQR 76.6%; 9.4% below P10, 13.9% above P90)."
+      "summary": "76.9% of held-out test posts landed inside [P10, P90] via cqr_asymmetric (raw 76.2% -> CQR 76.9%; 10.3% below P10, 12.8% above P90)."
     },
     {
       "check_id": "budget_backtest_10lakh",
-      "title": "\u20b910,00,000 Budget Backtest vs. Naive Most-Followed Picks",
-      "plain_language_question": "If we spent \u20b910,00,000 on SpendRight AI picks vs. just hiring the most-followed creators, who wins on later posts?",
-      "status": "PASS",
-      "passed": true,
+      "title": "\u20b910,00,000 Budget Backtest vs. Naive Top Historical-Views Picks",
+      "plain_language_question": "For our sunscreen brief, does VouchAI (web/js/optimizer.js scoring) beat top training-median views picks on later posts?",
+      "stated_brief": "Sunscreen launch for college students (Beauty, Lifestyle; \u20b910,00,000)",
+      "status": "FAIL",
+      "passed": false,
       "sample_size": 32,
       "thresholds": {
         "budget_inr": 1000000.0,
         "min_roi_uplift_pct": 15.0
       },
       "observed_metrics": {
-        "spendright_allocated_inr": 972000.0,
-        "spendright_creators_selected": 5.0,
-        "spendright_realized_revenue_inr": 4003930.74,
-        "spendright_realized_conversions": 1932.7,
-        "spendright_realized_views": 41979010.0,
-        "spendright_realized_roi": 4.119,
-        "roi_uplift_vs_naive_pct": 60.28,
-        "conversions_uplift_vs_naive_pct": 33.98
+        "vouchai_allocated_inr": 988000.0,
+        "vouchai_creators_selected": 6.0,
+        "vouchai_realized_revenue_inr": 3602624.46,
+        "vouchai_realized_conversions": 1860.8,
+        "vouchai_realized_views": 41530244.0,
+        "vouchai_realized_roi": 3.646,
+        "vouchai_views_per_inr": 42.03,
+        "vouchai_conversions_per_inr": 0.001883,
+        "vouchai_revenue_per_inr": 3.646,
+        "roi_uplift_vs_naive_pct": 5.68,
+        "conversions_uplift_vs_naive_pct": 4.93
       },
       "baseline_comparison": {
-        "naive_most_followed_allocated_inr": 990000.0,
-        "naive_most_followed_creators_selected": 5.0,
-        "naive_most_followed_realized_revenue_inr": 2544267.17,
-        "naive_most_followed_realized_conversions": 1442.5,
-        "naive_most_followed_realized_views": 36717258.0,
-        "naive_most_followed_realized_roi": 2.57
+        "naive_top_views_allocated_inr": 903000.0,
+        "naive_top_views_creators_selected": 4.0,
+        "naive_top_views_realized_revenue_inr": 3115664.81,
+        "naive_top_views_realized_conversions": 1773.4,
+        "naive_top_views_realized_views": 46359763.0,
+        "naive_top_views_realized_roi": 3.45,
+        "naive_top_views_views_per_inr": 51.34,
+        "naive_top_views_conversions_per_inr": 0.001964,
+        "naive_top_views_revenue_per_inr": 3.45
       },
-      "summary": "On \u20b910,00,000 held-out test spend, SpendRight AI achieved 4.12x realized ROI (1933 conversions) vs. 2.57x (1442 conversions) for naive most-followed picks (+60.3% ROI uplift)."
+      "equal_aov_sensitivity": {
+        "uniform_aov_inr": 2000.0,
+        "vouchai_realized_roi_simulated": 5.086,
+        "naive_top_views_realized_roi_simulated": 3.928,
+        "roi_uplift_vs_naive_pct_simulated": 29.5,
+        "status": "PASS",
+        "passed": true
+      },
+      "summary": "Simulated ROI: VouchAI 3.65x (42.0 views/\u20b9, 1.88 conv/\u20b91k, \u20b93.65 rev/\u20b9) vs. Naive 3.45x (51.3 views/\u20b9, 1.96 conv/\u20b91k, \u20b93.45 rev/\u20b9) \u2014 +5.7% simulated ROI uplift [uniform \u20b92,000 AOV sensitivity: +29.5% (PASS)]."
     }
   ]
 }

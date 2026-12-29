@@ -20,29 +20,46 @@ export function renderBacktestRoiSummary(budgetCheck) {
   if (!budgetCheck) return "";
   const obs = budgetCheck.observed_metrics || {};
   const base = budgetCheck.baseline_comparison || {};
-  const srRoi = Number(obs.spendright_realized_roi ?? 0);
-  const naiveRoi = Number(base.naive_most_followed_realized_roi ?? 0);
+  const eq = budgetCheck.equal_aov_sensitivity || {};
+  const srRoi = Number(obs.vouchai_realized_roi ?? 0);
+  const naiveRoi = Number(base.naive_top_views_realized_roi ?? 0);
   const upliftPct = Number(obs.roi_uplift_vs_naive_pct ?? 0);
-  const srConv = Number(obs.spendright_realized_conversions ?? 0);
-  const naiveConv = Number(base.naive_most_followed_realized_conversions ?? 0);
+  const srConv = Number(obs.vouchai_realized_conversions ?? 0);
+  const naiveConv = Number(base.naive_top_views_realized_conversions ?? 0);
+  const srViewsPerInr = Number(obs.vouchai_views_per_inr ?? 0);
+  const srConvPerInr = Number(obs.vouchai_conversions_per_inr ?? 0);
+  const srRevPerInr = Number(obs.vouchai_revenue_per_inr ?? srRoi);
+  const nViewsPerInr = Number(base.naive_top_views_views_per_inr ?? 0);
+  const nConvPerInr = Number(base.naive_top_views_conversions_per_inr ?? 0);
+  const nRevPerInr = Number(base.naive_top_views_revenue_per_inr ?? naiveRoi);
   const upliftSign = upliftPct >= 0 ? "+" : "";
+  const eqUplift = Number(eq.roi_uplift_vs_naive_pct_simulated ?? 0);
+  const eqSign = eqUplift >= 0 ? "+" : "";
+  const checkPassed = Boolean(budgetCheck.passed);
 
   return `
     <section class="sr-roi-banner" aria-label="₹10,00,000 Budget Backtest ROI Summary">
       <div class="sr-roi-banner__head">
         <span class="sr-reasoning__label">₹10,00,000 Held-Out Budget Backtest</span>
-        <span class="sr-badge sr-badge--pass num">${escapeHtml(`${upliftSign}${upliftPct.toFixed(1)}%`)} ROI uplift</span>
+        <span class="sr-badge ${checkPassed ? "sr-badge--pass" : "sr-badge--error"} num">${escapeHtml(`${upliftSign}${upliftPct.toFixed(1)}%`)} simulated ROI uplift (${escapeHtml(budgetCheck.status || (checkPassed ? "PASS" : "FAIL"))})</span>
+      </div>
+      <div class="sr-section-meta">
+        Uniform <span class="num">₹${escapeHtml(formatInt(eq.uniform_aov_inr ?? 2000))}</span> AOV sensitivity:
+        <strong class="num">${escapeHtml(`${eqSign}${eqUplift.toFixed(1)}%`)}</strong> simulated ROI uplift
+        (<span class="num">${escapeHtml(Number(eq.vouchai_realized_roi_simulated ?? 0).toFixed(2))}x</span> vs.
+        <span class="num">${escapeHtml(Number(eq.naive_top_views_realized_roi_simulated ?? 0).toFixed(2))}x</span>,
+        <strong class="num">${escapeHtml(eq.status || "PASS")}</strong>)
       </div>
       <div class="sr-roi-banner__grid">
         <div class="sr-roi-banner__stat">
           <span class="sr-intel-triple__label">VouchAI Picks</span>
-          <strong class="sr-kpi-card__value--emerald num">${escapeHtml(`${srRoi.toFixed(2)}x`)} ROI</strong>
-          <span class="sr-section-meta"><span class="num">${escapeHtml(formatInt(srConv))}</span> realized conversions</span>
+          <strong class="${checkPassed ? "sr-kpi-card__value--emerald" : ""} num">${escapeHtml(`${srRoi.toFixed(2)}x`)} simulated ROI</strong>
+          <span class="sr-section-meta"><span class="num">${escapeHtml(formatInt(srConv))}</span> conv · <span class="num">${escapeHtml(srViewsPerInr.toFixed(1))}</span> views/₹ · <span class="num">${escapeHtml(srConvPerInr.toFixed(6))}</span> conv/₹ · <span class="num">₹${escapeHtml(srRevPerInr.toFixed(2))}</span> rev/₹</span>
         </div>
         <div class="sr-roi-banner__stat">
-          <span class="sr-intel-triple__label">Naive Most-Followed</span>
-          <strong class="num">${escapeHtml(`${naiveRoi.toFixed(2)}x`)} ROI</strong>
-          <span class="sr-section-meta"><span class="num">${escapeHtml(formatInt(naiveConv))}</span> realized conversions</span>
+          <span class="sr-intel-triple__label">Naive Top Training-Median Views</span>
+          <strong class="num">${escapeHtml(`${naiveRoi.toFixed(2)}x`)} simulated ROI</strong>
+          <span class="sr-section-meta"><span class="num">${escapeHtml(formatInt(naiveConv))}</span> conv · <span class="num">${escapeHtml(nViewsPerInr.toFixed(1))}</span> views/₹ · <span class="num">${escapeHtml(nConvPerInr.toFixed(6))}</span> conv/₹ · <span class="num">₹${escapeHtml(nRevPerInr.toFixed(2))}</span> rev/₹</span>
         </div>
       </div>
     </section>
@@ -119,17 +136,17 @@ export function renderMaeComparisonSvg(baseCheck) {
   const base = baseCheck.baseline_comparison || {};
   const intelMae = Number(obs.intel_log_views_mae ?? 0);
   const rollingMae = Number(base.rolling_avg_log_views_mae ?? 0);
-  const llmMae = Number(base.llm_heuristic_log_views_mae ?? 0);
+  const ruleMae = Number(base.rule_based_heuristic_log_views_mae ?? 0);
   const redRolling = Number(obs.mae_reduction_vs_rolling_avg_pct ?? 0);
-  const redLlm = Number(obs.mae_reduction_vs_llm_heuristic_pct ?? 0);
+  const redRule = Number(obs.mae_reduction_vs_rule_based_heuristic_pct ?? 0);
 
-  const maxMae = Math.max(intelMae, rollingMae, llmMae, 0.01) * 1.08;
+  const maxMae = Math.max(intelMae, rollingMae, ruleMae, 0.01) * 1.08;
   const barX = 120;
   const barMaxW = 172;
   const rows = [
     { label: "Influencer Intel", value: intelMae, note: "Lowest error", fill: "#0F5132", textFill: "#0F5132" },
     { label: "Rolling Average", value: rollingMae, note: `Intel −${redRolling.toFixed(2)}%`, fill: "#71717A", textFill: "#52525B" },
-    { label: "LLM Heuristic", value: llmMae, note: `Intel −${redLlm.toFixed(2)}%`, fill: "#B45309", textFill: "#92400E" },
+    { label: "Rule-Based Heuristic", value: ruleMae, note: `Intel −${redRule.toFixed(2)}%`, fill: "#B45309", textFill: "#92400E" },
   ];
 
   const rowsSvg = rows
@@ -145,7 +162,7 @@ export function renderMaeComparisonSvg(baseCheck) {
     })
     .join("");
 
-  const aria = `Held-out log(views) MAE comparison: Influencer Intel ${intelMae.toFixed(4)}, Rolling Average ${rollingMae.toFixed(4)}, LLM Heuristic ${llmMae.toFixed(4)}`;
+  const aria = `Held-out log(views) MAE comparison: Influencer Intel ${intelMae.toFixed(4)}, Rolling Average ${rollingMae.toFixed(4)}, Rule-Based Heuristic ${ruleMae.toFixed(4)}`;
 
   return `
     <div class="sr-chart-card">

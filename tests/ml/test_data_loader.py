@@ -35,8 +35,20 @@ def test_strict_chronological_split_and_features() -> None:
     assert len(ds.test_df) > 0
     assert ds.train_df["published_at_dt"].max() < ds.test_df["published_at_dt"].min()
 
-    # All required pre-post features must exist with zero NaNs
+    # All required pre-post features must exist cleanly, excluding removed synthetic/constant columns
+    assert "shares" not in ds.full_df.columns
+    for removed_col in ("is_sponsored", "format_code", "platform_code", "log_followers_at_post", "tier_code", "prior_brand_safety_mean_4"):
+        assert removed_col not in FEATURE_COLUMNS
+    assert "prior_approval_proxy_mean_4" in FEATURE_COLUMNS
     for col in FEATURE_COLUMNS:
+        assert "share" not in col
         assert col in ds.train_df.columns
         assert not ds.train_df[col].isna().any()
         assert not ds.test_df[col].isna().any()
+
+    # Spot-check strict strictly-prior history (no current-row or future leakage) on first 3 creators
+    for cid in sorted(ds.full_df["creator_id"].unique())[:3]:
+        cdf = ds.full_df[ds.full_df["creator_id"] == cid].sort_values("published_at_dt")
+        if len(cdf) >= 2:
+            assert (cdf["days_since_last_post"].iloc[1:] > 0).all()
+            assert (cdf["prior_post_count"].diff().dropna() == 1).all()

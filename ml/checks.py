@@ -11,8 +11,8 @@ from data_loader import LoadedDataset
 from resolver import solve_deterministic_budget
 
 
-def compute_llm_heuristic_log_views(train_df: pd.DataFrame, test_df: pd.DataFrame) -> np.ndarray:
-    """Vectorized LLM-style pre-post heuristic: coarse tier view-to-follower ratio * topic trend."""
+def compute_rule_based_heuristic_log_views(train_df: pd.DataFrame, test_df: pd.DataFrame) -> np.ndarray:
+    """Vectorized rule-based pre-post heuristic: coarse tier view-to-scale ratio * topic trend."""
     train_ratio = train_df["views"].astype(float) / np.maximum(train_df["followers_at_post"].astype(float), 1.0)
     tier_ratios = train_ratio.groupby(train_df["tier"]).median().to_dict()
     global_ratio = float(train_ratio.median())
@@ -80,7 +80,7 @@ def build_baseline_comparison_check(
     actual_log: np.ndarray,
     pred_log_p50: np.ndarray,
 ) -> dict[str, Any]:
-    """Check 2: Outperformance vs. creator rolling average and LLM-style heuristic."""
+    """Check 2: Outperformance vs. creator rolling average and rule-based heuristic."""
     intel_mae_log = float(np.mean(np.abs(actual_log - pred_log_p50)))
     intel_rmse_log = float(np.sqrt(np.mean((actual_log - pred_log_p50) ** 2)))
 
@@ -88,46 +88,46 @@ def build_baseline_comparison_check(
     rolling_mae_log = float(np.mean(np.abs(actual_log - rolling_avg_log)))
     rolling_rmse_log = float(np.sqrt(np.mean((actual_log - rolling_avg_log) ** 2)))
 
-    llm_heuristic_log = compute_llm_heuristic_log_views(dataset.train_df, dataset.test_df)
-    llm_mae_log = float(np.mean(np.abs(actual_log - llm_heuristic_log)))
-    llm_rmse_log = float(np.sqrt(np.mean((actual_log - llm_heuristic_log) ** 2)))
+    rule_heuristic_log = compute_rule_based_heuristic_log_views(dataset.train_df, dataset.test_df)
+    rule_mae_log = float(np.mean(np.abs(actual_log - rule_heuristic_log)))
+    rule_rmse_log = float(np.sqrt(np.mean((actual_log - rule_heuristic_log) ** 2)))
 
     mae_vs_rolling_pct = ((rolling_mae_log - intel_mae_log) / max(rolling_mae_log, 1e-6)) * 100.0
-    mae_vs_llm_pct = ((llm_mae_log - intel_mae_log) / max(llm_mae_log, 1e-6)) * 100.0
+    mae_vs_rule_pct = ((rule_mae_log - intel_mae_log) / max(rule_mae_log, 1e-6)) * 100.0
 
     passed = (
         mae_vs_rolling_pct >= 0.1
-        and mae_vs_llm_pct >= 5.0
+        and mae_vs_rule_pct >= 5.0
         and intel_rmse_log < rolling_rmse_log
-        and intel_rmse_log < llm_rmse_log
+        and intel_rmse_log < rule_rmse_log
     )
     return {
         "check_id": "baseline_comparison",
-        "title": "Outperformance vs. Rolling Average & LLM Heuristic Baselines",
-        "plain_language_question": "Does Influencer Intel beat a creator's recent rolling average and an LLM-style heuristic guess?",
+        "title": "Outperformance vs. Rolling Average & Rule-Based Heuristic Baselines",
+        "plain_language_question": "Does Influencer Intel beat a creator's recent rolling average and a rule-based heuristic guess?",
         "status": "PASS" if passed else "FAIL",
         "passed": passed,
         "sample_size": len(dataset.test_df),
         "thresholds": {
             "min_mae_improvement_vs_rolling_pct": 0.1,
-            "min_mae_improvement_vs_llm_pct": 5.0,
+            "min_mae_improvement_vs_rule_based_pct": 5.0,
         },
         "observed_metrics": {
             "intel_log_views_mae": round(intel_mae_log, 4),
             "intel_log_views_rmse": round(intel_rmse_log, 4),
             "mae_reduction_vs_rolling_avg_pct": round(mae_vs_rolling_pct, 2),
-            "mae_reduction_vs_llm_heuristic_pct": round(mae_vs_llm_pct, 2),
+            "mae_reduction_vs_rule_based_heuristic_pct": round(mae_vs_rule_pct, 2),
         },
         "baseline_comparison": {
             "rolling_avg_log_views_mae": round(rolling_mae_log, 4),
             "rolling_avg_log_views_rmse": round(rolling_rmse_log, 4),
-            "llm_heuristic_log_views_mae": round(llm_mae_log, 4),
-            "llm_heuristic_log_views_rmse": round(llm_rmse_log, 4),
+            "rule_based_heuristic_log_views_mae": round(rule_mae_log, 4),
+            "rule_based_heuristic_log_views_rmse": round(rule_rmse_log, 4),
         },
         "summary": (
             f"Intel P50 cut log(views) MAE by {mae_vs_rolling_pct:.1f}% vs. recent rolling average "
-            f"({intel_mae_log:.4f} vs {rolling_mae_log:.4f}) and by {mae_vs_llm_pct:.1f}% vs. "
-            f"the LLM-style heuristic ({llm_mae_log:.4f})."
+            f"({intel_mae_log:.4f} vs {rolling_mae_log:.4f}) and by {mae_vs_rule_pct:.1f}% vs. "
+            f"the rule-based heuristic ({rule_mae_log:.4f})."
         ),
     }
 
@@ -208,98 +208,137 @@ def build_interval_calibration_check(
     }
 
 
-def build_budget_backtest_check(
-    pre_cutoff_creators: list[dict[str, Any]],
-    test_df: pd.DataFrame,
-    budget_inr: int,
-) -> dict[str, Any]:
-    """Check 4: ₹10,00,000 budget backtest vs. naive most-followed creators on later posts."""
-    model_plan = solve_deterministic_budget(pre_cutoff_creators, budget_inr=budget_inr, risk_mode="balanced")
-    test_realized = (
-        test_df.groupby("creator_id")
-        .agg(
-            realized_views_per_post=("views", "mean"),
-            realized_conv_per_post=("conversions_attributed", "mean"),
-            realized_rev_per_post=("revenue_attributed_inr", "mean"),
-        )
-        .to_dict("index")
-    )
+STATED_BRIEF_NICHES: tuple[str, ...] = ("Beauty", "Lifestyle")
+STATED_BRIEF_LABEL: str = "Sunscreen launch for college students (Beauty, Lifestyle; ₹10,00,000)"
+UNIFORM_SENSITIVITY_AOV_INR: float = 2000.0
 
-    model_realized_rev = 0.0
-    model_realized_conv = 0.0
-    model_realized_views = 0.0
-    for item in model_plan["selected"]:  # type: ignore[union-attr]
-        cid = str(item["creator_id"])
-        rec_posts = int(item["recommended_posts"])
+
+def _score_selected_realized(
+    items: list[tuple[str, int, int]], test_realized: dict[Any, dict[Any, Any]], uniform_aov: float | None = None
+) -> dict[str, float]:
+    rev = conv = views = spent = 0.0
+    for cid, posts, fee in items:
+        spent += fee
         obs = test_realized.get(cid)
         if obs is None:
             continue
-        model_realized_rev += float(obs["realized_rev_per_post"]) * rec_posts
-        model_realized_conv += float(obs["realized_conv_per_post"]) * rec_posts
-        model_realized_views += float(obs["realized_views_per_post"]) * rec_posts
+        views += float(obs["realized_views_per_post"]) * posts
+        c_post = float(obs["realized_conv_per_post"]) * posts
+        conv += c_post
+        rev += (c_post * uniform_aov) if uniform_aov is not None else (float(obs["realized_rev_per_post"]) * posts)
+    denom = max(spent, 1.0)
+    return {
+        "spent": spent, "rev": rev, "conv": conv, "views": views, "roi": rev / denom,
+        "views_per_inr": views / denom, "conv_per_inr": conv / denom, "rev_per_inr": rev / denom,
+    }
 
-    model_spent = int(model_plan["total_allocated_inr"])  # type: ignore[arg-type]
-    model_roi = model_realized_rev / max(model_spent, 1)
 
-    sorted_by_followers = sorted(
-        pre_cutoff_creators,
-        key=lambda c: (-int(c["latest_followers"]), str(c["creator_id"])),
+def _recompute_uniform_aov_creators(creators: list[dict[str, Any]], aov: float) -> list[dict[str, Any]]:
+    updated: list[dict[str, Any]] = []
+    for c in creators:
+        copy = {**c, "influencer_intel": {**c["influencer_intel"]}}
+        convs = copy["influencer_intel"]["expected_conversions"]
+        fee = max(int(c["fee_card"]["quoted_fee_inr"]), 1)
+        rev_triple = {k: round(float(convs[k]) * aov, 2) for k in ("p10", "p50", "p90")}
+        roi_triple = {k: round(rev_triple[k] / fee, 2) for k in ("p10", "p50", "p90")}
+        copy["influencer_intel"]["expected_revenue_inr"] = {**rev_triple, "is_simulated": True}
+        copy["influencer_intel"]["expected_roi_multiple"] = {**roi_triple, "is_simulated": True}
+        updated.append(copy)
+    return updated
+
+
+def build_budget_backtest_check(
+    pre_cutoff_creators: list[dict[str, Any]], train_df: pd.DataFrame, test_df: pd.DataFrame, budget_inr: int
+) -> dict[str, Any]:
+    """Check 4: ₹10,00,000 budget backtest using web/js/optimizer.js scoring vs. train median views."""
+    model_plan = solve_deterministic_budget(
+        pre_cutoff_creators, budget_inr=budget_inr, risk_mode="balanced", preferred_niches=list(STATED_BRIEF_NICHES)
     )
-    naive_spent = 0
-    naive_realized_rev = 0.0
-    naive_realized_conv = 0.0
-    naive_realized_views = 0.0
-    naive_count = 0
-    for c in sorted_by_followers:
-        full_fee = int(c["fee_card"]["quoted_fee_inr"])
-        base_posts = int(c["fee_card"]["baseline_posts"])
-        if naive_spent + full_fee <= budget_inr:
-            naive_spent += full_fee
-            naive_count += 1
-            obs = test_realized.get(str(c["creator_id"]))
-            if obs is None:
-                continue
-            naive_realized_rev += float(obs["realized_rev_per_post"]) * base_posts
-            naive_realized_conv += float(obs["realized_conv_per_post"]) * base_posts
-            naive_realized_views += float(obs["realized_views_per_post"]) * base_posts
+    test_realized = test_df.groupby("creator_id").agg(
+        realized_views_per_post=("views", "mean"),
+        realized_conv_per_post=("conversions_attributed", "mean"),
+        realized_rev_per_post=("revenue_attributed_inr", "mean"),
+    ).to_dict("index")
+    train_median_views = train_df.groupby("creator_id")["views"].median().to_dict()
 
-    naive_roi = naive_realized_rev / max(naive_spent, 1)
-    roi_uplift_pct = ((model_roi - naive_roi) / max(naive_roi, 1e-6)) * 100.0
-    conv_uplift_pct = ((model_realized_conv - naive_realized_conv) / max(naive_realized_conv, 1e-6)) * 100.0
-    passed = roi_uplift_pct >= 15.0 and model_realized_conv > naive_realized_conv
+    def _naive_items(pool: list[dict[str, Any]]) -> list[tuple[str, int, int]]:
+        ranked = sorted(pool, key=lambda c: (-float(train_median_views.get(str(c["creator_id"]), 0.0)), str(c["creator_id"])))
+        picked: list[tuple[str, int, int]] = []
+        spent = 0
+        for c in ranked:
+            fee = int(c["fee_card"]["quoted_fee_inr"])
+            if spent + fee <= budget_inr:
+                spent += fee
+                picked.append((str(c["creator_id"]), int(c["fee_card"]["baseline_posts"]), fee))
+        return picked
+
+    m_items = [(str(x["creator_id"]), int(x["recommended_posts"]), int(x["fee_inr"])) for x in model_plan["selected"]]
+    n_items = _naive_items(pre_cutoff_creators)
+    m_res = _score_selected_realized(m_items, test_realized)
+    n_res = _score_selected_realized(n_items, test_realized)
+
+    roi_uplift_pct = ((m_res["roi"] - n_res["roi"]) / max(n_res["roi"], 1e-6)) * 100.0
+    conv_uplift_pct = ((m_res["conv"] - n_res["conv"]) / max(n_res["conv"], 1e-6)) * 100.0
+    passed = roi_uplift_pct >= 15.0 and m_res["conv"] > n_res["conv"]
+
+    # Equal-AOV sensitivity run: uniform ₹2,000 order value across all niches
+    eq_pool = _recompute_uniform_aov_creators(pre_cutoff_creators, UNIFORM_SENSITIVITY_AOV_INR)
+    eq_plan = solve_deterministic_budget(
+        eq_pool, budget_inr=budget_inr, risk_mode="balanced", preferred_niches=list(STATED_BRIEF_NICHES)
+    )
+    eq_m_items = [(str(x["creator_id"]), int(x["recommended_posts"]), int(x["fee_inr"])) for x in eq_plan["selected"]]
+    eq_n_items = _naive_items(eq_pool)
+    eq_m = _score_selected_realized(eq_m_items, test_realized, UNIFORM_SENSITIVITY_AOV_INR)
+    eq_n = _score_selected_realized(eq_n_items, test_realized, UNIFORM_SENSITIVITY_AOV_INR)
+    eq_uplift_pct = ((eq_m["roi"] - eq_n["roi"]) / max(eq_n["roi"], 1e-6)) * 100.0
+    eq_passed = eq_uplift_pct >= 15.0 and eq_m["conv"] > eq_n["conv"]
 
     return {
         "check_id": "budget_backtest_10lakh",
-        "title": "₹10,00,000 Budget Backtest vs. Naive Most-Followed Picks",
-        "plain_language_question": "If we spent ₹10,00,000 on VouchAI picks vs. just hiring the most-followed creators, who wins on later posts?",
+        "title": "₹10,00,000 Budget Backtest vs. Naive Top Historical-Views Picks",
+        "plain_language_question": "For our sunscreen brief, does VouchAI (web/js/optimizer.js scoring) beat top training-median views picks on later posts?",
+        "stated_brief": STATED_BRIEF_LABEL,
         "status": "PASS" if passed else "FAIL",
         "passed": passed,
         "sample_size": len(pre_cutoff_creators),
-        "thresholds": {
-            "budget_inr": float(budget_inr),
-            "min_roi_uplift_pct": 15.0,
-        },
+        "thresholds": {"budget_inr": float(budget_inr), "min_roi_uplift_pct": 15.0},
         "observed_metrics": {
-            "spendright_allocated_inr": float(model_spent),
-            "spendright_creators_selected": float(len(model_plan["selected"])),  # type: ignore[arg-type]
-            "spendright_realized_revenue_inr": round(model_realized_rev, 2),
-            "spendright_realized_conversions": round(model_realized_conv, 1),
-            "spendright_realized_views": round(model_realized_views, 0),
-            "spendright_realized_roi": round(model_roi, 3),
+            "vouchai_allocated_inr": m_res["spent"],
+            "vouchai_creators_selected": float(len(m_items)),
+            "vouchai_realized_revenue_inr": round(m_res["rev"], 2),
+            "vouchai_realized_conversions": round(m_res["conv"], 1),
+            "vouchai_realized_views": round(m_res["views"], 0),
+            "vouchai_realized_roi": round(m_res["roi"], 3),
+            "vouchai_views_per_inr": round(m_res["views_per_inr"], 2),
+            "vouchai_conversions_per_inr": round(m_res["conv_per_inr"], 6),
+            "vouchai_revenue_per_inr": round(m_res["rev_per_inr"], 3),
             "roi_uplift_vs_naive_pct": round(roi_uplift_pct, 2),
             "conversions_uplift_vs_naive_pct": round(conv_uplift_pct, 2),
         },
         "baseline_comparison": {
-            "naive_most_followed_allocated_inr": float(naive_spent),
-            "naive_most_followed_creators_selected": float(naive_count),
-            "naive_most_followed_realized_revenue_inr": round(naive_realized_rev, 2),
-            "naive_most_followed_realized_conversions": round(naive_realized_conv, 1),
-            "naive_most_followed_realized_views": round(naive_realized_views, 0),
-            "naive_most_followed_realized_roi": round(naive_roi, 3),
+            "naive_top_views_allocated_inr": n_res["spent"],
+            "naive_top_views_creators_selected": float(len(n_items)),
+            "naive_top_views_realized_revenue_inr": round(n_res["rev"], 2),
+            "naive_top_views_realized_conversions": round(n_res["conv"], 1),
+            "naive_top_views_realized_views": round(n_res["views"], 0),
+            "naive_top_views_realized_roi": round(n_res["roi"], 3),
+            "naive_top_views_views_per_inr": round(n_res["views_per_inr"], 2),
+            "naive_top_views_conversions_per_inr": round(n_res["conv_per_inr"], 6),
+            "naive_top_views_revenue_per_inr": round(n_res["rev_per_inr"], 3),
+        },
+        "equal_aov_sensitivity": {
+            "uniform_aov_inr": UNIFORM_SENSITIVITY_AOV_INR,
+            "vouchai_realized_roi_simulated": round(eq_m["roi"], 3),
+            "naive_top_views_realized_roi_simulated": round(eq_n["roi"], 3),
+            "roi_uplift_vs_naive_pct_simulated": round(eq_uplift_pct, 2),
+            "status": "PASS" if eq_passed else "FAIL",
+            "passed": eq_passed,
         },
         "summary": (
-            f"On ₹10,00,000 held-out test spend, VouchAI achieved {model_roi:.2f}x realized ROI "
-            f"({model_realized_conv:.0f} conversions) vs. {naive_roi:.2f}x ({naive_realized_conv:.0f} conversions) "
-            f"for naive most-followed picks (+{roi_uplift_pct:.1f}% ROI uplift)."
+            f"Simulated ROI: VouchAI {m_res['roi']:.2f}x ({m_res['views_per_inr']:.1f} views/₹, "
+            f"{m_res['conv_per_inr']*1000:.2f} conv/₹1k, ₹{m_res['rev_per_inr']:.2f} rev/₹) vs. Naive "
+            f"{n_res['roi']:.2f}x ({n_res['views_per_inr']:.1f} views/₹, {n_res['conv_per_inr']*1000:.2f} conv/₹1k, "
+            f"₹{n_res['rev_per_inr']:.2f} rev/₹) — {roi_uplift_pct:+.1f}% simulated ROI uplift "
+            f"[uniform ₹2,000 AOV sensitivity: {eq_uplift_pct:+.1f}% ({'PASS' if eq_passed else 'FAIL'})]."
         ),
     }

@@ -152,14 +152,13 @@ def prepare_real_youtube_df(csv_path: Path) -> tuple[pd.DataFrame, dict[str, dic
     filtered["is_sponsored"] = 0
     filtered["post_format"] = "Dedicated Video"
     filtered["platform"] = "YouTube"
-    filtered["shares"] = np.maximum(1.0, np.round(filtered["comments"].astype(float) * 0.65)).astype(int)
 
-    # Real approval ratio proxy for brand-safety check
+    # Approval-ratio proxy from real likes/dislikes and uppercase title hook
     like_f = np.maximum(filtered["likes"].astype(float), 1.0)
     dislike_f = np.maximum(filtered["dislikes"].astype(float), 0.0)
     approval = like_f / np.maximum(like_f + dislike_f, 1.0)
     caps_penalty = np.where(filtered["has_caps_hook"] > 0, 0.06, 0.0)
-    filtered["caption_brand_safety_score"] = np.clip(approval - caps_penalty, 0.35, 0.99).round(4)
+    filtered["approval_ratio_proxy"] = np.clip(approval - caps_penalty, 0.35, 0.99).round(4)
 
     # Compute train-split creator tier & simulated fee cards (strictly pre-cutoff)
     cutoff_dt = filtered["published_at_dt"].quantile(0.75)
@@ -201,13 +200,20 @@ def prepare_real_youtube_df(csv_path: Path) -> tuple[pd.DataFrame, dict[str, dic
     aov = filtered["niche"].map(NICHE_AOV_INR).fillna(1800.0)
     filtered["revenue_attributed_inr"] = np.round(filtered["conversions_attributed"].astype(float) * aov, 2)
 
-    # Real niche-level trailing topic momentum index (lagged by 1 post so zero leakage)
+    # Real niche-level trailing topic momentum index computed strictly over timestamps < current published_at_dt
     filtered = filtered.sort_values(["published_at_dt", "creator_id", "post_id"]).reset_index(drop=True)
     filtered["log_views_tmp"] = np.log1p(filtered["views"].astype(float))
-    niche_grp = filtered.groupby("niche", sort=False)["log_views_tmp"].shift(1)
-    niche_4 = niche_grp.groupby(filtered["niche"]).rolling(12, min_periods=1).mean().reset_index(level=0, drop=True)
-    niche_12 = niche_grp.groupby(filtered["niche"]).rolling(40, min_periods=1).mean().reset_index(level=0, drop=True)
-    filtered["topic_trend_index"] = np.exp((niche_4 - niche_12).fillna(0.0)).clip(0.65, 1.55).round(4)
+    ts_niche = (
+        filtered.groupby(["niche", "published_at_dt"], sort=True)["log_views_tmp"]
+        .mean()
+        .reset_index()
+        .sort_values(["niche", "published_at_dt"])
+    )
+    shifted_ts_lv = ts_niche.groupby("niche", sort=False)["log_views_tmp"].shift(1)
+    niche_4 = shifted_ts_lv.groupby(ts_niche["niche"]).rolling(12, min_periods=1).mean().reset_index(level=0, drop=True)
+    niche_12 = shifted_ts_lv.groupby(ts_niche["niche"]).rolling(40, min_periods=1).mean().reset_index(level=0, drop=True)
+    ts_niche["topic_trend_index"] = np.exp((niche_4 - niche_12).fillna(0.0)).clip(0.65, 1.55).round(4)
+    filtered = filtered.merge(ts_niche[["niche", "published_at_dt", "topic_trend_index"]], on=["niche", "published_at_dt"], how="left")
 
     # Strip all real channel names, video_ids, titles, descriptions, tags
     keep_cols = [
@@ -222,11 +228,10 @@ def prepare_real_youtube_df(csv_path: Path) -> tuple[pd.DataFrame, dict[str, dic
         "topic_trend_index",
         "post_format",
         "is_sponsored",
-        "caption_brand_safety_score",
+        "approval_ratio_proxy",
         "views",
         "likes",
         "comments",
-        "shares",
         "conversions_attributed",
         "revenue_attributed_inr",
         "title_length",

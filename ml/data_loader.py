@@ -20,12 +20,11 @@ FEATURE_COLUMNS: Final[list[str]] = [
     "momentum_delta_4_12",
     "rolling_std_log_views_8",
     "rolling_engagement_rate_4",
-    "rolling_comment_share_ratio_4",
+    "rolling_comment_like_ratio_4",
     "days_since_last_post",
     "prior_post_count",
-    "log_followers_at_post",
     "topic_trend_index_pre",
-    "prior_brand_safety_mean_4",
+    "prior_approval_proxy_mean_4",
     "title_length",
     "title_word_count",
     "has_number_in_title",
@@ -33,17 +32,10 @@ FEATURE_COLUMNS: Final[list[str]] = [
     "tag_count",
     "publish_dow",
     "publish_hour",
-    "is_sponsored",
     "niche_code",
-    "tier_code",
-    "platform_code",
-    "format_code",
 ]
 
 NICHE_CODES: Final[dict[str, int]] = {"Tech": 0, "Beauty": 1, "Finance": 2, "Lifestyle": 3, "Food": 4, "Gaming": 5}
-TIER_CODES: Final[dict[str, int]] = {"Nano": 0, "Micro": 1, "Mid": 2, "Macro": 3}
-PLATFORM_CODES: Final[dict[str, int]] = {"Instagram": 0, "YouTube": 1, "Multi": 2}
-FORMAT_CODES: Final[dict[str, int]] = {"Reel": 0, "Dedicated Video": 1, "Short": 2, "Carousel": 3}
 
 
 @dataclass(frozen=True)
@@ -82,18 +74,16 @@ def _compute_strictly_pre_post_features(df: pd.DataFrame) -> pd.DataFrame:
     ordered = df.sort_values(["creator_id", "published_at_dt", "post_id"]).copy()
     ordered["log_views"] = np.log1p(ordered["views"].astype(float))
     ordered["engagement_rate"] = (
-        ordered["likes"].astype(float) + ordered["comments"].astype(float) + ordered["shares"].astype(float)
+        ordered["likes"].astype(float) + ordered["comments"].astype(float)
     ) / np.maximum(ordered["views"].astype(float), 1.0)
-    ordered["comment_share_ratio"] = (
-        ordered["comments"].astype(float) + ordered["shares"].astype(float)
-    ) / np.maximum(ordered["likes"].astype(float), 1.0)
+    ordered["comment_like_ratio"] = ordered["comments"].astype(float) / np.maximum(ordered["likes"].astype(float), 1.0)
 
     grp = ordered.groupby("creator_id", sort=False)
     shifted_lv = grp["log_views"].shift(1)
     shifted_er = grp["engagement_rate"].shift(1)
-    shifted_csr = grp["comment_share_ratio"].shift(1)
+    shifted_clr = grp["comment_like_ratio"].shift(1)
     shifted_topic = grp["topic_trend_index"].shift(1)
-    shifted_safety = grp["caption_brand_safety_score"].shift(1)
+    shifted_approval = grp["approval_ratio_proxy"].shift(1)
     shifted_date = grp["published_at_dt"].shift(1)
 
     ordered["rolling_baseline_log_views_4"] = (
@@ -110,21 +100,20 @@ def _compute_strictly_pre_post_features(df: pd.DataFrame) -> pd.DataFrame:
     ordered["rolling_engagement_rate_4"] = (
         shifted_er.groupby(ordered["creator_id"]).rolling(4, min_periods=1).median().reset_index(level=0, drop=True)
     )
-    ordered["rolling_comment_share_ratio_4"] = (
-        shifted_csr.groupby(ordered["creator_id"]).rolling(4, min_periods=1).median().reset_index(level=0, drop=True)
+    ordered["rolling_comment_like_ratio_4"] = (
+        shifted_clr.groupby(ordered["creator_id"]).rolling(4, min_periods=1).median().reset_index(level=0, drop=True)
     )
     ordered["topic_trend_index_pre"] = (
         shifted_topic.groupby(ordered["creator_id"]).rolling(4, min_periods=1).mean().reset_index(level=0, drop=True)
-    ).fillna(ordered["topic_trend_index"].astype(float))
-    ordered["prior_brand_safety_mean_4"] = (
-        shifted_safety.groupby(ordered["creator_id"]).rolling(4, min_periods=1).mean().reset_index(level=0, drop=True)
+    ).fillna(1.0)
+    ordered["prior_approval_proxy_mean_4"] = (
+        shifted_approval.groupby(ordered["creator_id"]).rolling(4, min_periods=1).mean().reset_index(level=0, drop=True)
     ).fillna(0.85)
 
     ordered["days_since_last_post"] = (
         (ordered["published_at_dt"] - shifted_date).dt.days.fillna(7.0).clip(lower=0.25, upper=120.0)
     )
     ordered["prior_post_count"] = grp.cumcount().astype(float)
-    ordered["log_followers_at_post"] = np.log1p(ordered["followers_at_post"].astype(float))
 
     for col, default_val in (
         ("title_length", 48.0),
@@ -140,9 +129,6 @@ def _compute_strictly_pre_post_features(df: pd.DataFrame) -> pd.DataFrame:
         ordered[col] = ordered[col].astype(float)
 
     ordered["niche_code"] = ordered["niche"].map(NICHE_CODES).fillna(-1).astype(int)
-    ordered["tier_code"] = ordered["tier"].map(TIER_CODES).fillna(-1).astype(int)
-    ordered["platform_code"] = ordered["platform"].map(PLATFORM_CODES).fillna(-1).astype(int)
-    ordered["format_code"] = ordered["post_format"].map(FORMAT_CODES).fillna(-1).astype(int)
 
     # Drop first 3 cold-start posts per creator where prior baseline is unstable
     ordered = ordered[ordered["prior_post_count"] >= 3].copy()

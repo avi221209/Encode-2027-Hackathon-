@@ -229,7 +229,7 @@ export function renderWorkspace(state, handlers) {
       <span class="sr-kpi-card__note">Median P50: <strong class="num">${escapeHtml(formatInt(plan.totals.views.p50))}</strong> views</span>
     </div>
     <div class="sr-kpi-card">
-      <span class="sr-kpi-card__label">Projected ROI (P50)</span>
+      <span class="sr-kpi-card__label">Projected ROI (P50 · Sim.)</span>
       <span class="sr-kpi-card__value num">${escapeHtml(plan.totals.roiMultiple.p50.toFixed(2))}x</span>
       <span class="sr-kpi-card__note">80% range: <span class="num">${escapeHtml(plan.totals.roiMultiple.p10.toFixed(2))}x – ${escapeHtml(plan.totals.roiMultiple.p90.toFixed(2))}x</span></span>
     </div>
@@ -314,7 +314,7 @@ export function renderValidationDrawer(evalReport) {
     <div class="sr-limitations-box">
       <strong>Honest Limitations &amp; Failure Notes</strong>
       <ul>
-        <li><strong>Simulated rate cards:</strong> Fee quotes (<code class="num">is_simulated: true</code>) are calibrated market benchmarks, not live signed creator contracts—actual creator negotiation can shift ROI.</li>
+        <li><strong>Simulated commercial &amp; proxy fields:</strong> Fee quotes (<code class="num">is_simulated: true</code>), inferred follower bands, conversions, and revenue/ROI are simulated benchmarks—not live signed contracts or private attribution logs.</li>
         <li><strong>Right-tail under-coverage:</strong> Held-out <code class="num">[P10, P90]</code> coverage is <span class="num">${escapeHtml(covPct)}%</span> (target <span class="num">80%</span>), with <span class="num">${escapeHtml(abovePct)}%</span> of posts exceeding <code class="num">P90</code> during viral spikes.</li>
         <li><strong>Historical attribution assumption:</strong> Conversion projections assume a creator's historical conversion-per-view efficiency holds on your landing page and creative brief.</li>
         <li><strong>Snapshot scope:</strong> Evaluated on <span class="num">${escapeHtml(evalReport.backtest_window.total_episodes)}</span> post episodes across anonymized creators; brand-new creators with &lt;3 posts are excluded.</li>

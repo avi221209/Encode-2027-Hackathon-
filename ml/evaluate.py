@@ -52,7 +52,8 @@ def _assemble_creator_cards(
                 "tier": str(latest["tier"]),
                 "platform": str(latest["platform"]),
                 "follower_band": format_follower_band(int(latest["followers_at_post"])),
-                "latest_followers": int(latest["followers_at_post"]),
+                "followers_is_simulated": True,
+                "outcomes_is_simulated": True,
                 "fee_card": fee_card,
                 "trend_scout": trend_scout,
                 "influencer_intel": intel,
@@ -103,7 +104,7 @@ def run_evaluation_and_export(
         build_chronological_check(dataset, actual_log, actual_views, pred_log_p50, pred_views_p50),
         build_baseline_comparison_check(dataset, actual_log, pred_log_p50),
         calibration_check,
-        build_budget_backtest_check(pre_cutoff_creators, dataset.test_df, budget_inr=budget_inr),
+        build_budget_backtest_check(pre_cutoff_creators, dataset.train_df, dataset.test_df, budget_inr=budget_inr),
     ]
     passed_count = sum(1 for ch in checks if ch["passed"])
     overall_status = "PASS" if passed_count == 4 else "FAIL"
@@ -111,21 +112,29 @@ def run_evaluation_and_export(
     final_bundle = train_quantile_intel(dataset.full_df)
     if not use_cqr_export:
         final_bundle = replace(final_bundle, cqr_low_offset=0.0, cqr_high_offset=0.0)
-    forward_creators = _assemble_creator_cards(dataset.full_df, final_bundle, dataset.fee_cards_by_creator)
-    export_creators = [{k: v for k, v in c.items() if k != "latest_followers"} for c in forward_creators]
+    export_creators = _assemble_creator_cards(dataset.full_df, final_bundle, dataset.fee_cards_by_creator)
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    anonymization_policy = {
+        "id_pattern": "Creator_01..N",
+        "pii_removed": True,
+        "simulated_fields": [
+            "fee_card",
+            "follower_band",
+            "expected_conversions",
+            "expected_revenue_inr",
+            "expected_roi_multiple",
+        ],
+        "fee_cards_simulated_note": (
+            "Fees, inferred follower bands, and conversion/revenue/ROI proxies "
+            "are simulated benchmarks; views, likes, comments, and publish timestamps are real public data."
+        ),
+    }
     creators_payload: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": now_iso,
         "currency": "INR",
-        "anonymization_policy": {
-            "id_pattern": "Creator_01..N",
-            "pii_removed": True,
-            "fee_cards_simulated_note": (
-                "All fee cards marked is_simulated=true represent calibrated benchmark rate cards, not live creator quotes."
-            ),
-        },
+        "anonymization_policy": anonymization_policy,
         "creator_count": len(export_creators),
         "creators": export_creators,
     }

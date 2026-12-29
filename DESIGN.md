@@ -74,7 +74,7 @@ VouchAI is designed as a **calm, editorial finance and media-buying instrument**
 
 - **No filter sidebars:** The entire brand manager journey lives inside a **single centered editorial column** (`max-width: 1120px`, horizontal padding `32px` on desktop, `16px` on mobile) so non-technical users never hunt across multi-pane dashboards.
 - **Desktop (`1280×800`):**
-  - Compact `64px` top header (brand mark, simulated-data disclosure pill, `"4/4 Backtest Proof"` button).
+  - Compact `64px` top header (brand mark, simulated-data disclosure pill, `"Backtest Proof"` button).
   - Plain-language Goal Bar + parsed constraint chips directly below.
   - `4-column` KPI summary strip (`Budget Cap`, `Allocated`, `Expected P50 Outcome`, `Safe Range [P10–P90]`).
   - `2-column` or clean `3-column` creator card grid (`repeat(auto-fill, minmax(320px, 1fr))`) with generous `20px` gaps, followed by the Pushback + Before/After Diff panel and bottom Approval Action bar.

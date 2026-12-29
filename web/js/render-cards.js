@@ -93,7 +93,7 @@ export function renderCreatorCards(gridEl, plan, constraints, onDropCreator) {
           <div class="sr-creator-card__top">
             <div>
               <h3 class="sr-creator-card__id num">${escapeHtml(creator.creator_id)}</h3>
-              <div class="sr-creator-card__meta">${escapeHtml(creator.niche)} · ${escapeHtml(creator.tier)} · ${escapeHtml(creator.platform)} (${escapeHtml(creator.follower_band)})</div>
+              <div class="sr-creator-card__meta">${escapeHtml(creator.niche)} · ${escapeHtml(creator.tier)} · ${escapeHtml(creator.platform)} (${escapeHtml(creator.follower_band)} est. sim.)</div>
             </div>
             <div class="sr-creator-card__fee-block">
               <div class="sr-creator-card__fee num">${escapeHtml(formatInr(slot.feeInr))}</div>
@@ -104,7 +104,7 @@ export function renderCreatorCards(gridEl, plan, constraints, onDropCreator) {
           <div class="sr-badge-row">
             <span class="sr-badge ${isNeedsReview ? "sr-badge--review" : "sr-badge--verified"}"><span class="sr-badge__dot" aria-hidden="true"></span>${escapeHtml(audit.trust_status)}</span>
             <span class="sr-badge ${trendClass}">${escapeHtml(trend.momentum_label)} (<span class="num">${escapeHtml(velSign + trend.velocity_pct)}%</span>)</span>
-            <span class="sr-badge sr-badge--simulated" title="${escapeHtml(creator.fee_card.fee_disclosure)}">Simulated fee</span>
+            <span class="sr-badge sr-badge--simulated" title="${escapeHtml(creator.fee_card.fee_disclosure)} · Conversions, revenue, and follower band are simulated.">Simulated fee · est. ROI</span>
           </div>
 
           <div class="sr-intel-box">

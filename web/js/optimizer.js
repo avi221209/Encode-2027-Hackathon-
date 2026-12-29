@@ -67,7 +67,6 @@ export function optimizeBudget(creators, constraints) {
   const excludedSet = new Set(constraints.excludedIds || []);
   const includedSet = new Set(constraints.includedIds || []);
   const prefNiches = new Set(constraints.preferredNiches || []);
-  const prefTiers = new Set(constraints.preferredTiers || []);
 
   let perCreatorCapInr = budgetInr;
   if (Number(constraints.maxCreatorSharePct) > 0) {
@@ -141,10 +140,9 @@ export function optimizeBudget(creators, constraints) {
     const spreadPenalty = isConservative ? 0.35 * Math.max(0, slot.revenueInr.p90 - slot.revenueInr.p10) : 0;
     const riskAdjustedRev = Math.max(1, blendedRev - spreadPenalty);
     const nicheWeight = prefNiches.size > 0 && prefNiches.has(creator.niche) ? 1.85 : 1.0;
-    const tierWeight = prefTiers.size > 0 && prefTiers.has(creator.tier) ? 1.12 : 1.0;
     const tightnessWeight = isConservative ? Math.max(0.65, 1.35 - 0.35 * slot.relativeSpread) : 1.0;
 
-    const utility = Math.max(1, Math.round(riskAdjustedRev * reviewDiscount * nicheWeight * tierWeight * tightnessWeight));
+    const utility = Math.max(1, Math.round(riskAdjustedRev * reviewDiscount * nicheWeight * tightnessWeight));
     const entry = {
       creator,
       slot,

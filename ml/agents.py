@@ -70,23 +70,21 @@ def run_campaign_auditor(creator_history_df: pd.DataFrame) -> dict[str, object]:
     iqr_spike_mask = views > upper_fence
     iqr_outlier_count = int(np.sum(iqr_spike_mask))
 
-    # Check comment+share depth directly on the IQR spike posts vs baseline
-    comment_share_rate = (
-        ordered["comments"].to_numpy(dtype=float) + ordered["shares"].to_numpy(dtype=float)
-    ) / np.maximum(views, 1.0)
-    baseline_csr = float(np.median(comment_share_rate[:-4])) if len(comment_share_rate) > 4 else float(np.median(comment_share_rate))
+    # Check comment depth directly on the IQR spike posts vs baseline
+    comment_rate = ordered["comments"].to_numpy(dtype=float) / np.maximum(views, 1.0)
+    baseline_cr = float(np.median(comment_rate[:-4])) if len(comment_rate) > 4 else float(np.median(comment_rate))
     if iqr_outlier_count > 0:
-        spike_min_csr = float(np.min(comment_share_rate[iqr_spike_mask]))
-        thin_discussion_on_spike = spike_min_csr < 0.45 * max(baseline_csr, 1e-6)
+        spike_min_cr = float(np.min(comment_rate[iqr_spike_mask]))
+        thin_discussion_on_spike = spike_min_cr < 0.45 * max(baseline_cr, 1e-6)
     else:
         thin_discussion_on_spike = False
 
-    # Brand-fit tagger
-    recent_safety = float(ordered["caption_brand_safety_score"].tail(5).mean())
-    min_recent_safety = float(ordered["caption_brand_safety_score"].tail(5).min())
-    if recent_safety >= 0.82 and min_recent_safety >= 0.72:
+    # Approval-ratio proxy brand-fit tagger
+    recent_approval = float(ordered["approval_ratio_proxy"].tail(5).mean())
+    min_recent_approval = float(ordered["approval_ratio_proxy"].tail(5).min())
+    if recent_approval >= 0.82 and min_recent_approval >= 0.72:
         brand_fit_tag = "Strong Brand Fit"
-    elif recent_safety >= 0.68:
+    elif recent_approval >= 0.68:
         brand_fit_tag = "Moderate Brand Fit"
     else:
         brand_fit_tag = "Brand-Fit Check"
@@ -95,9 +93,9 @@ def run_campaign_auditor(creator_history_df: pd.DataFrame) -> dict[str, object]:
     if z_score_max >= 2.5 and (iqr_outlier_count >= 1 or thin_discussion_on_spike):
         anomaly_flags.append(f"view_spike_z_{z_score_max:.1f}_above_iqr_fence")
     if thin_discussion_on_spike:
-        anomaly_flags.append("lower_comment_share_depth_during_spike")
+        anomaly_flags.append("lower_comment_depth_during_spike")
     if brand_fit_tag == "Brand-Fit Check":
-        anomaly_flags.append("recent_caption_brand_fit_below_0.68")
+        anomaly_flags.append("recent_approval_proxy_below_0.68")
 
     needs_review = len(anomaly_flags) > 0
     if needs_review:
@@ -107,14 +105,14 @@ def run_campaign_auditor(creator_history_df: pd.DataFrame) -> dict[str, object]:
         if iqr_outlier_count >= 1 and z_score_max >= 2.5:
             reason_bits.append(f"{iqr_outlier_count} post(s) exceeded the IQR band (max z={z_score_max:.1f})")
         if thin_discussion_on_spike:
-            reason_bits.append("comment/share depth was thinner than this creator's usual baseline")
+            reason_bits.append("comment depth was thinner than this creator's usual baseline")
         if brand_fit_tag == "Brand-Fit Check":
-            reason_bits.append(f"recent caption brand-fit score averaged {recent_safety:.2f}")
+            reason_bits.append(f"recent approval-ratio proxy averaged {recent_approval:.2f}")
         detail = "; ".join(reason_bits)
         auditor_summary = f"Needs Review — something to check, not an accusation: {detail}."
     else:
         trust_status = "Verified"
-        trust_score = round(float(np.clip(84.0 + (recent_safety - 0.80) * 60.0 - max(0.0, z_score_max - 1.5) * 3.0, 78.0, 97.0)), 1)
+        trust_score = round(float(np.clip(84.0 + (recent_approval - 0.80) * 60.0 - max(0.0, z_score_max - 1.5) * 3.0, 78.0, 97.0)), 1)
         auditor_summary = (
             f"Verified — consistent engagement cadence (max z={z_score_max:.1f}, "
             f"IQR spikes={iqr_outlier_count}) and {brand_fit_tag.lower()}."
@@ -126,7 +124,7 @@ def run_campaign_auditor(creator_history_df: pd.DataFrame) -> dict[str, object]:
         "z_score_max": round(z_score_max, 2),
         "iqr_outlier_count": iqr_outlier_count,
         "brand_fit_tag": brand_fit_tag,
-        "brand_safety_score": round(recent_safety, 3),
+        "approval_ratio_proxy": round(recent_approval, 3),
         "anomaly_flags": anomaly_flags,
         "eligible_for_auto_allocation": True,
         "auditor_summary": auditor_summary,

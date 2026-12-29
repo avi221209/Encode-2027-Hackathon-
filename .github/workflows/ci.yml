@@ -32,7 +32,7 @@ jobs:
           uv run python -m compileall -q . ../tests/ml
           uv run pyrefly check
 
-      - name: Run ML evaluation & validate JSON contracts
+      - name: Run synthetic-data code check & JSON contract verification (not a result)
         working-directory: ml
         run: |
           uv run python seed_raw.py
@@ -50,9 +50,45 @@ jobs:
               for k in ('expected_views', 'engagement_lift', 'expected_conversions', 'expected_revenue_inr', 'expected_roi_multiple'):
                   t = c['influencer_intel'][k]
                   assert t['p10'] <= t['p50'] <= t['p90']
-          assert eval_doc['overall_status'] == 'PASS'
-          assert eval_doc['passed_count'] == eval_doc['total_checks'] == 4
-          print('JSON contract verification passed: 24 creators, 4/4 checks PASS')
+          by_id = {ch['check_id']: ch for ch in eval_doc['checks']}
+          c1, c2, c3, c4 = (
+              by_id['chronological_split_accuracy'],
+              by_id['baseline_comparison'],
+              by_id['interval_calibration_80pct'],
+              by_id['budget_backtest_10lakh'],
+          )
+          expected = {
+              'chronological_split_accuracy': (
+                  c1['observed_metrics']['leaked_rows'] <= c1['thresholds']['max_leaked_rows']
+                  and c1['observed_metrics']['log_views_mae'] <= c1['thresholds']['max_log_views_mae']
+                  and c1['observed_metrics']['log_views_rmse'] <= c1['thresholds']['max_log_views_rmse']
+              ),
+              'baseline_comparison': (
+                  c2['observed_metrics']['mae_reduction_vs_rolling_avg_pct'] >= c2['thresholds']['min_mae_improvement_vs_rolling_pct']
+                  and c2['observed_metrics']['mae_reduction_vs_rule_based_heuristic_pct'] >= c2['thresholds']['min_mae_improvement_vs_rule_based_pct']
+                  and c2['observed_metrics']['intel_log_views_rmse'] < c2['baseline_comparison']['rolling_avg_log_views_rmse']
+                  and c2['observed_metrics']['intel_log_views_rmse'] < c2['baseline_comparison']['rule_based_heuristic_log_views_rmse']
+              ),
+              'interval_calibration_80pct': (
+                  c3['thresholds']['min_empirical_coverage_pct']
+                  <= c3['observed_metrics']['empirical_coverage_pct']
+                  <= c3['thresholds']['max_empirical_coverage_pct']
+              ),
+              'budget_backtest_10lakh': (
+                  c4['observed_metrics']['roi_uplift_vs_naive_pct'] >= c4['thresholds']['min_roi_uplift_pct']
+                  and c4['observed_metrics']['vouchai_realized_conversions'] > c4['baseline_comparison']['naive_top_views_realized_conversions']
+              ),
+          }
+          for ch in eval_doc['checks']:
+              assert ch['passed'] is expected[ch['check_id']]
+              assert ch['status'] == ('PASS' if ch['passed'] else 'FAIL')
+          eq = c4['equal_aov_sensitivity']
+          assert eq['status'] == ('PASS' if eq['passed'] else 'FAIL')
+          expected_passed = sum(1 for ch in eval_doc['checks'] if ch['passed'])
+          assert eval_doc['total_checks'] == 4
+          assert eval_doc['passed_count'] == expected_passed
+          assert eval_doc['overall_status'] == ('PASS' if expected_passed == eval_doc['total_checks'] else 'FAIL')
+          print('Synthetic-data code check passed (' + str(creators_doc['creator_count']) + ' creators, overall_status=' + str(eval_doc['overall_status']) + ', ' + str(eval_doc['passed_count']) + '/' + str(eval_doc['total_checks']) + ')')
           "
 
       - name: Run Python unit & integration tests
