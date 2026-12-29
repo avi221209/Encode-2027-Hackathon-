@@ -203,7 +203,7 @@ test("pushback regression: swap X for Y, cut+keep, non-1000 ceiling, OOM clamp, 
   assert.equal(csvCell("=CMD()"), "'=CMD()");
   assert.equal(csvCell("+1+1"), "'+1+1");
   assert.equal(csvCell('He said "hi", ok'), '"He said ""hi"", ok"');
-  assert.equal(buildShareCsvFilename(600_000), "spendright-plan-600000.csv");
+  assert.equal(buildShareCsvFilename(600_000), "vouchai-plan-600000.csv");
   assert.ok(getGroundedNarrative(optimizeBudget(creators, base), base).includes("₹"));
 });
 
@@ -305,8 +305,8 @@ test("outreach markdown brief packet includes grounded creator details, disclosu
   const plan = optimizeBudget(creators, constraints);
   const md = planToOutreachMarkdown(plan, constraints);
 
-  assert.equal(buildOutreachMdFilename(plan.budgetInr), "spendright-outreach-1000000.md");
-  assert.ok(md.includes("# SpendRight AI — Creator Outreach Packet"));
+  assert.equal(buildOutreachMdFilename(plan.budgetInr), "vouchai-outreach-1000000.md");
+  assert.ok(md.includes("# VouchAI — Creator Outreach Packet"));
   assert.ok(md.includes("Simulated Fee Cards Disclosure"));
   assert.ok(md.includes("ASCI / FTC Disclosure Reminder"));
   assert.ok(md.includes("UTM link issued"));

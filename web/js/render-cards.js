@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Creator allocation cards & expandable 3-agent debate renderer.
+ * VouchAI — Creator allocation cards & expandable 3-agent debate renderer.
  */
 
 import { escapeHtml, formatCompactViews, formatInr, formatInt } from "./formatters.js";

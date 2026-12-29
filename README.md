@@ -1,8 +1,8 @@
-# SpendRight AI — EnCode 2027 ("Spend It Right")
+# VouchAI — EnCode 2027 ("Spend It Right")
 
 **Live Demo:** [spend-right-ai.netlify.app](https://spend-right-ai.netlify.app/) · **GitHub Repo:** [avi221209/Encode-2027-Hackathon-](https://github.com/avi221209/Encode-2027-Hackathon-)
 
-**SpendRight AI** turns a single plain-language campaign brief into an audited, downside-aware creator spending plan (`₹10,00,000` default workflow) backed by out-of-time chronological evaluation, calibrated `[P10, P50, P90]` LightGBM quantile forecasts, and zero-dependency static web execution.
+**VouchAI** turns a single plain-language campaign brief into an audited, downside-aware creator spending plan (`₹10,00,000` default workflow) backed by out-of-time chronological evaluation, calibrated `[P10, P50, P90]` LightGBM quantile forecasts, and zero-dependency static web execution.
 
 ## Preview & Demo
 
@@ -10,11 +10,11 @@
 
 | Draft Plan & Provenance Pill (`1280×800`) | 3-Agent Debate & Budget-Cut Diff (`1280×800`) |
 | :---: | :---: |
-| ![SpendRight AI Draft Plan](docs/assets/desktop-plan.png) | ![SpendRight AI Debate & Pushback Diff](docs/assets/desktop-debate-diff.png) |
+| ![VouchAI Draft Plan](docs/assets/desktop-plan.png) | ![VouchAI Debate & Pushback Diff](docs/assets/desktop-debate-diff.png) |
 
 | Backtest Validation Drawer (`1280×800`) | Responsive Mobile View (`375×812`) |
 | :---: | :---: |
-| ![SpendRight AI Validation Drawer](docs/assets/desktop-validation.png) | ![SpendRight AI Mobile View](docs/assets/mobile-view.png) |
+| ![VouchAI Validation Drawer](docs/assets/desktop-validation.png) | ![VouchAI Mobile View](docs/assets/mobile-view.png) |
 
 ## Real-Data Evaluation Snapshot (`web/data/eval_report.json`)
 

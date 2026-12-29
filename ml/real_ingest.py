@@ -1,4 +1,4 @@
-"""Ingest and anonymize real public YouTube trending creator posts into SpendRight's canonical frame."""
+"""Ingest and anonymize real public YouTube trending creator posts into VouchAI's canonical frame."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def find_real_dataset(raw_dir: Path) -> Path | None:
 
 
 def classify_niche(category_id: int, title: str, tags: str) -> str:
-    """Deterministically map YouTube category_id and title/tags into SpendRight's 6 niches."""
+    """Deterministically map YouTube category_id and title/tags into VouchAI's 6 niches."""
     text = f"{title} {tags}".lower()
     if category_id == 28 or re.search(r"\b(tech|iphone|android|laptop|gpu|cpu|unbox|review|gadget|pc build)\b", text):
         return "Tech"

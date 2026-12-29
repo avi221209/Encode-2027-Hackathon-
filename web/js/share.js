@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — URL hash (#plan=...) encoder/decoder for shareable scenarios.
+ * VouchAI — URL hash (#plan=...) encoder/decoder for shareable scenarios.
  */
 
 const HASH_PREFIX = "#plan=";

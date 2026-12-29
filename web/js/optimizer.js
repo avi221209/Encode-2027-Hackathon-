@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Deterministic 0-1 knapsack budget optimizer & creator reasoning.
+ * VouchAI — Deterministic 0-1 knapsack budget optimizer & creator reasoning.
  */
 
 import { formatInr } from "./formatters.js";

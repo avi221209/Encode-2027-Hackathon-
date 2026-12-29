@@ -39,7 +39,7 @@ def resolve_creator_conflict(
             "max_allowed_fee_inr": capped_fee,
             "uncertainty_note": (
                 "Uncertainty widened: recent statistical spikes require a quick human check before "
-                "committing full multi-post spend, so SpendRight shifts weight toward P10 downside."
+                "committing full multi-post spend, so VouchAI shifts weight toward P10 downside."
             ),
             "tradeoff_explanation": (
                 f"Trend Scout shows Rising momentum ({trend_scout['velocity_pct']:+.1f}%) and Influencer Intel "
@@ -70,7 +70,7 @@ def resolve_creator_conflict(
             ),
             "tradeoff_explanation": (
                 f"Campaign Auditor flagged 'Needs Review — something to check, not an accusation' while "
-                f"momentum is {momentum_label}. SpendRight caps allocation at 50% (1 test post instead of "
+                f"momentum is {momentum_label}. VouchAI caps allocation at 50% (1 test post instead of "
                 f"{baseline_posts}) with a conservative 0.45x scoring multiplier."
             ),
         }

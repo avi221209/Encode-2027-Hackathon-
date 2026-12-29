@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Application coordinator & public ES6 module surface.
+ * VouchAI — Application coordinator & public ES6 module surface.
  */
 
 export {
@@ -203,7 +203,7 @@ async function initApp() {
     const alert = document.getElementById("workspace-alert");
     if (alert) {
       alert.hidden = false;
-      alert.textContent = `Could not load SpendRight datasets: ${err instanceof Error ? err.message : String(err)}`;
+      alert.textContent = `Could not load VouchAI datasets: ${err instanceof Error ? err.message : String(err)}`;
     }
     return;
   }
@@ -307,13 +307,13 @@ async function initApp() {
         }, 1800);
       }
     } catch {
-      window.prompt("Copy shareable SpendRight plan URL:", window.location.href);
+      window.prompt("Copy shareable VouchAI plan URL:", window.location.href);
     }
   });
 
   document.getElementById("export-json-btn")?.addEventListener("click", () => {
     if (state.currentPlan) {
-      downloadTextFile("spendright_plan.json", JSON.stringify(buildPlanJsonPayload(state), null, 2), "application/json");
+      downloadTextFile("vouchai_plan.json", JSON.stringify(buildPlanJsonPayload(state), null, 2), "application/json");
     }
   });
 

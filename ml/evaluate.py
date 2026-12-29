@@ -165,7 +165,7 @@ def run_evaluation_and_export(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run SpendRight AI ML evaluation and JSON export.")
+    parser = argparse.ArgumentParser(description="Run VouchAI ML evaluation and JSON export.")
     root = Path(__file__).resolve().parent.parent
     parser.add_argument("--raw-dir", type=Path, default=root / "data" / "raw")
     parser.add_argument("--processed-dir", type=Path, default=root / "data" / "processed")

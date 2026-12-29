@@ -271,7 +271,7 @@ def build_budget_backtest_check(
     return {
         "check_id": "budget_backtest_10lakh",
         "title": "₹10,00,000 Budget Backtest vs. Naive Most-Followed Picks",
-        "plain_language_question": "If we spent ₹10,00,000 on SpendRight AI picks vs. just hiring the most-followed creators, who wins on later posts?",
+        "plain_language_question": "If we spent ₹10,00,000 on VouchAI picks vs. just hiring the most-followed creators, who wins on later posts?",
         "status": "PASS" if passed else "FAIL",
         "passed": passed,
         "sample_size": len(pre_cutoff_creators),
@@ -298,7 +298,7 @@ def build_budget_backtest_check(
             "naive_most_followed_realized_roi": round(naive_roi, 3),
         },
         "summary": (
-            f"On ₹10,00,000 held-out test spend, SpendRight AI achieved {model_roi:.2f}x realized ROI "
+            f"On ₹10,00,000 held-out test spend, VouchAI achieved {model_roi:.2f}x realized ROI "
             f"({model_realized_conv:.0f} conversions) vs. {naive_roi:.2f}x ({naive_realized_conv:.0f} conversions) "
             f"for naive most-followed picks (+{roi_uplift_pct:.1f}% ROI uplift)."
         ),

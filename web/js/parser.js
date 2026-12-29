@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Plain-language goal & pushback parser (strictly zero forecasted numbers).
+ * VouchAI — Plain-language goal & pushback parser (strictly zero forecasted numbers).
  */
 
 import { formatInr } from "./formatters.js";

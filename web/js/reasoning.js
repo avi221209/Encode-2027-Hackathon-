@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Deterministic creator reasoning, signal inspection & Before/After diffs.
+ * VouchAI — Deterministic creator reasoning, signal inspection & Before/After diffs.
  */
 
 import { formatCompactViews, formatInr } from "./formatters.js";

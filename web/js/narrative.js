@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Grounded narrative builder, numeric provenance guard, and CSV export.
+ * VouchAI — Grounded narrative builder, numeric provenance guard, and CSV/MD exports.
  */
 
 import { csvCell, formatInr, formatInt } from "./formatters.js";
@@ -50,7 +50,7 @@ export function narratePlanSummary(plan, constraints) {
   const count = plan.selected.length;
   const reviewPicks = plan.selected.filter((x) => x.creator.campaign_auditor.trust_status === "Needs Review");
   const conflictClause = reviewPicks.length
-    ? ` ${reviewPicks.map((x) => x.creator.creator_id).join(", ")} flagged "Needs Review" on historical view spikes, so SpendRight capped them at 50% (1 test post instead of 3).`
+    ? ` ${reviewPicks.map((x) => x.creator.creator_id).join(", ")} flagged "Needs Review" on historical view spikes, so VouchAI capped them at 50% (1 test post instead of 3).`
     : " Every selected creator carries Verified audit status with no statistical spike caps required.";
 
   const modeLabel = constraints.saferBias ? "downside-protected (P10-weighted)" : "balanced P50";
@@ -100,7 +100,7 @@ export function getGroundedNarrative(plan, constraints) {
  */
 export function buildShareCsvFilename(budgetInr) {
   const cleanBudget = Math.max(0, Math.round(Number(budgetInr) || 0));
-  return `spendright-plan-${cleanBudget}.csv`;
+  return `vouchai-plan-${cleanBudget}.csv`;
 }
 
 /**
@@ -154,7 +154,7 @@ export function planToCsv(plan) {
  */
 export function buildOutreachMdFilename(budgetInr) {
   const cleanBudget = Math.max(0, Math.round(Number(budgetInr) || 0));
-  return `spendright-outreach-${cleanBudget}.md`;
+  return `vouchai-outreach-${cleanBudget}.md`;
 }
 
 /**
@@ -193,9 +193,9 @@ export function planToOutreachMarkdown(plan, constraints) {
   });
 
   return [
-    `# SpendRight AI — Creator Outreach Packet`,
+    `# VouchAI — Creator Outreach Packet`,
     ``,
-    `- **Campaign Goal:** ${constraints.goalText || "SpendRight Campaign"}`,
+    `- **Campaign Goal:** ${constraints.goalText || "VouchAI Campaign"}`,
     `- **Budget Cap:** ${formatInr(plan.budgetInr)} · **Allocated:** ${formatInr(plan.totalAllocatedInr)} · **Reserve:** ${formatInr(plan.remainingInr)}`,
     `- **Active Risk Constraints:** ${activeFlags.join(" · ")}`,
     `- **Simulated Fee Cards Disclosure:** All creator fees and rate bands (\`is_simulated: true\`) are benchmark estimates calibrated from public view distributions, not signed live creator quotes.`,

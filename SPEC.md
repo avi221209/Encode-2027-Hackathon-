@@ -1,8 +1,8 @@
-# Spec: SpendRight AI (EnCode 2027 — "Spend It Right")
+# Spec: VouchAI (EnCode 2027 — "Spend It Right")
 
 ## 1. Objective
 
-SpendRight AI helps a non-technical brand manager turn a single plain-language campaign goal into an auditable, downside-aware, approved **₹10,00,000** creator spending plan—with full uncertainty bands (`[P10, P50, P90]`), fraud/trust vetting, multi-agent conflict resolution, and out-of-sample backtest proof.
+VouchAI helps a non-technical brand manager turn a single plain-language campaign goal into an auditable, downside-aware, approved **₹10,00,000** creator spending plan—with full uncertainty bands (`[P10, P50, P90]`), fraud/trust vetting, multi-agent conflict resolution, and out-of-sample backtest proof.
 
 ### Target User
 - **Non-technical Brand Manager** (marketing lead without ML, SQL, or Python skills) allocating a brand campaign budget (default flagship scenario: `₹10,00,000` INR).
@@ -102,7 +102,7 @@ SpendRight AI helps a non-technical brand manager turn a single plain-language c
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SpendRightCreatorsDataset",
+  "title": "VouchAICreatorsDataset",
   "type": "object",
   "required": [
     "schema_version",
@@ -467,7 +467,7 @@ SpendRight AI helps a non-technical brand manager turn a single plain-language c
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SpendRightEvalReport",
+  "title": "VouchAIEvalReport",
   "type": "object",
   "required": [
     "schema_version",
@@ -593,7 +593,7 @@ SpendRight AI helps a non-technical brand manager turn a single plain-language c
     {
       "check_id": "optimizer_uplift_vs_baselines",
       "title": "Portfolio ROI & Downside Uplift vs. Naive Allocation",
-      "plain_language_question": "Does SpendRight beat splitting money evenly or picking the biggest follower counts?",
+      "plain_language_question": "Does VouchAI beat splitting money evenly or picking the biggest follower counts?",
       "status": "PASS",
       "passed": true,
       "sample_size": 60,
@@ -773,4 +773,4 @@ From **one plain-language sentence** to an **approved ₹10,00,000 spending plan
   - Graceful, actionable error message if pushback creates an impossible budget constraint (e.g., required creators exceed `₹10,00,000`).
 - **AC-6 (4-Check Backtest Proof Panel)**: Clicking *"Verify Track Record (4/4 Checks)"* opens the backtest report backed 100% by `web/data/eval_report.json`, displaying all 4 mandatory checks (`interval_calibration`, `optimizer_uplift_vs_baselines`, `auditor_fraud_precision_recall`, `conflict_resolution_and_determinism`) with Pass/Fail pills and plain-English explanations.
 - **AC-7 (Strict Numeric Provenance)**: Automated tests confirm zero numbers in the UI or approved export originate from the LLM; every number traces strictly to `creators.json`, `eval_report.json`, `optimizer.js`, or the user's stated budget/constraints.
-- **AC-8 (Plan Approval & Procurement Export)**: Clicking **"Approve ₹10,00,000 Spending Plan"** transitions the workspace to an `APPROVED` state with a unique plan summary, lock confirmation, and 1-click download of `spendright_approved_plan.json`, `spendright_approved_plan.csv`, or print-ready brief.
+- **AC-8 (Plan Approval & Procurement Export)**: Clicking **"Approve ₹10,00,000 Spending Plan"** transitions the workspace to an `APPROVED` state with a unique plan summary, lock confirmation, and 1-click download of `vouchai_approved_plan.json`, `vouchai_approved_plan.csv`, or print-ready brief.

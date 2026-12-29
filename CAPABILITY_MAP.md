@@ -1,6 +1,6 @@
-# Capability Map: SpendRight AI (EnCode 2027 — "Spend It Right")
+# Capability Map: VouchAI (EnCode 2027 — "Spend It Right")
 
-SpendRight AI spans five independently testable capabilities with a strict acyclic dependency graph.
+VouchAI spans five independently testable capabilities with a strict acyclic dependency graph.
 
 | Module id | Responsibility | Depends on |
 |---|---|---|

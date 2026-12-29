@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Zero-dependency DOM renderer for workspace, Change Summary Strip, and Validation Drawer.
+ * VouchAI — Zero-dependency DOM renderer for workspace, Change Summary Strip, and Validation Drawer.
  */
 
 import { escapeHtml, formatCompactViews, formatInr, formatInt, formatSignedInr } from "./formatters.js";

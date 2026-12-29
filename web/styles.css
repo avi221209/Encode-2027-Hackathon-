@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SpendRight AI — Editorial Finance & Media-Buying Stylesheet
+   VouchAI — Editorial Finance & Media-Buying Stylesheet
    Tokens & rules locked to DESIGN.md | Zero external dependencies
    ========================================================================== */
 
@@ -177,18 +177,19 @@ select {
 }
 
 .sr-brand__mark {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-md);
-  background-color: var(--accent-emerald);
-  color: #FFFFFF;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: -0.02em;
+  border-radius: 9px;
+}
+
+.sr-brand__svg {
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 
 .sr-brand__title {

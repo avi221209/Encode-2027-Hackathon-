@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Pure undo history stack for safe scenario exploration.
+ * VouchAI — Pure undo history stack for safe scenario exploration.
  */
 
 /**

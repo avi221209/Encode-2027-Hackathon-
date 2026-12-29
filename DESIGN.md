@@ -1,12 +1,12 @@
-# Design System: SpendRight AI
-**Product:** SpendRight AI — EnCode 2027 ("Spend It Right")  
+# Design System: VouchAI
+**Product:** VouchAI — EnCode 2027 ("Spend It Right")  
 **Architecture:** Zero-dependency Vanilla HTML5, CSS3, ES6+ JS (`web/styles.css`)
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-SpendRight AI is designed as a **calm, editorial finance and media-buying instrument**—closer to Stripe's billing ledgers, Linear's crisp workspaces, and Notion's paper hierarchy than an "AI chatbot."
+VouchAI is designed as a **calm, editorial finance and media-buying instrument**—closer to Stripe's billing ledgers, Linear's crisp workspaces, and Notion's paper hierarchy than an "AI chatbot."
 
 - **Editorial restraint:** Warm off-white paper canvas, crisp white surfaces separated by `1px` warm-stone hairlines, generous whitespace, and clear typographic hierarchy.
 - **Anti-slop discipline:** Strictly **no** purple/indigo gradients, **no** neon glows, **no** glassmorphism blur overlays, **no** dark-mode-only sci-fi chrome, and **no** cluttered filter sidebars.

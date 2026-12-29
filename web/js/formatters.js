@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Formatting, escaping, and CSV cell sanitization utilities.
+ * VouchAI — Formatting, escaping, and CSV cell sanitization utilities.
  */
 
 /**

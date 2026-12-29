@@ -1,5 +1,5 @@
 /**
- * SpendRight AI — Lightweight inline SVG charts and ROI summary for the Validation Drawer.
+ * VouchAI — Lightweight inline SVG charts and ROI summary for the Validation Drawer.
  * Zero external dependencies; reads strictly from eval_report.json with full HTML escaping.
  */
 
@@ -12,7 +12,7 @@ function clampPct(value) {
 }
 
 /**
- * Render the Backtest ROI highlight strip comparing SpendRight vs. Naive picks.
+ * Render the Backtest ROI highlight strip comparing VouchAI vs. Naive picks.
  * @param {any} budgetCheck
  * @returns {string}
  */
@@ -35,7 +35,7 @@ export function renderBacktestRoiSummary(budgetCheck) {
       </div>
       <div class="sr-roi-banner__grid">
         <div class="sr-roi-banner__stat">
-          <span class="sr-intel-triple__label">SpendRight AI Picks</span>
+          <span class="sr-intel-triple__label">VouchAI Picks</span>
           <strong class="sr-kpi-card__value--emerald num">${escapeHtml(`${srRoi.toFixed(2)}x`)} ROI</strong>
           <span class="sr-section-meta"><span class="num">${escapeHtml(formatInt(srConv))}</span> realized conversions</span>
         </div>
