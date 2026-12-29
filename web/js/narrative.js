@@ -146,3 +146,92 @@ export function planToCsv(plan) {
   );
   return [header, ...rows].join("\n");
 }
+
+/**
+ * Build deterministic Markdown outreach filename for the current budget.
+ * @param {number} budgetInr
+ * @returns {string}
+ */
+export function buildOutreachMdFilename(budgetInr) {
+  const cleanBudget = Math.max(0, Math.round(Number(budgetInr) || 0));
+  return `spendright-outreach-${cleanBudget}.md`;
+}
+
+/**
+ * Generate a grounded Markdown creator outreach packet & post-campaign checklist.
+ * @param {any} plan
+ * @param {any} constraints
+ * @returns {string}
+ */
+export function planToOutreachMarkdown(plan, constraints) {
+  const activeFlags = [];
+  if (constraints.riskMode === "conservative" || constraints.saferBias) activeFlags.push("Conservative (spread penalized)");
+  else if (constraints.riskMode === "growth") activeFlags.push("Growth upside");
+  else activeFlags.push("Balanced P50");
+  if (constraints.maxCreatorSharePct) activeFlags.push(`Max ${constraints.maxCreatorSharePct}% per creator`);
+  if (constraints.maxCreatorFeeInr) activeFlags.push(`Max ${formatInr(constraints.maxCreatorFeeInr)} per creator`);
+  if (constraints.avoidFading) activeFlags.push("Avoid Fading trends");
+  if (constraints.onlyRising) activeFlags.push("Only Rising trends");
+
+  const blocks = plan.selected.map(({ creator, slot }) => {
+    const band = creator.fee_card?.fee_band_inr || [slot.feeInr, slot.feeInr];
+    const velSign = Number(creator.trend_scout.velocity_pct) >= 0 ? "+" : "";
+    return [
+      `### ${creator.creator_id} (${creator.niche} · ${creator.tier} · ${creator.platform})`,
+      `- **Allocated Deliverable:** ${slot.recommendedPosts} of ${slot.baselinePosts} post(s)`,
+      `- **Allocated Fee (Simulated Rate Card):** ${formatInr(slot.feeInr)} (benchmark range ${formatInr(band[0])}–${formatInr(band[1])}, \`is_simulated: ${creator.fee_card.is_simulated}\`)`,
+      `- **Expected Views [P10 · P50 · P90]:** ${formatInt(slot.views.p10)} · ${formatInt(slot.views.p50)} · ${formatInt(slot.views.p90)} (Median ROI ${Number(creator.influencer_intel.expected_roi_multiple.p50).toFixed(2)}x)`,
+      `- **Trend Scout Status:** ${creator.trend_scout.momentum_label} (${velSign}${creator.trend_scout.velocity_pct}%)`,
+      `- **Resolver Note:** ${creator.conflict_resolution.tradeoff_explanation}`,
+      `- **ASCI / FTC Disclosure Reminder:** Include clear upfront paid-partnership disclosure (\`#ad\`, \`#sponsored\`, and platform Paid Partnership label) in frame/caption before go-live.`,
+      `- **Post-Campaign Attribution Checklist:**`,
+      `  - [ ] UTM link issued for ${creator.creator_id}: \`____________________\``,
+      `  - [ ] Promo code assigned: \`____________________\``,
+      `  - [ ] Actual 7-day views logged: \`__________\``,
+      `  - [ ] Actual conversions recorded: \`__________\``,
+    ].join("\n");
+  });
+
+  return [
+    `# SpendRight AI — Creator Outreach Packet`,
+    ``,
+    `- **Campaign Goal:** ${constraints.goalText || "SpendRight Campaign"}`,
+    `- **Budget Cap:** ${formatInr(plan.budgetInr)} · **Allocated:** ${formatInr(plan.totalAllocatedInr)} · **Reserve:** ${formatInr(plan.remainingInr)}`,
+    `- **Active Risk Constraints:** ${activeFlags.join(" · ")}`,
+    `- **Simulated Fee Cards Disclosure:** All creator fees and rate bands (\`is_simulated: true\`) are benchmark estimates calibrated from public view distributions, not signed live creator quotes.`,
+    ``,
+    `---`,
+    ``,
+    blocks.join("\n\n"),
+    ``,
+  ].join("\n");
+}
+
+/**
+ * Build deterministic JSON procurement payload for plan export.
+ * @param {any} state
+ */
+export function buildPlanJsonPayload(state) {
+  return {
+    approved: state.approved,
+    approved_at: state.approvedAt,
+    constraints: state.constraints,
+    plan: {
+      budget_inr: state.currentPlan.budgetInr,
+      total_allocated_inr: state.currentPlan.totalAllocatedInr,
+      remaining_inr: state.currentPlan.remainingInr,
+      totals: state.currentPlan.totals,
+      selected_creators: state.currentPlan.selected.map(({ creator, slot }) => ({
+        creator_id: creator.creator_id,
+        niche: creator.niche,
+        tier: creator.tier,
+        recommended_posts: slot.recommendedPosts,
+        allocated_fee_inr: slot.feeInr,
+        is_simulated_fee: creator.fee_card.is_simulated,
+        expected_views: slot.views,
+        trust_status: creator.campaign_auditor.trust_status,
+        conflict_type: creator.conflict_resolution.conflict_type,
+      })),
+    },
+  };
+}

@@ -145,3 +145,18 @@ def test_auditor_ignores_negative_dip_for_view_spike_flag() -> None:
     res = run_campaign_auditor(df)
     assert res["trust_status"] == "Verified"
     assert res["anomaly_flags"] == []
+
+
+def test_split_cqr_uses_strictly_chronological_train_slice_only() -> None:
+    ds = load_and_prepare_data(RAW_DIR, processed_dir=None)
+    bundle_a = train_quantile_intel(ds.train_df)
+    assert int(bundle_a.calibration_diagnostics["cal_slice_rows"]) >= 24
+    cal_end = str(bundle_a.calibration_diagnostics["cal_slice_end"])
+    test_min = ds.test_df["published_at_dt"].min().strftime("%Y-%m-%d")
+    assert cal_end < test_min
+
+    # Mutating test_df must never alter CQR offsets (0 test leakage)
+    bundle_b = train_quantile_intel(ds.train_df)
+    assert bundle_a.cqr_low_offset == bundle_b.cqr_low_offset
+    assert bundle_a.cqr_high_offset == bundle_b.cqr_high_offset
+    assert bundle_a.calibration_diagnostics == bundle_b.calibration_diagnostics

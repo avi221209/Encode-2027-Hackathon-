@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T14:22:52Z",
+  "generated_at": "2026-12-29T01:56:41Z",
   "currency": "INR",
   "anonymization_policy": {
     "id_pattern": "Creator_01..N",
@@ -43,34 +43,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9048,
+          "p10": 13.8579,
           "p50": 14.4772,
-          "p90": 14.8423
+          "p90": 14.9075
         },
         "expected_views": {
-          "p10": 1093391,
+          "p10": 1043295,
           "p50": 1938087,
-          "p90": 2791950
+          "p90": 2980051
         },
         "engagement_lift": {
-          "p10": 0.484,
+          "p10": 0.462,
           "p50": 0.858,
-          "p90": 1.236
+          "p90": 1.319
         },
         "expected_conversions": {
-          "p10": 146,
+          "p10": 139,
           "p50": 258,
-          "p90": 372
+          "p90": 397
         },
         "expected_revenue_inr": {
-          "p10": 252081.4,
+          "p10": 239995.31,
           "p50": 445458.92,
-          "p90": 642289.61
+          "p90": 685454.23
         },
         "expected_roi_multiple": {
-          "p10": 1.2,
+          "p10": 1.14,
           "p50": 2.12,
-          "p90": 3.06
+          "p90": 3.26
         },
         "rolling_baseline_views": 2258636,
         "historical_campaigns_count": 75,
@@ -141,34 +141,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.5392,
+          "p10": 13.4923,
           "p50": 14.1894,
-          "p90": 14.6689
+          "p90": 14.7341
         },
         "expected_views": {
-          "p10": 758539,
+          "p10": 723785,
           "p50": 1453380,
-          "p90": 2347573
+          "p90": 2505734
         },
         "engagement_lift": {
-          "p10": 0.504,
+          "p10": 0.481,
           "p50": 0.966,
-          "p90": 1.561
+          "p90": 1.666
         },
         "expected_conversions": {
-          "p10": 69,
+          "p10": 66,
           "p50": 132,
-          "p90": 213
+          "p90": 227
         },
         "expected_revenue_inr": {
-          "p10": 165600.0,
+          "p10": 158400.0,
           "p50": 316800.0,
-          "p90": 511200.0
+          "p90": 544800.0
         },
         "expected_roi_multiple": {
-          "p10": 0.79,
+          "p10": 0.75,
           "p50": 1.51,
-          "p90": 2.43
+          "p90": 2.59
         },
         "rolling_baseline_views": 1503942,
         "historical_campaigns_count": 64,
@@ -234,34 +234,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.4658,
+          "p10": 13.4189,
           "p50": 14.3332,
-          "p90": 14.9418
+          "p90": 15.007
         },
         "expected_views": {
-          "p10": 704872,
+          "p10": 672576,
           "p50": 1678106,
-          "p90": 3084285
+          "p90": 3292081
         },
         "engagement_lift": {
-          "p10": 0.461,
+          "p10": 0.44,
           "p50": 1.098,
-          "p90": 2.019
+          "p90": 2.155
         },
         "expected_conversions": {
-          "p10": 51,
+          "p10": 49,
           "p50": 121,
-          "p90": 223
+          "p90": 238
         },
         "expected_revenue_inr": {
-          "p10": 147900.0,
+          "p10": 142100.0,
           "p50": 350900.0,
-          "p90": 646700.0
+          "p90": 690200.0
         },
         "expected_roi_multiple": {
-          "p10": 0.97,
+          "p10": 0.93,
           "p50": 2.29,
-          "p90": 4.23
+          "p90": 4.51
         },
         "rolling_baseline_views": 1527712,
         "historical_campaigns_count": 46,
@@ -332,34 +332,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9172,
+          "p10": 13.8703,
           "p50": 14.5221,
-          "p90": 15.2694
+          "p90": 15.3346
         },
         "expected_views": {
-          "p10": 1107065,
+          "p10": 1056342,
           "p50": 2027068,
-          "p90": 4279737
+          "p90": 4568073
         },
         "engagement_lift": {
-          "p10": 0.448,
+          "p10": 0.428,
           "p50": 0.82,
-          "p90": 1.732
+          "p90": 1.849
         },
         "expected_conversions": {
-          "p10": 118,
+          "p10": 113,
           "p50": 216,
-          "p90": 456
+          "p90": 487
         },
         "expected_revenue_inr": {
-          "p10": 283200.0,
+          "p10": 271200.0,
           "p50": 518400.0,
-          "p90": 1094400.0
+          "p90": 1168800.0
         },
         "expected_roi_multiple": {
-          "p10": 1.29,
+          "p10": 1.24,
           "p50": 2.37,
-          "p90": 5.0
+          "p90": 5.34
         },
         "rolling_baseline_views": 2470738,
         "historical_campaigns_count": 72,
@@ -428,34 +428,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.7329,
+          "p10": 13.686,
           "p50": 14.1398,
-          "p90": 14.6931
+          "p90": 14.7583
         },
         "expected_views": {
-          "p10": 920673,
+          "p10": 878490,
           "p50": 1383070,
-          "p90": 2405004
+          "p90": 2567035
         },
         "engagement_lift": {
-          "p10": 0.671,
+          "p10": 0.64,
           "p50": 1.008,
-          "p90": 1.752
+          "p90": 1.87
         },
         "expected_conversions": {
-          "p10": 99,
+          "p10": 94,
           "p50": 149,
-          "p90": 258
+          "p90": 276
         },
         "expected_revenue_inr": {
-          "p10": 172723.1,
+          "p10": 163999.71,
           "p50": 259956.99,
-          "p90": 450126.86
+          "p90": 481531.06
         },
         "expected_roi_multiple": {
-          "p10": 0.99,
+          "p10": 0.94,
           "p50": 1.49,
-          "p90": 2.59
+          "p90": 2.77
         },
         "rolling_baseline_views": 1372669,
         "historical_campaigns_count": 83,
@@ -527,34 +527,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9093,
+          "p10": 13.8624,
           "p50": 14.4538,
-          "p90": 14.8871
+          "p90": 14.9523
         },
         "expected_views": {
-          "p10": 1098382,
+          "p10": 1048057,
           "p50": 1893257,
-          "p90": 2920133
+          "p90": 3116869
         },
         "engagement_lift": {
-          "p10": 0.525,
+          "p10": 0.501,
           "p50": 0.905,
-          "p90": 1.396
+          "p90": 1.49
         },
         "expected_conversions": {
-          "p10": 161,
+          "p10": 154,
           "p50": 277,
-          "p90": 428
+          "p90": 457
         },
         "expected_revenue_inr": {
-          "p10": 290900.59,
+          "p10": 278252.74,
           "p50": 500493.56,
-          "p90": 773325.8
+          "p90": 825724.04
         },
         "expected_roi_multiple": {
-          "p10": 1.47,
+          "p10": 1.41,
           "p50": 2.53,
-          "p90": 3.91
+          "p90": 4.17
         },
         "rolling_baseline_views": 2091731,
         "historical_campaigns_count": 56,
@@ -620,34 +620,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.1312,
+          "p10": 13.0843,
           "p50": 13.6574,
-          "p90": 14.1198
+          "p90": 14.185
         },
         "expected_views": {
-          "p10": 504455,
+          "p10": 481342,
           "p50": 853739,
-          "p90": 1355707
+          "p90": 1447044
         },
         "engagement_lift": {
-          "p10": 0.787,
+          "p10": 0.751,
           "p50": 1.332,
-          "p90": 2.115
+          "p90": 2.258
         },
         "expected_conversions": {
-          "p10": 48,
+          "p10": 46,
           "p50": 81,
-          "p90": 129
+          "p90": 138
         },
         "expected_revenue_inr": {
-          "p10": 119816.0,
+          "p10": 114823.66,
           "p50": 202189.5,
-          "p90": 322005.49
+          "p90": 344470.99
         },
         "expected_roi_multiple": {
-          "p10": 0.78,
+          "p10": 0.75,
           "p50": 1.32,
-          "p90": 2.1
+          "p90": 2.25
         },
         "rolling_baseline_views": 640945,
         "historical_campaigns_count": 84,
@@ -719,34 +719,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.3102,
+          "p10": 13.2633,
           "p50": 13.9574,
-          "p90": 14.7412
+          "p90": 14.8064
         },
         "expected_views": {
-          "p10": 603320,
+          "p10": 575677,
           "p50": 1152433,
-          "p90": 2523570
+          "p90": 2693589
         },
         "engagement_lift": {
-          "p10": 0.479,
+          "p10": 0.457,
           "p50": 0.914,
-          "p90": 2.002
+          "p90": 2.137
         },
         "expected_conversions": {
-          "p10": 48,
+          "p10": 45,
           "p50": 91,
-          "p90": 199
+          "p90": 212
         },
         "expected_revenue_inr": {
-          "p10": 86400.0,
+          "p10": 81000.0,
           "p50": 163800.0,
-          "p90": 358200.0
+          "p90": 381600.0
         },
         "expected_roi_multiple": {
-          "p10": 0.44,
+          "p10": 0.42,
           "p50": 0.84,
-          "p90": 1.84
+          "p90": 1.96
         },
         "rolling_baseline_views": 1260528,
         "historical_campaigns_count": 112,
@@ -818,34 +818,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.8597,
+          "p10": 13.8128,
           "p50": 14.5864,
-          "p90": 15.589
+          "p90": 15.6542
         },
         "expected_views": {
-          "p10": 1045150,
+          "p10": 997264,
           "p50": 2161712,
-          "p90": 5891569
+          "p90": 6288499
         },
         "engagement_lift": {
-          "p10": 0.31,
+          "p10": 0.296,
           "p50": 0.642,
-          "p90": 1.75
+          "p90": 1.868
         },
         "expected_conversions": {
-          "p10": 148,
+          "p10": 141,
           "p50": 306,
-          "p90": 835
+          "p90": 891
         },
         "expected_revenue_inr": {
-          "p10": 249765.41,
+          "p10": 237952.18,
           "p50": 516406.87,
-          "p90": 1409149.46
+          "p90": 1503655.3
         },
         "expected_roi_multiple": {
-          "p10": 1.04,
+          "p10": 0.99,
           "p50": 2.15,
-          "p90": 5.87
+          "p90": 6.27
         },
         "rolling_baseline_views": 3366802,
         "historical_campaigns_count": 29,
@@ -914,34 +914,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 12.9176,
+          "p10": 12.8707,
           "p50": 13.4236,
-          "p90": 14.3209
+          "p90": 14.3861
         },
         "expected_views": {
-          "p10": 407424,
+          "p10": 388757,
           "p50": 675773,
-          "p90": 1657581
+          "p90": 1769256
         },
         "engagement_lift": {
-          "p10": 0.521,
+          "p10": 0.497,
           "p50": 0.864,
-          "p90": 2.12
+          "p90": 2.263
         },
         "expected_conversions": {
-          "p10": 35,
+          "p10": 33,
           "p50": 58,
-          "p90": 142
+          "p90": 151
         },
         "expected_revenue_inr": {
-          "p10": 99784.7,
+          "p10": 94082.72,
           "p50": 165357.51,
-          "p90": 404840.79
+          "p90": 430499.72
         },
         "expected_roi_multiple": {
-          "p10": 0.81,
+          "p10": 0.76,
           "p50": 1.34,
-          "p90": 3.29
+          "p90": 3.5
         },
         "rolling_baseline_views": 781943,
         "historical_campaigns_count": 47,
@@ -1007,34 +1007,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9203,
+          "p10": 13.8734,
           "p50": 14.4254,
-          "p90": 14.9525
+          "p90": 15.0177
         },
         "expected_views": {
-          "p10": 1110484,
+          "p10": 1059605,
           "p50": 1840145,
-          "p90": 3117336
+          "p90": 3327358
         },
         "engagement_lift": {
-          "p10": 0.662,
+          "p10": 0.632,
           "p50": 1.097,
-          "p90": 1.859
+          "p90": 1.984
         },
         "expected_conversions": {
-          "p10": 157,
+          "p10": 150,
           "p50": 261,
-          "p90": 442
+          "p90": 471
         },
         "expected_revenue_inr": {
-          "p10": 437972.18,
+          "p10": 418444.76,
           "p50": 728093.88,
-          "p90": 1233017.23
+          "p90": 1313916.55
         },
         "expected_roi_multiple": {
-          "p10": 2.81,
+          "p10": 2.68,
           "p50": 4.67,
-          "p90": 7.9
+          "p90": 8.42
         },
         "rolling_baseline_views": 1677318,
         "historical_campaigns_count": 32,
@@ -1100,34 +1100,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 12.422,
+          "p10": 12.3751,
           "p50": 12.7957,
-          "p90": 13.3324
+          "p90": 13.3976
         },
         "expected_views": {
-          "p10": 248200,
+          "p10": 236828,
           "p50": 360671,
-          "p90": 616832
+          "p90": 658390
         },
         "engagement_lift": {
-          "p10": 0.765,
+          "p10": 0.73,
           "p50": 1.112,
-          "p90": 1.902
+          "p90": 2.03
         },
         "expected_conversions": {
-          "p10": 23,
+          "p10": 22,
           "p50": 33,
-          "p90": 56
+          "p90": 60
         },
         "expected_revenue_inr": {
-          "p10": 35780.7,
+          "p10": 34225.02,
           "p50": 51337.53,
-          "p90": 87118.24
+          "p90": 93340.97
         },
         "expected_roi_multiple": {
-          "p10": 0.34,
+          "p10": 0.33,
           "p50": 0.49,
-          "p90": 0.83
+          "p90": 0.89
         },
         "rolling_baseline_views": 324358,
         "historical_campaigns_count": 115,
@@ -1196,34 +1196,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.2775,
+          "p10": 13.2306,
           "p50": 14.1165,
-          "p90": 14.7009
+          "p90": 14.7661
         },
         "expected_views": {
-          "p10": 583891,
+          "p10": 557139,
           "p50": 1351153,
-          "p90": 2423905
+          "p90": 2587210
         },
         "engagement_lift": {
-          "p10": 0.529,
+          "p10": 0.505,
           "p50": 1.225,
-          "p90": 2.197
+          "p90": 2.345
         },
         "expected_conversions": {
-          "p10": 35,
+          "p10": 34,
           "p50": 82,
-          "p90": 147
+          "p90": 157
         },
         "expected_revenue_inr": {
-          "p10": 100909.64,
+          "p10": 98026.51,
           "p50": 236416.87,
-          "p90": 423820.48
+          "p90": 452651.81
         },
         "expected_roi_multiple": {
-          "p10": 0.75,
+          "p10": 0.73,
           "p50": 1.75,
-          "p90": 3.14
+          "p90": 3.35
         },
         "rolling_baseline_views": 1103394,
         "historical_campaigns_count": 39,
@@ -1296,34 +1296,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.8575,
+          "p10": 13.8106,
           "p50": 14.4048,
-          "p90": 14.7682
+          "p90": 14.8334
         },
         "expected_views": {
-          "p10": 1042839,
+          "p10": 995059,
           "p50": 1802707,
-          "p90": 2592762
+          "p90": 2767443
         },
         "engagement_lift": {
-          "p10": 0.602,
+          "p10": 0.574,
           "p50": 1.04,
-          "p90": 1.496
+          "p90": 1.597
         },
         "expected_conversions": {
-          "p10": 114,
+          "p10": 109,
           "p50": 197,
-          "p90": 283
+          "p90": 302
         },
         "expected_revenue_inr": {
-          "p10": 165300.0,
+          "p10": 158050.0,
           "p50": 285650.0,
-          "p90": 410350.0
+          "p90": 437900.0
         },
         "expected_roi_multiple": {
-          "p10": 0.86,
+          "p10": 0.82,
           "p50": 1.49,
-          "p90": 2.14
+          "p90": 2.28
         },
         "rolling_baseline_views": 1733105,
         "historical_campaigns_count": 65,
@@ -1389,34 +1389,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.898,
+          "p10": 13.8511,
           "p50": 14.4479,
-          "p90": 15.2431
+          "p90": 15.3083
         },
         "expected_views": {
-          "p10": 1086040,
+          "p10": 1036281,
           "p50": 1882112,
-          "p90": 4168605
+          "p90": 4449454
         },
         "engagement_lift": {
-          "p10": 0.576,
+          "p10": 0.55,
           "p50": 0.999,
-          "p90": 2.212
+          "p90": 2.361
         },
         "expected_conversions": {
-          "p10": 114,
+          "p10": 109,
           "p50": 197,
-          "p90": 437
+          "p90": 467
         },
         "expected_revenue_inr": {
-          "p10": 216600.0,
+          "p10": 207100.0,
           "p50": 374300.0,
-          "p90": 830300.0
+          "p90": 887300.0
         },
         "expected_roi_multiple": {
-          "p10": 1.03,
+          "p10": 0.99,
           "p50": 1.78,
-          "p90": 3.95
+          "p90": 4.23
         },
         "rolling_baseline_views": 1884589,
         "historical_campaigns_count": 32,
@@ -1487,34 +1487,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.7495,
+          "p10": 13.7026,
           "p50": 14.3649,
-          "p90": 15.1565
+          "p90": 15.2217
         },
         "expected_views": {
-          "p10": 936118,
+          "p10": 893227,
           "p50": 1732228,
-          "p90": 3822839
+          "p90": 4080394
         },
         "engagement_lift": {
-          "p10": 0.519,
+          "p10": 0.495,
           "p50": 0.96,
-          "p90": 2.119
+          "p90": 2.261
         },
         "expected_conversions": {
-          "p10": 92,
+          "p10": 87,
           "p50": 169,
-          "p90": 374
+          "p90": 399
         },
         "expected_revenue_inr": {
-          "p10": 134415.87,
+          "p10": 127110.66,
           "p50": 246916.11,
-          "p90": 546429.74
+          "p90": 582955.79
         },
         "expected_roi_multiple": {
-          "p10": 0.83,
+          "p10": 0.78,
           "p50": 1.52,
-          "p90": 3.37
+          "p90": 3.6
         },
         "rolling_baseline_views": 1804287,
         "historical_campaigns_count": 108,
@@ -1580,34 +1580,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.4024,
+          "p10": 13.3555,
           "p50": 14.0971,
-          "p90": 14.8596
+          "p90": 14.9248
         },
         "expected_views": {
-          "p10": 661610,
+          "p10": 631297,
           "p50": 1325205,
-          "p90": 2840854
+          "p90": 3032249
         },
         "engagement_lift": {
-          "p10": 0.552,
+          "p10": 0.527,
           "p50": 1.106,
-          "p90": 2.371
+          "p90": 2.531
         },
         "expected_conversions": {
-          "p10": 46,
+          "p10": 44,
           "p50": 93,
-          "p90": 199
+          "p90": 213
         },
         "expected_revenue_inr": {
-          "p10": 82800.0,
+          "p10": 79200.0,
           "p50": 167400.0,
-          "p90": 358200.0
+          "p90": 383400.0
         },
         "expected_roi_multiple": {
-          "p10": 0.55,
+          "p10": 0.53,
           "p50": 1.12,
-          "p90": 2.39
+          "p90": 2.56
         },
         "rolling_baseline_views": 1197994,
         "historical_campaigns_count": 54,
@@ -1678,34 +1678,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.7846,
+          "p10": 13.7377,
           "p50": 14.4254,
-          "p90": 15.305
+          "p90": 15.3702
         },
         "expected_views": {
-          "p10": 969564,
+          "p10": 925142,
           "p50": 1840206,
-          "p90": 4434855
+          "p90": 4733643
         },
         "engagement_lift": {
-          "p10": 0.469,
+          "p10": 0.447,
           "p50": 0.89,
-          "p90": 2.144
+          "p90": 2.288
         },
         "expected_conversions": {
-          "p10": 164,
+          "p10": 156,
           "p50": 311,
-          "p90": 748
+          "p90": 799
         },
         "expected_revenue_inr": {
-          "p10": 308299.16,
+          "p10": 293260.18,
           "p50": 584640.48,
-          "p90": 1406144.95
+          "p90": 1502018.47
         },
         "expected_roi_multiple": {
-          "p10": 1.56,
+          "p10": 1.48,
           "p50": 2.95,
-          "p90": 7.1
+          "p90": 7.59
         },
         "rolling_baseline_views": 2068714,
         "historical_campaigns_count": 26,
@@ -1776,34 +1776,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.0679,
+          "p10": 13.021,
           "p50": 13.9971,
-          "p90": 14.9679
+          "p90": 15.0331
         },
         "expected_views": {
-          "p10": 473519,
+          "p10": 451824,
           "p50": 1199093,
-          "p90": 3165806
+          "p90": 3379094
         },
         "engagement_lift": {
-          "p10": 0.296,
+          "p10": 0.283,
           "p50": 0.75,
-          "p90": 1.98
+          "p90": 2.114
         },
         "expected_conversions": {
-          "p10": 27,
+          "p10": 25,
           "p50": 67,
-          "p90": 177
+          "p90": 189
         },
         "expected_revenue_inr": {
-          "p10": 48557.29,
+          "p10": 44960.45,
           "p50": 120494.01,
-          "p90": 318320.0
+          "p90": 339901.02
         },
         "expected_roi_multiple": {
-          "p10": 0.38,
+          "p10": 0.35,
           "p50": 0.93,
-          "p90": 2.47
+          "p90": 2.63
         },
         "rolling_baseline_views": 1598720,
         "historical_campaigns_count": 107,
@@ -1874,34 +1874,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.2457,
+          "p10": 13.1988,
           "p50": 14.1383,
-          "p90": 15.2166
+          "p90": 15.2818
         },
         "expected_views": {
-          "p10": 565658,
+          "p10": 539741,
           "p50": 1381009,
-          "p90": 4059423
+          "p90": 4332916
         },
         "engagement_lift": {
-          "p10": 0.197,
+          "p10": 0.188,
           "p50": 0.48,
-          "p90": 1.411
+          "p90": 1.506
         },
         "expected_conversions": {
-          "p10": 38,
+          "p10": 37,
           "p50": 94,
-          "p90": 276
+          "p90": 295
         },
         "expected_revenue_inr": {
-          "p10": 68188.14,
+          "p10": 66393.72,
           "p50": 168675.93,
-          "p90": 495261.24
+          "p90": 529355.31
         },
         "expected_roi_multiple": {
-          "p10": 0.36,
+          "p10": 0.35,
           "p50": 0.89,
-          "p90": 2.62
+          "p90": 2.8
         },
         "rolling_baseline_views": 2876517,
         "historical_campaigns_count": 82,
@@ -1972,34 +1972,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9249,
+          "p10": 13.878,
           "p50": 14.673,
-          "p90": 15.5592
+          "p90": 15.6244
         },
         "expected_views": {
-          "p10": 1115627,
+          "p10": 1064512,
           "p50": 2357203,
-          "p90": 5718371
+          "p90": 6103632
         },
         "engagement_lift": {
-          "p10": 0.476,
+          "p10": 0.455,
           "p50": 1.007,
-          "p90": 2.442
+          "p90": 2.607
         },
         "expected_conversions": {
-          "p10": 119,
+          "p10": 114,
           "p50": 252,
-          "p90": 611
+          "p90": 652
         },
         "expected_revenue_inr": {
-          "p10": 176183.08,
+          "p10": 168780.43,
           "p50": 373093.57,
-          "p90": 904603.86
+          "p90": 965305.59
         },
         "expected_roi_multiple": {
-          "p10": 0.8,
+          "p10": 0.77,
           "p50": 1.7,
-          "p90": 4.13
+          "p90": 4.41
         },
         "rolling_baseline_views": 2341323,
         "historical_campaigns_count": 41,
@@ -2065,34 +2065,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 12.5968,
+          "p10": 12.5499,
           "p50": 13.2455,
-          "p90": 13.6935
+          "p90": 13.7587
         },
         "expected_views": {
-          "p10": 295607,
+          "p10": 282063,
           "p50": 565538,
-          "p90": 885131
+          "p90": 944765
         },
         "engagement_lift": {
-          "p10": 0.675,
+          "p10": 0.644,
           "p50": 1.291,
-          "p90": 2.02
+          "p90": 2.156
         },
         "expected_conversions": {
           "p10": 16,
           "p50": 31,
-          "p90": 49
+          "p90": 52
         },
         "expected_revenue_inr": {
           "p10": 28800.0,
           "p50": 55800.0,
-          "p90": 88200.0
+          "p90": 93600.0
         },
         "expected_roi_multiple": {
           "p10": 0.26,
           "p50": 0.5,
-          "p90": 0.79
+          "p90": 0.84
         },
         "rolling_baseline_views": 438102,
         "historical_campaigns_count": 63,
@@ -2164,38 +2164,38 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.9698,
+          "p10": 13.9229,
           "p50": 14.5681,
-          "p90": 15.1451
+          "p90": 15.2103
         },
         "expected_views": {
-          "p10": 1166775,
+          "p10": 1113316,
           "p50": 2122592,
-          "p90": 3779490
+          "p90": 4034123
         },
         "engagement_lift": {
-          "p10": 0.607,
+          "p10": 0.579,
           "p50": 1.103,
-          "p90": 1.965
+          "p90": 2.097
         },
         "expected_conversions": {
-          "p10": 152,
+          "p10": 145,
           "p50": 277,
-          "p90": 492
+          "p90": 526
         },
         "expected_revenue_inr": {
-          "p10": 288800.0,
+          "p10": 275500.0,
           "p50": 526300.0,
-          "p90": 934800.0
+          "p90": 999400.0
         },
         "expected_roi_multiple": {
-          "p10": 1.38,
+          "p10": 1.31,
           "p50": 2.51,
-          "p90": 4.45
+          "p90": 4.76
         },
         "rolling_baseline_views": 1923558,
         "historical_campaigns_count": 21,
-        "confidence_tier": "High"
+        "confidence_tier": "Medium"
       },
       "campaign_auditor": {
         "trust_status": "Needs Review",
@@ -2264,38 +2264,38 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.2327,
+          "p10": 13.1858,
           "p50": 13.6674,
-          "p90": 14.283
+          "p90": 14.3482
         },
         "expected_views": {
-          "p10": 558349,
+          "p10": 532767,
           "p50": 862294,
-          "p90": 1596045
+          "p90": 1703575
         },
         "engagement_lift": {
-          "p10": 0.647,
+          "p10": 0.618,
           "p50": 1.0,
-          "p90": 1.851
+          "p90": 1.975
         },
         "expected_conversions": {
-          "p10": 56,
+          "p10": 53,
           "p50": 87,
-          "p90": 160
+          "p90": 171
         },
         "expected_revenue_inr": {
-          "p10": 120239.3,
+          "p10": 113797.91,
           "p50": 186800.35,
-          "p90": 343540.87
+          "p90": 367159.3
         },
         "expected_roi_multiple": {
-          "p10": 0.74,
+          "p10": 0.7,
           "p50": 1.15,
-          "p90": 2.12
+          "p90": 2.27
         },
         "rolling_baseline_views": 862460,
         "historical_campaigns_count": 113,
-        "confidence_tier": "High"
+        "confidence_tier": "Medium"
       },
       "campaign_auditor": {
         "trust_status": "Needs Review",
@@ -2362,34 +2362,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.4724,
+          "p10": 13.4255,
           "p50": 14.4402,
-          "p90": 15.4069
+          "p90": 15.4721
         },
         "expected_views": {
-          "p10": 709535,
+          "p10": 677026,
           "p50": 1867756,
-          "p90": 4910738
+          "p90": 5241587
         },
         "engagement_lift": {
-          "p10": 0.39,
+          "p10": 0.372,
           "p50": 1.027,
-          "p90": 2.699
+          "p90": 2.881
         },
         "expected_conversions": {
-          "p10": 58,
+          "p10": 55,
           "p50": 153,
-          "p90": 401
+          "p90": 428
         },
         "expected_revenue_inr": {
-          "p10": 102376.38,
+          "p10": 97081.05,
           "p50": 270061.82,
-          "p90": 707809.09
+          "p90": 755467.06
         },
         "expected_roi_multiple": {
-          "p10": 0.46,
+          "p10": 0.43,
           "p50": 1.2,
-          "p90": 3.15
+          "p90": 3.36
         },
         "rolling_baseline_views": 1819284,
         "historical_campaigns_count": 58,
@@ -2455,34 +2455,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.091,
+          "p10": 13.0441,
           "p50": 13.428,
-          "p90": 14.1735
+          "p90": 14.2387
         },
         "expected_views": {
-          "p10": 484564,
+          "p10": 462363,
           "p50": 678734,
-          "p90": 1430496
+          "p90": 1526873
         },
         "engagement_lift": {
-          "p10": 0.591,
+          "p10": 0.564,
           "p50": 0.828,
-          "p90": 1.745
+          "p90": 1.863
         },
         "expected_conversions": {
-          "p10": 57,
+          "p10": 54,
           "p50": 79,
-          "p90": 167
+          "p90": 179
         },
         "expected_revenue_inr": {
-          "p10": 127418.4,
+          "p10": 120712.17,
           "p50": 176597.44,
-          "p90": 373313.57
+          "p90": 400138.5
         },
         "expected_roi_multiple": {
-          "p10": 0.9,
+          "p10": 0.86,
           "p50": 1.25,
-          "p90": 2.65
+          "p90": 2.84
         },
         "rolling_baseline_views": 819579,
         "historical_campaigns_count": 55,
@@ -2553,34 +2553,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.4832,
+          "p10": 13.4363,
           "p50": 13.9113,
-          "p90": 14.3427
+          "p90": 14.4079
         },
         "expected_views": {
-          "p10": 717236,
+          "p10": 684374,
           "p50": 1100531,
-          "p90": 1694155
+          "p90": 1808295
         },
         "engagement_lift": {
-          "p10": 0.675,
+          "p10": 0.644,
           "p50": 1.036,
-          "p90": 1.594
+          "p90": 1.702
         },
         "expected_conversions": {
-          "p10": 82,
+          "p10": 79,
           "p50": 126,
-          "p90": 195
+          "p90": 208
         },
         "expected_revenue_inr": {
-          "p10": 196800.0,
+          "p10": 189600.0,
           "p50": 302400.0,
-          "p90": 468000.0
+          "p90": 499200.0
         },
         "expected_roi_multiple": {
-          "p10": 1.24,
+          "p10": 1.19,
           "p50": 1.9,
-          "p90": 2.94
+          "p90": 3.14
         },
         "rolling_baseline_views": 1062578,
         "historical_campaigns_count": 167,
@@ -2652,34 +2652,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.5346,
+          "p10": 13.4877,
           "p50": 13.9615,
-          "p90": 14.3718
+          "p90": 14.437
         },
         "expected_views": {
-          "p10": 755077,
+          "p10": 720481,
           "p50": 1157136,
-          "p90": 1744230
+          "p90": 1861743
         },
         "engagement_lift": {
-          "p10": 0.647,
+          "p10": 0.617,
           "p50": 0.991,
-          "p90": 1.494
+          "p90": 1.595
         },
         "expected_conversions": {
-          "p10": 70,
+          "p10": 67,
           "p50": 108,
-          "p90": 163
+          "p90": 174
         },
         "expected_revenue_inr": {
-          "p10": 109335.02,
+          "p10": 104649.24,
           "p50": 168688.32,
-          "p90": 254594.41
+          "p90": 271775.63
         },
         "expected_roi_multiple": {
-          "p10": 0.65,
+          "p10": 0.62,
           "p50": 1.0,
-          "p90": 1.52
+          "p90": 1.62
         },
         "rolling_baseline_views": 1167126,
         "historical_campaigns_count": 134,
@@ -2750,34 +2750,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 12.4409,
+          "p10": 12.394,
           "p50": 13.0049,
-          "p90": 13.4734
+          "p90": 13.5386
         },
         "expected_views": {
-          "p10": 252948,
+          "p10": 241359,
           "p50": 444597,
-          "p90": 710269
+          "p90": 758122
         },
         "engagement_lift": {
-          "p10": 0.63,
+          "p10": 0.601,
           "p50": 1.108,
-          "p90": 1.769
+          "p90": 1.889
         },
         "expected_conversions": {
-          "p10": 16,
+          "p10": 15,
           "p50": 28,
-          "p90": 44
+          "p90": 47
         },
         "expected_revenue_inr": {
-          "p10": 28721.6,
+          "p10": 26926.5,
           "p50": 50262.8,
-          "p90": 78984.4
+          "p90": 84369.7
         },
         "expected_roi_multiple": {
-          "p10": 0.23,
+          "p10": 0.21,
           "p50": 0.4,
-          "p90": 0.63
+          "p90": 0.67
         },
         "rolling_baseline_views": 401401,
         "historical_campaigns_count": 125,
@@ -2848,34 +2848,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.2662,
+          "p10": 13.2193,
           "p50": 13.5948,
-          "p90": 14.1162
+          "p90": 14.1814
         },
         "expected_views": {
-          "p10": 577369,
+          "p10": 550915,
           "p50": 801930,
-          "p90": 1350737
+          "p90": 1441740
         },
         "engagement_lift": {
-          "p10": 0.765,
+          "p10": 0.73,
           "p50": 1.063,
-          "p90": 1.79
+          "p90": 1.91
         },
         "expected_conversions": {
-          "p10": 81,
+          "p10": 77,
           "p50": 113,
-          "p90": 190
+          "p90": 202
         },
         "expected_revenue_inr": {
-          "p10": 194400.0,
+          "p10": 184800.0,
           "p50": 271200.0,
-          "p90": 456000.0
+          "p90": 484800.0
         },
         "expected_roi_multiple": {
-          "p10": 1.25,
+          "p10": 1.18,
           "p50": 1.74,
-          "p90": 2.92
+          "p90": 3.11
         },
         "rolling_baseline_views": 754729,
         "historical_campaigns_count": 56,
@@ -2946,34 +2946,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 13.3805,
+          "p10": 13.3336,
           "p50": 13.8692,
-          "p90": 14.2255
+          "p90": 14.2907
         },
         "expected_views": {
-          "p10": 647241,
+          "p10": 617586,
           "p50": 1055163,
-          "p90": 1506832
+          "p90": 1608351
         },
         "engagement_lift": {
-          "p10": 0.561,
+          "p10": 0.535,
           "p50": 0.915,
-          "p90": 1.306
+          "p90": 1.394
         },
         "expected_conversions": {
-          "p10": 76,
+          "p10": 72,
           "p50": 123,
-          "p90": 176
+          "p90": 188
         },
         "expected_revenue_inr": {
-          "p10": 136800.0,
+          "p10": 129600.0,
           "p50": 221400.0,
-          "p90": 316800.0
+          "p90": 338400.0
         },
         "expected_roi_multiple": {
-          "p10": 0.99,
+          "p10": 0.94,
           "p50": 1.6,
-          "p90": 2.3
+          "p90": 2.45
         },
         "rolling_baseline_views": 1153382,
         "historical_campaigns_count": 70,
@@ -3044,34 +3044,34 @@
       },
       "influencer_intel": {
         "predicted_log_views": {
-          "p10": 12.8005,
+          "p10": 12.7536,
           "p50": 13.4808,
-          "p90": 14.3777
+          "p90": 14.4429
         },
         "expected_views": {
-          "p10": 362380,
+          "p10": 345777,
           "p50": 715550,
-          "p90": 1754523
+          "p90": 1872729
         },
         "engagement_lift": {
-          "p10": 0.533,
+          "p10": 0.508,
           "p50": 1.052,
-          "p90": 2.579
+          "p90": 2.752
         },
         "expected_conversions": {
-          "p10": 23,
+          "p10": 22,
           "p50": 45,
-          "p90": 111
+          "p90": 118
         },
         "expected_revenue_inr": {
-          "p10": 41400.0,
+          "p10": 39600.0,
           "p50": 81000.0,
-          "p90": 199800.0
+          "p90": 212400.0
         },
         "expected_roi_multiple": {
-          "p10": 0.29,
+          "p10": 0.28,
           "p50": 0.57,
-          "p90": 1.42
+          "p90": 1.51
         },
         "rolling_baseline_views": 680398,
         "historical_campaigns_count": 192,

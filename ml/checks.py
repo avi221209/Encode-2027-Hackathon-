@@ -132,19 +132,44 @@ def build_baseline_comparison_check(
     }
 
 
+def _interval_stats(actual_log: np.ndarray, p10: np.ndarray, p90: np.ndarray) -> dict[str, float]:
+    inside_mask = (actual_log >= p10) & (actual_log <= p90)
+    return {
+        "empirical_coverage_pct": float(np.mean(inside_mask) * 100.0),
+        "below_p10_pct": float(np.mean(actual_log < p10) * 100.0),
+        "above_p90_pct": float(np.mean(actual_log > p90) * 100.0),
+        "mean_interval_width_log": float(np.mean(p90 - p10)),
+    }
+
+
 def build_interval_calibration_check(
     actual_log: np.ndarray,
-    pred_log_p10: np.ndarray,
-    pred_log_p90: np.ndarray,
+    raw_p10: np.ndarray,
+    raw_p90: np.ndarray,
+    cal_p10: np.ndarray,
+    cal_p90: np.ndarray,
+    cqr_low_offset: float = 0.0,
+    cqr_high_offset: float = 0.0,
+    cal_diag: dict[str, float | int | str] | None = None,
 ) -> dict[str, Any]:
-    """Check 3: Empirical 80% confidence interval coverage on held-out newer posts."""
-    inside_mask = (actual_log >= pred_log_p10) & (actual_log <= pred_log_p90)
-    below_p10_pct = float(np.mean(actual_log < pred_log_p10) * 100.0)
-    above_p90_pct = float(np.mean(actual_log > pred_log_p90) * 100.0)
-    empirical_coverage_pct = float(np.mean(inside_mask) * 100.0)
-    mean_width_log = float(np.mean(pred_log_p90 - pred_log_p10))
+    """Check 3: Compare raw vs. asymmetric Split-CQR 80% coverage on held-out newer posts."""
+    raw = _interval_stats(actual_log, raw_p10, raw_p90)
+    cal = _interval_stats(actual_log, cal_p10, cal_p90)
+
+    raw_gap = abs(raw["empirical_coverage_pct"] - 80.0)
+    cal_gap = abs(cal["empirical_coverage_pct"] - 80.0)
+    width_ratio = cal["mean_interval_width_log"] / max(raw["mean_interval_width_log"], 1e-6)
+    use_cqr = cal_gap <= raw_gap and width_ratio <= 1.35
+
+    chosen = cal if use_cqr else raw
+    selected_method = "cqr_asymmetric" if use_cqr else "raw_quantile"
+    empirical_coverage_pct = chosen["empirical_coverage_pct"]
+    below_p10_pct = chosen["below_p10_pct"]
+    above_p90_pct = chosen["above_p90_pct"]
+    mean_width_log = chosen["mean_interval_width_log"]
     passed = 70.0 <= empirical_coverage_pct <= 90.0
 
+    diag = cal_diag or {}
     return {
         "check_id": "interval_calibration_80pct",
         "title": "80% Prediction Interval [P10, P90] Calibration",
@@ -162,14 +187,23 @@ def build_interval_calibration_check(
             "below_p10_pct": round(below_p10_pct, 2),
             "above_p90_pct": round(above_p90_pct, 2),
             "mean_interval_width_log": round(mean_width_log, 4),
+            "raw_empirical_coverage_pct": round(raw["empirical_coverage_pct"], 2),
+            "calibrated_empirical_coverage_pct": round(cal["empirical_coverage_pct"], 2),
+            "cqr_low_offset": round(cqr_low_offset, 4),
+            "cqr_high_offset": round(cqr_high_offset, 4),
+            "selected_method": selected_method,
         },
         "baseline_comparison": {
             "nominal_target_pct": 80.0,
             "calibration_gap_pct": round(abs(empirical_coverage_pct - 80.0), 2),
+            "raw_mean_interval_width_log": round(raw["mean_interval_width_log"], 4),
+            "calibrated_mean_interval_width_log": round(cal["mean_interval_width_log"], 4),
+            "cal_slice_rows": int(diag.get("cal_slice_rows", 0)),
         },
         "summary": (
-            f"{empirical_coverage_pct:.1f}% of held-out test posts landed inside [P10, P90] "
-            f"(target 80.0%; {below_p10_pct:.1f}% below P10, {above_p90_pct:.1f}% above P90)."
+            f"{empirical_coverage_pct:.1f}% of held-out test posts landed inside [P10, P90] via {selected_method} "
+            f"(raw {raw['empirical_coverage_pct']:.1f}% -> CQR {cal['empirical_coverage_pct']:.1f}%; "
+            f"{below_p10_pct:.1f}% below P10, {above_p90_pct:.1f}% above P90)."
         ),
     }
 

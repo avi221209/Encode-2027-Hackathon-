@@ -60,6 +60,8 @@ export function renderCalibrationSvg(calCheck) {
   const thr = calCheck.thresholds || {};
   const target = clampPct(thr.target_nominal_coverage_pct ?? 80.0);
   const empirical = clampPct(obs.empirical_coverage_pct ?? 0);
+  const rawCov = obs.raw_empirical_coverage_pct;
+  const method = obs.selected_method;
   const belowP10 = clampPct(obs.below_p10_pct ?? 0);
   const aboveP90 = clampPct(obs.above_p90_pct ?? 0);
 
@@ -70,13 +72,17 @@ export function renderCalibrationSvg(calCheck) {
   const belowW = (trackW * belowP10) / 100;
   const aboveW = (trackW * aboveP90) / 100;
   const inBandW = Math.max(0, trackW - belowW - aboveW);
+  const covMeta =
+    rawCov !== undefined && method === "cqr_asymmetric"
+      ? `raw ${Number(rawCov).toFixed(1)}% → CQR ${empirical.toFixed(1)}% (target ${target.toFixed(1)}%)`
+      : `${empirical.toFixed(1)}% vs ${target.toFixed(1)}% target`;
   const aria = `80% interval calibration: ${empirical.toFixed(1)}% covered vs ${target.toFixed(1)}% target, ${belowP10.toFixed(1)}% below P10, ${aboveP90.toFixed(1)}% above P90`;
 
   return `
     <div class="sr-chart-card">
       <div class="sr-chart-card__head">
         <span class="sr-reasoning__label">80% Interval Calibration [P10, P90]</span>
-        <span class="sr-section-meta num">${escapeHtml(empirical.toFixed(1))}% vs ${escapeHtml(target.toFixed(1))}% target</span>
+        <span class="sr-section-meta num">${escapeHtml(covMeta)}</span>
       </div>
       <svg class="sr-chart-svg" viewBox="0 0 480 96" role="img" aria-label="${escapeHtml(aria)}">
         <text x="${trackX}" y="12" fill="#52525B" font-size="10" font-family="var(--font-mono)">0%</text>

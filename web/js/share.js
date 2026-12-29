@@ -36,6 +36,10 @@ export function encodePlanHash(constraints) {
     t: Array.isArray(constraints.preferredTiers) ? constraints.preferredTiers : [],
     r: String(constraints.riskMode || "balanced"),
     s: Boolean(constraints.saferBias),
+    mcPct: constraints.maxCreatorSharePct ? Number(constraints.maxCreatorSharePct) : null,
+    mcFee: constraints.maxCreatorFeeInr ? Number(constraints.maxCreatorFeeInr) : null,
+    af: Boolean(constraints.avoidFading),
+    or: Boolean(constraints.onlyRising),
     ex: Array.isArray(constraints.excludedIds) ? constraints.excludedIds : [],
     inc: Array.isArray(constraints.includedIds) ? constraints.includedIds : [],
   };
@@ -63,6 +67,10 @@ export function decodePlanHash(hashStr) {
       preferredTiers: Array.isArray(parsed.t) ? parsed.t.map(String) : [],
       riskMode: ["conservative", "balanced", "growth"].includes(parsed.r) ? parsed.r : "balanced",
       saferBias: Boolean(parsed.s),
+      maxCreatorSharePct: typeof parsed.mcPct === "number" ? parsed.mcPct : null,
+      maxCreatorFeeInr: typeof parsed.mcFee === "number" ? parsed.mcFee : null,
+      avoidFading: Boolean(parsed.af),
+      onlyRising: Boolean(parsed.or),
       excludedIds: Array.isArray(parsed.ex) ? parsed.ex.map(String) : [],
       includedIds: Array.isArray(parsed.inc) ? parsed.inc.map(String) : [],
     };

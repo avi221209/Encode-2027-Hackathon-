@@ -69,6 +69,26 @@ export function optimizeBudget(creators, constraints) {
   const prefNiches = new Set(constraints.preferredNiches || []);
   const prefTiers = new Set(constraints.preferredTiers || []);
 
+  let perCreatorCapInr = budgetInr;
+  if (Number(constraints.maxCreatorSharePct) > 0) {
+    perCreatorCapInr = Math.min(perCreatorCapInr, Math.floor((budgetInr * Number(constraints.maxCreatorSharePct)) / 100));
+  }
+  if (Number(constraints.maxCreatorFeeInr) > 0) {
+    perCreatorCapInr = Math.min(perCreatorCapInr, Math.round(Number(constraints.maxCreatorFeeInr)));
+  }
+
+  const risingPool = creators.filter((c) => {
+    const slot = getScaledCreatorSlot(c);
+    return !excludedSet.has(c.creator_id) && slot.feeInr <= perCreatorCapInr && c.trend_scout?.momentum_label === "Rising";
+  });
+  const nonFadingPool = creators.filter((c) => {
+    const slot = getScaledCreatorSlot(c);
+    return !excludedSet.has(c.creator_id) && slot.feeInr <= perCreatorCapInr && c.trend_scout?.momentum_label !== "Fading";
+  });
+  const enforceOnlyRising = Boolean(constraints.onlyRising) && risingPool.length > 0;
+  const enforceAvoidFading = Boolean(constraints.avoidFading) && nonFadingPool.length > 0;
+  const isConservative = constraints.riskMode === "conservative" || Boolean(constraints.saferBias);
+
   const forcedItems = [];
   let reservedUnits = 0;
   const optionalCandidates = [];
@@ -78,9 +98,11 @@ export function optimizeBudget(creators, constraints) {
     const slot = getScaledCreatorSlot(creator);
     const costUnits = Math.max(1, Math.ceil(slot.feeInr / unit));
     const isExcluded = excludedSet.has(creator.creator_id);
+    const isPinned = includedSet.has(creator.creator_id);
     const isNeedsReview = creator.campaign_auditor.trust_status === "Needs Review";
+    const momentum = creator.trend_scout?.momentum_label;
 
-    if (isExcluded || (constraints.saferBias && isNeedsReview && !includedSet.has(creator.creator_id))) {
+    if (isExcluded || (constraints.saferBias && isNeedsReview && !isPinned)) {
       skippedCandidates.push({
         creator,
         slot,
@@ -89,11 +111,23 @@ export function optimizeBudget(creators, constraints) {
       continue;
     }
 
-    if (costUnits > capacity) {
+    if (!isPinned && enforceOnlyRising && momentum !== "Rising") {
+      skippedCandidates.push({ creator, slot, reason: "Filtered by 'only rising' Trend Scout preference" });
+      continue;
+    }
+    if (!isPinned && enforceAvoidFading && momentum === "Fading") {
+      skippedCandidates.push({ creator, slot, reason: "Filtered by 'avoid fading trends' preference" });
+      continue;
+    }
+
+    if (slot.feeInr > perCreatorCapInr || costUnits > capacity) {
       skippedCandidates.push({
         creator,
         slot,
-        reason: `Fee (${formatInr(slot.feeInr)}) exceeds budget (${formatInr(budgetInr)})`,
+        reason:
+          perCreatorCapInr < budgetInr && slot.feeInr > perCreatorCapInr
+            ? `Exceeds per-creator cap (${formatInr(perCreatorCapInr)})`
+            : `Fee (${formatInr(slot.feeInr)}) exceeds budget (${formatInr(budgetInr)})`,
       });
       continue;
     }
@@ -104,11 +138,13 @@ export function optimizeBudget(creators, constraints) {
         : 0.75
       : 1.0;
     const blendedRev = w10 * slot.revenueInr.p10 + w50 * slot.revenueInr.p50 + w90 * slot.revenueInr.p90;
+    const spreadPenalty = isConservative ? 0.35 * Math.max(0, slot.revenueInr.p90 - slot.revenueInr.p10) : 0;
+    const riskAdjustedRev = Math.max(1, blendedRev - spreadPenalty);
     const nicheWeight = prefNiches.size > 0 && prefNiches.has(creator.niche) ? 1.85 : 1.0;
     const tierWeight = prefTiers.size > 0 && prefTiers.has(creator.tier) ? 1.12 : 1.0;
-    const tightnessWeight = constraints.saferBias ? Math.max(0.65, 1.35 - 0.35 * slot.relativeSpread) : 1.0;
+    const tightnessWeight = isConservative ? Math.max(0.65, 1.35 - 0.35 * slot.relativeSpread) : 1.0;
 
-    const utility = Math.max(1, Math.round(blendedRev * reviewDiscount * nicheWeight * tierWeight * tightnessWeight));
+    const utility = Math.max(1, Math.round(riskAdjustedRev * reviewDiscount * nicheWeight * tierWeight * tightnessWeight));
     const entry = {
       creator,
       slot,

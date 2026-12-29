@@ -76,6 +76,54 @@ export function extractCreatorIds(text) {
   return [...ids];
 }
 
+function stripPerCreatorCapClauses(text) {
+  return String(text || "")
+    .replace(/\b(?:cap|max|limit|at most|no more than)\s+(?:any|each|single|a|per)\s+creator\s+(?:at|to|under)?\s*(?:₹|rs\.?|inr)?\s*[\d,.]+\s*(?:lakh|lakhs|lac|lacs|l|cr|crore|crores|%)?/gi, " ")
+    .replace(/\b(?:max|cap|limit|at most|no more than)\s+(?:₹|rs\.?|inr)?\s*[\d,.]+\s*(?:lakh|lakhs|lac|lacs|l|cr|crore|crores|%)?\s*(?:per\s+creator|each)\b/gi, " ");
+}
+
+function applyPortfolioControls(raw, target, initialDefaults = false) {
+  const lower = raw.toLowerCase();
+  const isConservative = /\b(safe|safer|safer picks|conservative|steady|low[- ]?risk|protect|downside|verified only|only verified|tighter)\b/i.test(lower);
+  if (isConservative) {
+    target.riskMode = "conservative";
+    target.saferBias = true;
+  } else if (/\b(growth|upside|viral|aggressive|maximum reach)\b/i.test(lower)) {
+    target.riskMode = "growth";
+    target.saferBias = false;
+  } else if (initialDefaults) {
+    target.riskMode = "balanced";
+    target.saferBias = false;
+  }
+
+  const pctMatch =
+    raw.match(/\b(?:max|cap|limit|no more than|at most)\s+(?:any\s+creator|each\s+creator|creator(?:\s+share)?|single\s+creator|per\s+creator)?\s*(?:to|at|under)?\s*(\d{1,2})\s*%\s*(?:per\s+creator|each|share)?/i) ||
+    raw.match(/\b(\d{1,2})\s*%\s*(?:max|cap)\s*(?:per\s+creator|each)?/i);
+  if (pctMatch) {
+    const pct = parseInt(pctMatch[1], 10);
+    if (pct >= 5 && pct <= 100) {
+      target.maxCreatorSharePct = pct;
+    }
+  }
+
+  const feeCapMatch =
+    raw.match(/\b(?:cap|max|limit|at most|no more than)\s+(?:any|each|single|a|per)\s+creator\s+(?:at|to|under)?\s*((?:₹|rs\.?|inr)?\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakh|lakhs|lac|lacs|l|cr|crore|crores))?)/i) ||
+    raw.match(/\b(?:max|cap|limit|at most|no more than)\s+((?:₹|rs\.?|inr)?\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakh|lakhs|lac|lacs|l|cr|crore|crores))?)\s*(?:per\s+creator|each)\b/i);
+  if (feeCapMatch && !pctMatch) {
+    const perCreatorFee = extractBudgetInr(feeCapMatch[1]);
+    if (perCreatorFee !== null) {
+      target.maxCreatorFeeInr = perCreatorFee;
+    }
+  }
+
+  if (/\b(?:avoid|no|skip|drop|exclude)\s+fading(?:\s+trends?)?\b/i.test(lower)) {
+    target.avoidFading = true;
+  }
+  if (/\b(?:only\s+rising|rising\s+only|rising\s+trends?\s+only|rising\s+creators?\s+only)\b/i.test(lower)) {
+    target.onlyRising = true;
+  }
+}
+
 /**
  * Parse initial plain-language campaign goal into structured constraints.
  * @param {string} text
@@ -83,7 +131,7 @@ export function extractCreatorIds(text) {
 export function parseGoalText(text) {
   const raw = String(text || "").trim();
   const lower = raw.toLowerCase();
-  const budgetInr = extractBudgetInr(raw) ?? DEFAULT_BUDGET_INR;
+  const budgetInr = extractBudgetInr(stripPerCreatorCapClauses(raw)) ?? DEFAULT_BUDGET_INR;
 
   const preferredNiches = [];
   for (const [niche, keywords] of Object.entries(NICHE_KEYWORDS)) {
@@ -99,31 +147,28 @@ export function parseGoalText(text) {
     }
   }
 
-  let riskMode = "balanced";
-  let saferBias = false;
-  if (/\b(safe|safer|conservative|steady|low[- ]?risk|protect|downside|verified only|only verified)\b/i.test(lower)) {
-    riskMode = "conservative";
-    saferBias = true;
-  } else if (/\b(growth|upside|viral|aggressive|maximum reach)\b/i.test(lower)) {
-    riskMode = "growth";
-  }
-
-  return {
+  const constraints = {
     goalText: raw,
     budgetInr,
     preferredNiches,
     preferredTiers,
-    riskMode,
-    saferBias,
+    riskMode: "balanced",
+    saferBias: false,
+    maxCreatorSharePct: null,
+    maxCreatorFeeInr: null,
+    avoidFading: false,
+    onlyRising: false,
     excludedIds: [],
     includedIds: [],
   };
+  applyPortfolioControls(raw, constraints, true);
+  return constraints;
 }
 
 /**
  * Parse plain-language pushback against current constraints.
  * Handles inspection ("Why not Creator_12?"), swap ("Swap Creator_03 for Creator_05" / "someone safer"),
- * budget adjustments ("Cut the budget to ₹6,00,000 and keep Creator_03"), and resets.
+ * risk & concentration caps ("conservative", "max 25% per creator", "avoid fading trends"), and resets.
  * @param {string} text
  * @param {ReturnType<typeof parseGoalText>} current
  */
@@ -142,7 +187,7 @@ export function parsePushbackText(text, current) {
   }
 
   if (/\breset\b/i.test(lower)) {
-    const budgetOverride = extractBudgetInr(raw) ?? DEFAULT_BUDGET_INR;
+    const budgetOverride = extractBudgetInr(stripPerCreatorCapClauses(raw)) ?? DEFAULT_BUDGET_INR;
     return {
       action: "REOPTIMIZE",
       commandText: raw,
@@ -152,6 +197,10 @@ export function parsePushbackText(text, current) {
         budgetInr: budgetOverride,
         riskMode: "balanced",
         saferBias: false,
+        maxCreatorSharePct: null,
+        maxCreatorFeeInr: null,
+        avoidFading: false,
+        onlyRising: false,
         excludedIds: [],
         includedIds: [],
       },
@@ -162,22 +211,20 @@ export function parsePushbackText(text, current) {
     ...current,
     preferredNiches: [...current.preferredNiches],
     preferredTiers: [...current.preferredTiers],
+    maxCreatorSharePct: current.maxCreatorSharePct ?? null,
+    maxCreatorFeeInr: current.maxCreatorFeeInr ?? null,
+    avoidFading: Boolean(current.avoidFading),
+    onlyRising: Boolean(current.onlyRising),
     excludedIds: [...current.excludedIds],
     includedIds: [...current.includedIds],
   };
 
-  const budgetOverride = extractBudgetInr(raw);
+  const budgetOverride = extractBudgetInr(stripPerCreatorCapClauses(raw));
   if (budgetOverride !== null) {
     next.budgetInr = budgetOverride;
   }
 
-  if (/\b(safer|safe|conservative|tighter|steady|verified only|lower risk)\b/i.test(lower)) {
-    next.riskMode = "conservative";
-    next.saferBias = true;
-  } else if (/\b(growth|upside|aggressive|viral)\b/i.test(lower)) {
-    next.riskMode = "growth";
-    next.saferBias = false;
-  }
+  applyPortfolioControls(raw, next, false);
 
   const swapMatch = raw.match(/\b(?:swap|replace)\s+(creator[_\s-]?\d{1,2})\s+(?:for|with)\s+(creator[_\s-]?\d{1,2})/i);
   if (swapMatch) {
@@ -218,4 +265,61 @@ export function parsePushbackText(text, current) {
     reasonLabel: raw,
     constraints: next,
   };
+}
+
+/**
+ * List active portfolio constraints as removable UI chips.
+ * @param {any} c
+ * @returns {Array<{ key: string, label: string }>}
+ */
+export function getRemovableConstraintChips(c) {
+  const chips = [];
+  if (c.riskMode === "conservative" || c.saferBias) {
+    chips.push({ key: "riskMode", label: "Conservative (spread penalized)" });
+  } else if (c.riskMode === "growth") {
+    chips.push({ key: "riskMode", label: "Growth upside mode" });
+  }
+  if (c.maxCreatorSharePct) chips.push({ key: "maxCreatorSharePct", label: `Max ${c.maxCreatorSharePct}% per creator` });
+  if (c.maxCreatorFeeInr) chips.push({ key: "maxCreatorFeeInr", label: `Cap ${formatInr(c.maxCreatorFeeInr)} per creator` });
+  if (c.avoidFading) chips.push({ key: "avoidFading", label: "Avoid Fading trends" });
+  if (c.onlyRising) chips.push({ key: "onlyRising", label: "Only Rising trends" });
+  for (const id of c.excludedIds || []) chips.push({ key: `excluded:${id}`, label: `Exclude ${id}` });
+  for (const id of c.includedIds || []) chips.push({ key: `included:${id}`, label: `Keep ${id}` });
+  return chips;
+}
+
+/**
+ * Return cloned constraints with a single chip key cleared plus an undo-friendly label.
+ * @param {any} constraints
+ * @param {string} key
+ */
+export function removeConstraintKey(constraints, key) {
+  const next = structuredClone(constraints);
+  let label = key;
+  if (key === "riskMode") {
+    next.riskMode = "balanced";
+    next.saferBias = false;
+    label = "Risk posture -> Balanced P50";
+  } else if (key === "maxCreatorSharePct") {
+    next.maxCreatorSharePct = null;
+    label = "Max creator % cap";
+  } else if (key === "maxCreatorFeeInr") {
+    next.maxCreatorFeeInr = null;
+    label = "Per-creator fee cap";
+  } else if (key === "avoidFading") {
+    next.avoidFading = false;
+    label = "Avoid Fading filter";
+  } else if (key === "onlyRising") {
+    next.onlyRising = false;
+    label = "Only Rising filter";
+  } else if (key.startsWith("excluded:")) {
+    const cid = key.slice("excluded:".length);
+    next.excludedIds = (next.excludedIds || []).filter((id) => id !== cid);
+    label = `Exclusion (${cid})`;
+  } else if (key.startsWith("included:")) {
+    const cid = key.slice("included:".length);
+    next.includedIds = (next.includedIds || []).filter((id) => id !== cid);
+    label = `Pin (${cid})`;
+  }
+  return { constraints: next, label };
 }

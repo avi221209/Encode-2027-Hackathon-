@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import {
   MAX_SAFE_BUDGET_INR,
   buildCreatorReasons,
+  buildOutreachMdFilename,
   buildShareCsvFilename,
   computePlanDiff,
   csvCell,
@@ -14,14 +15,17 @@ import {
   encodePlanHash,
   formatInr,
   getGroundedNarrative,
+  getRemovableConstraintChips,
   inspectCreator,
   narratePlanSummary,
   optimizeBudget,
   parseGoalText,
   parsePushbackText,
   planToCsv,
+  planToOutreachMarkdown,
   popSnapshot,
   pushSnapshot,
+  removeConstraintKey,
   verifyNarrativeGrounding,
 } from "../../web/app.js";
 import { renderValidationVisuals } from "../../web/js/charts.js";
@@ -247,13 +251,69 @@ test("change summary diff, undo stack, and shareable URL hash round-trip", () =>
 
 test("validation drawer SVG charts and ROI banner render dynamically from eval_report.json", () => {
   const html = renderValidationVisuals(evalPayload);
+  const calCheck = evalPayload.checks.find((c) => c.check_id === "interval_calibration_80pct");
+  const baseCheck = evalPayload.checks.find((c) => c.check_id === "baseline_comparison");
+  const roiCheck = evalPayload.checks.find((c) => c.check_id === "budget_backtest_10lakh");
+  const empPct = Number(calCheck.observed_metrics.empirical_coverage_pct).toFixed(1);
+
   assert.ok(html.includes("<svg"));
   assert.ok(html.includes("Target 80.0%"));
-  assert.ok(html.includes("76.2% inside [P10, P90]"));
-  assert.ok(html.includes("0.4203"));
-  assert.ok(html.includes("0.4358"));
-  assert.ok(html.includes("0.5237"));
-  assert.ok(html.includes("4.12x"));
-  assert.ok(html.includes("2.57x"));
-  assert.ok(html.includes("+60.3%"));
+  assert.ok(html.includes(`${empPct}% inside [P10, P90]`));
+  assert.ok(html.includes(Number(baseCheck.observed_metrics.intel_log_views_mae).toFixed(4)));
+  assert.ok(html.includes(Number(baseCheck.baseline_comparison.rolling_avg_log_views_mae).toFixed(4)));
+  assert.ok(html.includes(Number(baseCheck.baseline_comparison.llm_heuristic_log_views_mae).toFixed(4)));
+  assert.ok(html.includes(`${Number(roiCheck.observed_metrics.spendright_realized_roi).toFixed(2)}x`));
+  assert.ok(html.includes(`${Number(roiCheck.baseline_comparison.naive_most_followed_realized_roi).toFixed(2)}x`));
+});
+
+test("portfolio risk controls parse and enforce concentration caps, trend filters, and removable chips", () => {
+  const goal = parseGoalText("We are launching a sunscreen for college students and we have ₹10,00,000");
+  const p1 = parsePushbackText("Make it conservative with low risk and max 25% per creator", goal);
+  assert.equal(p1.constraints.riskMode, "conservative");
+  assert.equal(p1.constraints.saferBias, true);
+  assert.equal(p1.constraints.maxCreatorSharePct, 25);
+  assert.equal(p1.constraints.budgetInr, 1_000_000);
+
+  const plan1 = optimizeBudget(creators, p1.constraints);
+  assert.equal(plan1.feasible, true);
+  assert.ok(plan1.selected.every((item) => item.slot.feeInr <= 250_000));
+
+  const p2 = parsePushbackText("Cap any creator at ₹2,00,000 and avoid fading trends", p1.constraints);
+  assert.equal(p2.constraints.maxCreatorFeeInr, 200_000);
+  assert.equal(p2.constraints.avoidFading, true);
+  const plan2 = optimizeBudget(creators, p2.constraints);
+  assert.ok(plan2.selected.every((item) => item.slot.feeInr <= 200_000));
+  assert.ok(plan2.selected.every((item) => item.creator.trend_scout.momentum_label !== "Fading"));
+
+  const p3 = parsePushbackText("only rising trends", p2.constraints);
+  assert.equal(p3.constraints.onlyRising, true);
+  const chips = getRemovableConstraintChips(p3.constraints);
+  assert.ok(chips.some((ch) => ch.key === "maxCreatorFeeInr"));
+  assert.ok(chips.some((ch) => ch.key === "avoidFading"));
+  assert.ok(chips.some((ch) => ch.key === "onlyRising"));
+
+  const cleared = removeConstraintKey(p3.constraints, "onlyRising");
+  assert.equal(cleared.constraints.onlyRising, false);
+  const roundTrip = decodePlanHash(encodePlanHash(p3.constraints));
+  assert.equal(roundTrip.maxCreatorSharePct, 25);
+  assert.equal(roundTrip.avoidFading, true);
+  assert.equal(roundTrip.onlyRising, true);
+});
+
+test("outreach markdown brief packet includes grounded creator details, disclosure, and checklist", () => {
+  const constraints = parseGoalText("We are launching a sunscreen for college students and we have ₹10,00,000");
+  const plan = optimizeBudget(creators, constraints);
+  const md = planToOutreachMarkdown(plan, constraints);
+
+  assert.equal(buildOutreachMdFilename(plan.budgetInr), "spendright-outreach-1000000.md");
+  assert.ok(md.includes("# SpendRight AI — Creator Outreach Packet"));
+  assert.ok(md.includes("Simulated Fee Cards Disclosure"));
+  assert.ok(md.includes("ASCI / FTC Disclosure Reminder"));
+  assert.ok(md.includes("UTM link issued"));
+  assert.ok(md.includes("Promo code assigned"));
+  assert.ok(md.includes("Actual 7-day views"));
+  assert.ok(md.includes("Actual conversions"));
+  for (const item of plan.selected) {
+    assert.ok(md.includes(item.creator.creator_id));
+  }
 });

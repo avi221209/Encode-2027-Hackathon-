@@ -1244,6 +1244,28 @@ select {
   color: var(--ink-secondary);
 }
 
+.sr-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sr-chip-remove:hover {
+  background-color: var(--danger-tint);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
 .sr-debate {
   border-top: 1px solid var(--border-hairline);
   padding-top: var(--space-3);

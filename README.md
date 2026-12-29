@@ -23,7 +23,7 @@
 | **Dataset** | `2,423` real public YouTube Trending episodes across `32` anonymized creators (`1,734` train / `689` held-out test, `0` leaked rows) |
 | **Chronological Accuracy** | `MAE 0.4203`, `RMSE 0.5864`, `MdAPE 29.41%` |
 | **Baseline Gains** | `−3.55% MAE` vs. rolling avg (`0.4358`), `−19.74% MAE` vs. LLM heuristic (`0.5237`) |
-| **80% Calibration** | `76.2%` coverage (`9.43%` below P10, `14.37%` above P90) |
+| **80% Calibration** | `76.63%` coverage via asymmetric Split-CQR (up from `76.2%` raw; `9.43%` below P10, `13.93%` above P90) |
 | **₹10,00,000 Backtest** | `4.12x ROI` (`₹40,03,931` rev, `1,933` conv) vs. `2.57x ROI` (`₹25,44,267` rev, `1,443` conv) — **`+60.3% ROI uplift`** |
 
 ---
@@ -82,7 +82,7 @@
 - **Simulated Commercial Fields (`is_simulated: true`):** Public trending datasets do not include private sponsorship pricing or conversion logs. Fee cards (`quoted_fee_inr`, `is_simulated: true`) and commercial conversion/revenue proxies are transparently derived from historical views/engagement and flagged in JSON and UI.
 - **Honest Real-Data Limitations:**
   - *Trending-only selection bias:* Every video in this dataset reached YouTube Trending, so non-trending baseline uploads from the same channels are unobserved.
-  - *Right-tail viral skew:* Real creator views exhibit heavy viral tails (`MdAPE 29.4%`, `14.4%` of test posts above `P90`, empirical 80% coverage `76.2%`).
+  - *Right-tail viral skew:* Real creator views exhibit heavy viral tails (`MdAPE 29.4%`, `13.93%` of test posts above `P90` after asymmetric Split-CQR calibration, `76.63%` empirical 80% coverage).
   - *Static conversion attribution:* Realized INR ROI backtest figures rely on simulated commercial conversion rates applied to real held-out views and engagement rates.
 - **Neutral Audit Framing:** Statistical view bursts or thin comment/share depth are framed strictly as `"Needs Review — something to check, not an accusation"` and capped at `50%` (`1` test post instead of `3`) when `Trend Scout` is `Rising` and `Influencer Intel` is strong (`HYPE_VS_AUDIT_REVIEW`).
 
@@ -122,3 +122,12 @@ python -m http.server 4173 --directory web
 # Open http://127.0.0.1:4173
 ```
 For Netlify, connect the repository directly—[netlify.toml](netlify.toml) sets `publish = "web"` with zero build command required.
+
+---
+
+## v2 Production Roadmap
+
+1. **Eliminate Trending-Only Selection Bias:** Ingest non-trending baseline uploads via YouTube Data API v3 so channel forecasts observe routine mid-tail performance alongside breakout hits.
+2. **Multi-Platform Normalization & Weekly Automation:** Normalize engagement priors across Instagram Reels, YouTube Shorts, and TikTok with scheduled weekly GitHub Actions data refreshes.
+3. **Closed-Loop Attribution & Live Rate Cards:** Replace simulated benchmark fee cards (`is_simulated: true`) with signed first-party negotiated rate cards, UTM click logs, and post-campaign conversion actuals.
+4. **Serverless Live Inference:** Add a lightweight inference endpoint to score ad-hoc creator handles on the fly while preserving deterministic budget allocation and narrative provenance guarantees.

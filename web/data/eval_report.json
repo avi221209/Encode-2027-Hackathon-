@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T14:22:52Z",
+  "generated_at": "2026-12-29T01:56:41Z",
   "overall_status": "PASS",
   "passed_count": 4,
   "total_checks": 4,
@@ -10,7 +10,7 @@
     "test_periods": "2020-01-19..2020-04-14",
     "total_episodes": 2423
   },
-  "reproducibility_hash": "725a8fdcc45c85971d6d98a4b93e29cc0cc2bb4e17f203e0bca39154cf778b55",
+  "reproducibility_hash": "e8bc92ca93d0b918594840d492a6cbf904219dafb7deba6ec27e7524ba57a541",
   "checks": [
     {
       "check_id": "chronological_split_accuracy",
@@ -76,16 +76,24 @@
         "max_empirical_coverage_pct": 90.0
       },
       "observed_metrics": {
-        "empirical_coverage_pct": 76.2,
+        "empirical_coverage_pct": 76.63,
         "below_p10_pct": 9.43,
-        "above_p90_pct": 14.37,
-        "mean_interval_width_log": 1.1771
+        "above_p90_pct": 13.93,
+        "mean_interval_width_log": 1.1891,
+        "raw_empirical_coverage_pct": 76.2,
+        "calibrated_empirical_coverage_pct": 76.63,
+        "cqr_low_offset": 0.0008,
+        "cqr_high_offset": 0.0112,
+        "selected_method": "cqr_asymmetric"
       },
       "baseline_comparison": {
         "nominal_target_pct": 80.0,
-        "calibration_gap_pct": 3.8
+        "calibration_gap_pct": 3.37,
+        "raw_mean_interval_width_log": 1.1771,
+        "calibrated_mean_interval_width_log": 1.1891,
+        "cal_slice_rows": 348
       },
-      "summary": "76.2% of held-out test posts landed inside [P10, P90] (target 80.0%; 9.4% below P10, 14.4% above P90)."
+      "summary": "76.6% of held-out test posts landed inside [P10, P90] via cqr_asymmetric (raw 76.2% -> CQR 76.6%; 9.4% below P10, 13.9% above P90)."
     },
     {
       "check_id": "budget_backtest_10lakh",

@@ -15,17 +15,21 @@ export {
   MAX_SAFE_BUDGET_INR,
   extractBudgetInr,
   extractCreatorIds,
+  getRemovableConstraintChips,
   parseGoalText,
   parsePushbackText,
+  removeConstraintKey,
 } from "./js/parser.js";
 export { getScaledCreatorSlot, optimizeBudget } from "./js/optimizer.js";
 export { buildCreatorReasons, computePlanDiff, inspectCreator } from "./js/reasoning.js";
 export {
   buildAllowedNumberTokens,
+  buildOutreachMdFilename,
   buildShareCsvFilename,
   getGroundedNarrative,
   narratePlanSummary,
   planToCsv,
+  planToOutreachMarkdown,
   verifyNarrativeGrounding,
 } from "./js/narrative.js";
 export { popSnapshot, pushSnapshot } from "./js/history.js";
@@ -34,9 +38,15 @@ export { renderCreatorCards } from "./js/render-cards.js";
 export { renderValidationDrawer, renderWorkspace } from "./js/render.js";
 
 import { popSnapshot, pushSnapshot } from "./js/history.js";
-import { buildShareCsvFilename, planToCsv } from "./js/narrative.js";
+import {
+  buildOutreachMdFilename,
+  buildPlanJsonPayload,
+  buildShareCsvFilename,
+  planToCsv,
+  planToOutreachMarkdown,
+} from "./js/narrative.js";
 import { optimizeBudget } from "./js/optimizer.js";
-import { parseGoalText, parsePushbackText } from "./js/parser.js";
+import { parseGoalText, parsePushbackText, removeConstraintKey } from "./js/parser.js";
 import { computePlanDiff, inspectCreator } from "./js/reasoning.js";
 import { renderValidationDrawer, renderWorkspace } from "./js/render.js";
 import { decodePlanHash, encodePlanHash } from "./js/share.js";
@@ -63,7 +73,25 @@ function renderAll(state) {
   renderWorkspace(state, {
     onDropCreator: (cmd) => applyPushbackCommand(cmd, state),
     onUndo: () => undoLastChange(state),
+    onRemoveConstraint: (key) => removeConstraintByKey(key, state),
   });
+}
+
+function removeConstraintByKey(key, state) {
+  if (!state.constraints) return;
+  const prevPlan = state.currentPlan;
+  state.history = pushSnapshot(state.history, state);
+  const { constraints: next, label } = removeConstraintKey(state.constraints, key);
+
+  state.constraints = next;
+  state.approved = false;
+  state.approvedAt = null;
+  const nextPlan = optimizeBudget(state.creators, next);
+  state.lastDiff = prevPlan?.feasible && nextPlan.feasible ? computePlanDiff(prevPlan, nextPlan, next) : null;
+  state.lastPushbackLabel = `Removed ${label}`;
+  state.currentPlan = nextPlan;
+  syncUrlHash(next);
+  renderAll(state);
 }
 
 function undoLastChange(state) {
@@ -256,6 +284,16 @@ async function initApp() {
     }
   });
 
+  document.getElementById("export-md-btn")?.addEventListener("click", () => {
+    if (state.currentPlan && state.constraints) {
+      downloadTextFile(
+        buildOutreachMdFilename(state.currentPlan.budgetInr),
+        planToOutreachMarkdown(state.currentPlan, state.constraints),
+        "text/markdown;charset=utf-8"
+      );
+    }
+  });
+
   document.getElementById("copy-link-btn")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     if (!state.constraints) return;
@@ -275,29 +313,7 @@ async function initApp() {
 
   document.getElementById("export-json-btn")?.addEventListener("click", () => {
     if (state.currentPlan) {
-      const payload = {
-        approved: state.approved,
-        approved_at: state.approvedAt,
-        constraints: state.constraints,
-        plan: {
-          budget_inr: state.currentPlan.budgetInr,
-          total_allocated_inr: state.currentPlan.totalAllocatedInr,
-          remaining_inr: state.currentPlan.remainingInr,
-          totals: state.currentPlan.totals,
-          selected_creators: state.currentPlan.selected.map(({ creator, slot }) => ({
-            creator_id: creator.creator_id,
-            niche: creator.niche,
-            tier: creator.tier,
-            recommended_posts: slot.recommendedPosts,
-            allocated_fee_inr: slot.feeInr,
-            is_simulated_fee: creator.fee_card.is_simulated,
-            expected_views: slot.views,
-            trust_status: creator.campaign_auditor.trust_status,
-            conflict_type: creator.conflict_resolution.conflict_type,
-          })),
-        },
-      };
-      downloadTextFile("spendright_plan.json", JSON.stringify(payload, null, 2), "application/json");
+      downloadTextFile("spendright_plan.json", JSON.stringify(buildPlanJsonPayload(state), null, 2), "application/json");
     }
   });
 

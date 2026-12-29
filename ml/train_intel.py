@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Final
 
 import lightgbm as lgb
@@ -26,9 +26,11 @@ PARAM_GRID: Final[list[dict[str, float | int]]] = [
 @dataclass(frozen=True)
 class QuantileIntelBundle:
     models: dict[float, lgb.Booster]
-    cqr_margin: float
+    cqr_low_offset: float
+    cqr_high_offset: float
     feature_columns: list[str]
     best_params: dict[str, float | int]
+    calibration_diagnostics: dict[str, float | int | str] = field(default_factory=dict)
 
 
 def _train_quantile_booster(
@@ -87,13 +89,26 @@ def _select_hyperparameters_ts_cv(
     return best_hp
 
 
+def _split_chronological_calibration_slice(ordered_train: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Carve out a strict chronological calibration slice from the tail of train_df."""
+    cal_split = max(20, int(len(ordered_train) * 0.80))
+    if "published_at_dt" in ordered_train.columns:
+        pub_days = pd.to_datetime(ordered_train["published_at_dt"], utc=True).dt.normalize()
+        cutoff_day = pub_days.iloc[cal_split]
+        proper = ordered_train[pub_days < cutoff_day]
+        cal = ordered_train[pub_days >= cutoff_day]
+        if len(proper) >= 40 and len(cal) >= 24:
+            return proper, cal
+    return ordered_train.iloc[:cal_split], ordered_train.iloc[cal_split:]
+
+
 def train_quantile_intel(
     train_df: pd.DataFrame,
     feature_columns: list[str] | None = None,
     target_col: str = "log_views",
     random_state: int = 2027,
 ) -> QuantileIntelBundle:
-    """Train LightGBM quantile boosters (0.1, 0.5, 0.9) predicting log(views) with train-only CV & CQR."""
+    """Train LightGBM quantile boosters (0.1, 0.5, 0.9) predicting log(views) with train-only CV & Split CQR."""
     cols = feature_columns if feature_columns is not None else list(FEATURE_COLUMNS)
     ordered_train = train_df.sort_values(["published_at_dt", "creator_id", "post_id"]).reset_index(drop=True)
 
@@ -101,13 +116,19 @@ def train_quantile_intel(
     y_full = ordered_train[target_col].to_numpy(dtype=float)
     best_hp = _select_hyperparameters_ts_cv(x_full, y_full, random_state=random_state)
 
-    # Split train_df chronologically (80% proper train, 20% internal calibration) to check raw 80% coverage
-    cal_split = max(20, int(len(ordered_train) * 0.80))
-    proper_train = ordered_train.iloc[:cal_split]
-    cal_slice = ordered_train.iloc[cal_split:]
+    proper_train, cal_slice = _split_chronological_calibration_slice(ordered_train)
+    cqr_low_offset = 0.0
+    cqr_high_offset = 0.0
+    cal_diag: dict[str, float | int | str] = {
+        "cal_slice_rows": len(cal_slice),
+        "proper_train_rows": len(proper_train),
+        "cal_slice_start": pd.Timestamp(cal_slice["published_at_dt"].min()).strftime("%Y-%m-%d") if len(cal_slice) else "",
+        "cal_slice_end": pd.Timestamp(cal_slice["published_at_dt"].max()).strftime("%Y-%m-%d") if len(cal_slice) else "",
+        "raw_cal_coverage_pct": 0.0,
+        "calibrated_cal_coverage_pct": 0.0,
+    }
 
-    cqr_margin = 0.0
-    if len(cal_slice) >= 24:
+    if len(cal_slice) >= 24 and len(proper_train) >= 40:
         x_proper = proper_train[cols]
         y_proper = proper_train[target_col].to_numpy(dtype=float)
         cal_models = {
@@ -121,25 +142,39 @@ def train_quantile_intel(
         q90_cal = np.asarray(cal_models[0.9].predict(x_cal), dtype=float)
         raw_cov = float(np.mean((y_cal >= q10_cal) & (y_cal <= q90_cal)))
 
-        # Apply conformal calibration offset if raw validation coverage falls outside [75%, 85%]
-        if raw_cov < 0.75 or raw_cov > 0.85:
-            scores = np.maximum(q10_cal - y_cal, y_cal - q90_cal)
-            q_level = min(1.0, 0.80 * (1.0 + 1.0 / len(scores)))
-            cqr_margin = float(np.quantile(scores, q_level))
+        # Asymmetric Split CQR on log(views) residuals for lower (alpha=0.10) & upper viral tail (alpha=0.90)
+        n_cal = len(y_cal)
+        tail_level = min(1.0, 0.90 * (1.0 + 1.0 / n_cal))
+        s_low = q10_cal - y_cal
+        s_high = y_cal - q90_cal
+        cqr_low_offset = float(np.clip(np.quantile(s_low, tail_level), -0.35, 0.60))
+        cqr_high_offset = float(np.clip(np.quantile(s_high, tail_level), -0.35, 0.60))
+        cal_cov = float(np.mean((y_cal >= (q10_cal - cqr_low_offset)) & (y_cal <= (q90_cal + cqr_high_offset))))
+        cal_diag["raw_cal_coverage_pct"] = round(raw_cov * 100.0, 2)
+        cal_diag["calibrated_cal_coverage_pct"] = round(cal_cov * 100.0, 2)
 
     final_models = {
         alpha: _train_quantile_booster(x_full, y_full, alpha=alpha, hp=best_hp, random_state=random_state)
         for alpha in QUANTILES
     }
-    return QuantileIntelBundle(models=final_models, cqr_margin=cqr_margin, feature_columns=cols, best_params=best_hp)
+    return QuantileIntelBundle(
+        models=final_models,
+        cqr_low_offset=round(cqr_low_offset, 4),
+        cqr_high_offset=round(cqr_high_offset, 4),
+        feature_columns=cols,
+        best_params=best_hp,
+        calibration_diagnostics=cal_diag,
+    )
 
 
-def predict_quantile_intel(bundle: QuantileIntelBundle, df: pd.DataFrame) -> pd.DataFrame:
+def predict_quantile_intel(bundle: QuantileIntelBundle, df: pd.DataFrame, apply_cqr: bool = True) -> pd.DataFrame:
     """Predict P10/P50/P90 log_views, views, and engagement lift vs. each creator's rolling baseline."""
     x = df[bundle.feature_columns]
-    raw_q10 = np.asarray(bundle.models[0.1].predict(x), dtype=float) - bundle.cqr_margin
+    low_adj = bundle.cqr_low_offset if apply_cqr else 0.0
+    high_adj = bundle.cqr_high_offset if apply_cqr else 0.0
+    raw_q10 = np.asarray(bundle.models[0.1].predict(x), dtype=float) - low_adj
     raw_q50 = np.asarray(bundle.models[0.5].predict(x), dtype=float)
-    raw_q90 = np.asarray(bundle.models[0.9].predict(x), dtype=float) + bundle.cqr_margin
+    raw_q90 = np.asarray(bundle.models[0.9].predict(x), dtype=float) + high_adj
 
     # Enforce strict quantile monotonicity P10 <= P50 <= P90
     sorted_q = np.sort(np.vstack([raw_q10, raw_q50, raw_q90]), axis=0)

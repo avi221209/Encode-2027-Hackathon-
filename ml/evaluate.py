@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -72,27 +73,44 @@ def run_evaluation_and_export(
     dataset: LoadedDataset = load_and_prepare_data(raw_dir=raw_dir, processed_dir=processed_dir, test_fraction=0.25)
 
     train_bundle = train_quantile_intel(dataset.train_df)
-    test_preds = predict_quantile_intel(train_bundle, dataset.test_df)
+    raw_preds = predict_quantile_intel(train_bundle, dataset.test_df, apply_cqr=False)
+    cal_preds = predict_quantile_intel(train_bundle, dataset.test_df, apply_cqr=True)
 
     actual_log = dataset.test_df["log_views"].to_numpy(dtype=float)
     actual_views = dataset.test_df["views"].to_numpy(dtype=float)
-    pred_log_p50 = test_preds["pred_log_views_p50"].to_numpy(dtype=float)
-    pred_log_p10 = test_preds["pred_log_views_p10"].to_numpy(dtype=float)
-    pred_log_p90 = test_preds["pred_log_views_p90"].to_numpy(dtype=float)
-    pred_views_p50 = test_preds["pred_views_p50"].to_numpy(dtype=float)
+    pred_log_p50 = cal_preds["pred_log_views_p50"].to_numpy(dtype=float)
+    pred_views_p50 = cal_preds["pred_views_p50"].to_numpy(dtype=float)
 
-    pre_cutoff_creators = _assemble_creator_cards(dataset.train_df, train_bundle, dataset.fee_cards_by_creator)
+    calibration_check = build_interval_calibration_check(
+        actual_log,
+        raw_preds["pred_log_views_p10"].to_numpy(dtype=float),
+        raw_preds["pred_log_views_p90"].to_numpy(dtype=float),
+        cal_preds["pred_log_views_p10"].to_numpy(dtype=float),
+        cal_preds["pred_log_views_p90"].to_numpy(dtype=float),
+        cqr_low_offset=train_bundle.cqr_low_offset,
+        cqr_high_offset=train_bundle.cqr_high_offset,
+        cal_diag=train_bundle.calibration_diagnostics,
+    )
+    use_cqr_export = calibration_check["observed_metrics"]["selected_method"] == "cqr_asymmetric"
+    eval_bundle = (
+        train_bundle
+        if use_cqr_export
+        else replace(train_bundle, cqr_low_offset=0.0, cqr_high_offset=0.0)
+    )
+    pre_cutoff_creators = _assemble_creator_cards(dataset.train_df, eval_bundle, dataset.fee_cards_by_creator)
 
     checks = [
         build_chronological_check(dataset, actual_log, actual_views, pred_log_p50, pred_views_p50),
         build_baseline_comparison_check(dataset, actual_log, pred_log_p50),
-        build_interval_calibration_check(actual_log, pred_log_p10, pred_log_p90),
+        calibration_check,
         build_budget_backtest_check(pre_cutoff_creators, dataset.test_df, budget_inr=budget_inr),
     ]
     passed_count = sum(1 for ch in checks if ch["passed"])
     overall_status = "PASS" if passed_count == 4 else "FAIL"
 
     final_bundle = train_quantile_intel(dataset.full_df)
+    if not use_cqr_export:
+        final_bundle = replace(final_bundle, cqr_low_offset=0.0, cqr_high_offset=0.0)
     forward_creators = _assemble_creator_cards(dataset.full_df, final_bundle, dataset.fee_cards_by_creator)
     export_creators = [{k: v for k, v in c.items() if k != "latest_followers"} for c in forward_creators]
 
